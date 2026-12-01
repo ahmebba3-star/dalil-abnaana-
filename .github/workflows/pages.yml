@@ -29,7 +29,7 @@ jobs:
       - name: Assemble web files
         run: |
           mkdir -p www/js www/css www/fonts www/vendor/pdfjs scripts
-          for f in app.js config.js data.js i18n.js calls.js assistant.js pdftool.js phototool.js nahwi.js study.js; do cp "$f" www/js/; done
+          for f in app.js config.js data.js i18n.js calls.js assistant.js pdftool.js phototool.js nahwi.js abtal.js maryam.js study.js; do cp "$f" www/js/; done
           cp app.css www/css/
           cp alexandria-*.woff2 www/fonts/
           cp index.html www/

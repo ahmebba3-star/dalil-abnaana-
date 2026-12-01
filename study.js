@@ -717,6 +717,17 @@ window.DalilStudy = function (ctx) {
     syncLesson: (id) => syncLesson(id),
     refresh: (scroll) => ctx.refresh(!!scroll)
   };
+  // أبطال العربية (abtal.js) وإنجليزي مع مريم (maryam.js): نفس الواجهة، لكن النطق يقاطع أي كلام سابق بدل ما يوقفه
+  const mdApi = Object.assign({}, nhApi, {
+    say: (t) => { stopSay(); setTimeout(() => say(t), 60); },
+    name: () => (profile && profile.name) || ""
+  });
+  const modCard = (key, ic, title, sub, g) => `<button class="st-cont nh-entry ${key}-entry" data-st="${key}"${g ? ` data-g="${esc(g)}"` : ""}>
+    <span class="ic">${ic}</span><span class="grow"><b>${title}</b><small>${sub}</small></span><span class="end">${icon("chev", "flip")}</span></button>`;
+  const abtalCard = (g) => window.Abtal ? modCard("abtal", "🦊", ar() ? "أبطال العربية مع ندى" : "Arabic Heroes with Nada",
+    ar() ? `${num(window.Abtal.total)} درسًا من الحروف للقراءة، بالصوت، و12 عالم ألعاب` : "Letters to reading, with audio and 12 game worlds", g) : "";
+  const maryamCard = (g) => window.Maryam ? modCard("maryam", "👧", ar() ? "إنجليزي مع مريم" : "English with Maryam",
+    ar() ? `${num(window.Maryam.total)} درسًا من A0 لـ C2، ألعاب ومحادثات` : "A0 to C2 path, games and chats", g) : "";
   const nahwiCard = (g) => window.Nahwi ? `<button class="st-cont nh-entry" data-st="nahwi"${g ? ` data-g="${esc(g)}"` : ""}>
     <span class="ic">🦉</span><span class="grow"><b>${ar() ? "نَحْوِي: النحو ببساطة" : "Nahwi: Arabic grammar made easy"}</b><small>${ar() ? `${num(window.Nahwi.count)} درسًا في 4 مستويات، تدريب على الإعراب، ألعاب وأوسمة` : "Levels, parsing practice, games and badges"}</small></span><span class="end">${icon("chev", "flip")}</span></button>` : "";
 
@@ -740,6 +751,8 @@ window.DalilStudy = function (ctx) {
       case "kid": body = vKid(r); break;
       case "history": body = vHistory(); break;
       case "nahwi": case "nahwiL": case "nahwiG": body = window.Nahwi ? window.Nahwi.view(r, nhApi) : vHome(); break;
+      case "abtal": case "abtalLv": case "abtalL": case "abtalW": body = window.Abtal ? window.Abtal.view(r, mdApi) : vHome(); break;
+      case "maryam": case "maryamU": case "maryamL": case "maryamG": body = window.Maryam ? window.Maryam.view(r, mdApi) : vHome(); break;
       default: body = vHome();
     }
     return `<div class="st${youngNow() ? " young" : ""}">${body}</div>`;
@@ -804,6 +817,8 @@ window.DalilStudy = function (ctx) {
       ${parentCta()}
       ${countdownCard()}
       ${cont}
+      ${abtalCard("")}
+      ${maryamCard("")}
       ${nahwiCard("")}
       ${stages.map(([st, label]) => {
         const list = grades.filter((g) => (g.stage || stageOf(g.id)) === st);
@@ -932,7 +947,8 @@ window.DalilStudy = function (ctx) {
         <button class="row" data-st="saved" data-g="${esc(r.g)}" data-s="${esc(sub.id)}">
           <span class="ic">${ic("star")}</span><span class="grow"><span class="t">${s("saved")}</span><span class="s">${savedN ? s("lessonsN", num(savedN)) : s("noSaved")}</span></span><span class="end">${icon("chev", "flip")}</span></button>
       </div>
-      ${sub.id === "arabic" ? nahwiCard(r.g) : ""}
+      ${sub.id === "arabic" ? abtalCard(r.g) + nahwiCard(r.g) : ""}
+      ${sub.id === "english" ? maryamCard(r.g) : ""}
       ${recent.length ? `<h2 class="sec">${s("recent")}</h2><div class="panel">${recent.map(resultRow).join("")}</div>` : ""}
     `;
   }
@@ -1036,7 +1052,7 @@ window.DalilStudy = function (ctx) {
     const out = [];
     String(text).split(/([A-Za-z][A-Za-z0-9 ,.'’?!\-]*[A-Za-z0-9.?!']|[A-Za-z])/).forEach((x, i) => {
       const t = x.trim(); if (!t || !/[A-Za-z\u0600-\u06FF0-9]/.test(t)) return;
-      const lang = i % 2 ? "en-US" : (ar() ? "ar-EG" : "en-US");
+      const lang = i % 2 ? "en-US" : (ar() || /[\u0600-\u06FF]/.test(t) ? "ar-EG" : "en-US");
       if (out.length && out[out.length - 1].lang === lang) out[out.length - 1].text += " " + t; else out.push({ text: t, lang });
     });
     return out;
@@ -1545,7 +1561,8 @@ window.DalilStudy = function (ctx) {
     const st = parent.stats[k.id] || { loading: true, results: [] };
     const results = st.results || [];
     const lessonKeys = st.progress && st.progress.lessons ? Object.keys(st.progress.lessons) : [];
-    const lessonsN = lessonKeys.filter((x) => !x.startsWith("nh:")).length;
+    const lessonsN = lessonKeys.filter((x) => !/^(nh|ab|mr):/.test(x)).length;
+    const abN = lessonKeys.filter((x) => x.startsWith("ab:")).length, mrN = lessonKeys.filter((x) => x.startsWith("mr:")).length;
     const nhDone = lessonKeys.filter((x) => x.startsWith("nh:")).sort((a, b) => st.progress.lessons[b] - st.progress.lessons[a]);
     const avg = results.length ? Math.round(results.reduce((a, x) => a + (x.pct || 0), 0) / results.length) : null;
     const lastAt = Math.max(results[0] ? results[0].at : 0, st.progress && st.progress.at ? st.progress.at : 0);
@@ -1573,6 +1590,8 @@ window.DalilStudy = function (ctx) {
       ${nhDone.length && window.Nahwi ? `<h2 class="sec">🦉 ${ar() ? "نَحْوِي" : "Nahwi grammar"}<span class="small">${num(nhDone.length)}/${num(window.Nahwi.count)}</span></h2>
         <div class="card st-nhkid"><div class="nh-prog thin"><div style="width:${nhDone.length / window.Nahwi.count * 100}%"></div></div>
         <div class="st-nhlist">${nhDone.slice(0, 8).map((x) => `<span>${esc(window.Nahwi.titleOf(x.slice(3)))}</span>`).join("")}</div></div>` : ""}
+      ${[[abN, window.Abtal, "🦊"], [mrN, window.Maryam, "👧"]].filter((x) => x[0] && x[1]).map(([n, M, e]) => `<h2 class="sec">${e} ${M.title}<span class="small">${num(n)}/${num(M.total)}</span></h2>
+        <div class="card st-nhkid"><div class="nh-prog thin"><div style="width:${n / M.total * 100}%"></div></div></div>`).join("")}
       <h2 class="sec">${s("recent")}${st.loading ? `<span class="small">${s("loading")}</span>` : ""}</h2>
       ${results.length ? `<div class="panel">${results.slice(0, 10).map(resultRow).join("")}</div>` : `<div class="panel"><div class="empty">${s("noResults")}</div></div>`}
 
@@ -1833,6 +1852,10 @@ window.DalilStudy = function (ctx) {
       case "say": say(el.dataset.say || ""); break;
       case "nahwi": push({ v: "nahwi", g: g || undefined }); break;
       case "nh": if (window.Nahwi) window.Nahwi.click(el, nhApi); break;
+      case "abtal": push({ v: "abtal", g: g || undefined }); break;
+      case "maryam": push({ v: "maryam", g: g || undefined }); break;
+      case "ab": if (window.Abtal) window.Abtal.click(el, mdApi); break;
+      case "mr": if (window.Maryam) window.Maryam.click(el, mdApi); break;
       case "studyAs": {
         const k = (parent.kids || []).find((x) => x.id === el.dataset.sid); if (!k) break;
         profile = { mode: "parentAs", sid: k.id, name: k.name, grade: k.grade }; saveProfile(); prog = null;
