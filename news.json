@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n28",
+      "date": "2026-11-30",
+      "cat": "exams",
+      "title_ar": "لجنة التعليم بالبرلمان توصي بمنصة إلكترونية لطلاب المدارس الدولية بالخارج ودراسة امتحانات مواد الهوية عن بُعد.. لسه توصيات مش قرار",
+      "title_en": "House Education Committee recommends an e-learning platform for international-school students abroad and studying remote exams for national-identity subjects — recommendations, not a decision",
+      "body_ar": "لجنة التعليم والبحث العلمي في مجلس النواب (برئاسة د. أشرف الشيحي) أصدرت حزمة من 10 توصيات، منها توفير منصة تعليم إلكتروني متكاملة لطلاب المدارس الدولية المصريين في الخارج فيها المناهج المعتمدة لمواد الهوية الوطنية (عربي ودين وتاريخ)، مع دراسة إمكانية عقد الامتحانات عن بُعد عشان الطالب ميضطرش يسافر مصر عشان يمتحن. كمان أوصت بدراسة تخفيف محتوى مناهج مواد الهوية في المدارس الدولية ومنع الازدواجية مع الشهادات العربية. دي توصيات بس ولسه مفيش قرار من وزارة التعليم، وهنحدّث الخبر لو اتنفذ.",
+      "body_en": "The House of Representatives' Education and Scientific Research Committee (chaired by Dr. Ashraf El-Shiehy) issued a package of 10 recommendations, including providing a complete e-learning platform for Egyptian international-school students abroad with the approved curricula for national-identity subjects (Arabic, religion and history), and studying the possibility of holding exams remotely so students don't have to travel to Egypt to sit them. It also recommended studying a lighter national-identity curriculum in international schools and avoiding duplication with Arab certificates. These are recommendations only; the Ministry of Education has not issued a decision yet, and we'll update this item if they are implemented.",
+      "source": "اليوم السابع",
+      "url": "https://www.youm7.com/story/2026/11/30/10-%D8%AA%D9%88%D8%B5%D9%8A%D8%A7%D8%AA-%D9%85%D9%86-%D9%84%D8%AC%D9%86%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D9%85%D9%86%D8%B5%D8%A9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D9%84%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC-%D9%88%D8%AA%D8%AE%D9%81%D9%8A%D9%81/7638581"
+    },
     {
       "id": "n26",
       "date": "2026-11-29",
