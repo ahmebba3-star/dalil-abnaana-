@@ -899,7 +899,7 @@
   const view = document.getElementById("view");
   let cdTimer;
 
-  // نسخة الويب (GitHub Pages): شريط «قريبًا على Google Play» لحد ما التطبيق ينزل للإنتاج
+  // نسخة الويب (GitHub Pages): شريط بيدل على التطبيق في Google Play
   function webSoonBar() {
     if (isNative) return;
     document.documentElement.classList.add("is-web");
@@ -910,7 +910,7 @@
       bar = document.getElementById("webSoon");
     }
     const ar = state.lang === "ar";
-    bar.innerHTML = `<span class="ws-ic" aria-hidden="true">📱</span><span class="ws-t"><b>${ar ? "انتظرونا قريبًا على Google Play" : "Coming soon to Google Play"}</b> ${ar ? "تطبيق أندرويد كامل في الطريق. لحد ما ينزل، استخدموا النسخة دي من المتصفح." : "A full Android app is on its way. Until then, use this browser version."}</span>`;
+    bar.innerHTML = `<span class="ws-ic" aria-hidden="true">📱</span><span class="ws-t"><b>${ar ? "التطبيق متاح على Google Play" : "Now on Google Play"}</b> ${ar ? "نزّله على موبايلك الأندرويد عشان التذكيرات والمكالمات وكل المميزات." : "Get it on your Android phone for reminders, calls and every feature."}</span><a class="ws-go" href="https://play.google.com/store/apps/details?id=com.dalil.egyptiansabroad" target="_blank" rel="noopener">${ar ? "حمّله" : "Get it"}</a>`;
   }
 
   function render() {
