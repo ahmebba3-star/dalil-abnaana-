@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n29",
+      "date": "2026-12-02",
+      "cat": "exams",
+      "title_ar": "نتيجة ابنك محجوبة وهتبعت الورق بالبريد؟ اطبع استمارة الطالب اللي فيها سبب الحجب وابعتها مع المستندات",
+      "title_en": "Result withheld and posting documents? Print the student form showing the reason it was withheld and send it with the documents",
+      "body_ar": "لو نتيجة الطالب في «أبناؤنا في الخارج» اتحجبت وهتبعت الأوراق بالبريد عشان تفكّ الحجب: ادخل حساب ولي الأمر على المنصة الرسمية، واطبع استمارة الطالب اللي ظاهر فيها سبب الحجب، وابعتها في نفس الظرف مع الأصول والمستندات المطلوبة. كده الإدارة تعرف الورق ده تبع مين وعشان إيه وتراجعه أسرع. العنوان: الإدارة المركزية للامتحانات (إدارة أبناؤنا في الخارج)، 16 ش أمين سامي، متفرع من شارع قصر العيني، بجوار عمارات العرايس، المنيرة، السيدة زينب، القاهرة. واحتفظ بصورة من كل حاجة بعتّها ومن إيصال الشحن.",
+      "body_en": "If a student's result in “Our Children Abroad” was withheld and you're posting documents to lift the hold: log in to the parent account on the official platform, print the student form that shows the reason the result was withheld, and send it in the same envelope with the required originals and documents. That way the administration knows whose papers these are and why, and can review them faster. Address: Central Administration for Exams (Our Children Abroad), 16 Amin Sami St, off Qasr El Eini St, next to the Arayes buildings, El Mounira, Sayeda Zeinab, Cairo. Keep a copy of everything you send and of the shipping receipt.",
+      "source": "دليل أبنائنا بالخارج – نصيحة",
+      "url": "https://sabroad.emis.gov.eg"
+    },
     {
       "id": "n28",
       "date": "2026-11-30",
