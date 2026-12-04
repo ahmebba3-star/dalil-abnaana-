@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n31",
+      "date": "2026-12-03",
+      "cat": "community",
+      "title_ar": "✈️ تخفيض على تذاكر مصر للطيران للطلاب المصريين بالخارج من سن 18 لـ29 سنة",
+      "title_en": "✈️ EgyptAir ticket discount for Egyptian students abroad aged 18 to 29",
+      "body_ar": "قطاع الهجرة في وزارة الخارجية أعلن يوم الخميس 3 ديسمبر 2026 إن وزارة الطيران المدني أكدت إن الطلاب المصريين اللي بيدرسوا برا مصر وأعمارهم من 18 لـ29 سنة يقدروا يستفيدوا من التخفيضات المقررة لفئتهم على تذاكر مصر للطيران. الطريقة: تروح أي مكتب لمصر للطيران ومعاك كارنيه الجامعة ساري عشان تثبت إنك طالب، والتخفيض بيتطبق حسب الضوابط المنظمة. الخبر ما حددش نسبة الخصم ولا الخطوط ولا مدة العرض، فاسأل مكتب مصر للطيران عن التفاصيل قبل ما تحجز، خصوصًا لو بتخطط تنزل مصر في إجازة نص السنة.",
+      "body_en": "The Migration Sector of the Ministry of Foreign Affairs announced on Thursday 3 December 2026 that the Ministry of Civil Aviation confirmed Egyptian students studying abroad aged 18 to 29 can benefit from the discounts set for their group on EgyptAir tickets. How: go to any EgyptAir office with a valid university ID card to prove you are a student; the discount is applied under the governing rules. The announcement did not state the discount rate, routes or validity period, so ask the EgyptAir office for details before booking, especially if you plan to travel to Egypt for the mid-year break.",
+      "source": "ماسبيرو (أ ش أ) / بوابة الأهرام",
+      "url": "https://www.maspero.eg/egypt/2026/12/03/1010938/%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9-%D8%AA%D8%AE%D9%81%D9%8A%D8%B6%D8%A7%D8%AA-%D8%B9%D9%84%D9%89-%D8%AA%D8%B0%D8%A7%D9%83%D8%B1-%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86-%D9%84%D9%84%D8%B7%D9%84%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC"
+    },
     {
       "id": "n30",
       "date": "2026-12-02",
