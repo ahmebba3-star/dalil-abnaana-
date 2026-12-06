@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n32",
+      "date": "2026-12-05",
+      "cat": "community",
+      "title_ar": "«بيت الوطن»: الإسكان بتأكد إن مفيش أي تغيير في شروط تخصيص الأراضي للمصريين بالخارج لحد دلوقتي",
+      "title_en": "“Bayt El Watan”: Housing ministry confirms no change so far to land allocation conditions for Egyptians abroad",
+      "body_ar": "وزارة الإسكان أصدرت تنويه يوم السبت 5 ديسمبر 2026 بعد الكلام اللي انتشر عن تغيير طريقة التخصيص في المراحل الجاية من مشروع «بيت الوطن»، ومع الإقبال الكبير على المرحلة الـ11. الوزارة قالت إنه لحد دلوقتي مفيش أي تغييرات في الاشتراطات المقررة للتخصيص، وطلبت من المصريين بالخارج ما يمشوش ورا أي تصريحات أو معلومات مش رسمية عن تعديل الشروط، وإنهم يعتمدوا بس على البيانات الرسمية. أي جديد هيتعلن من خلال القنوات الرسمية للوزارة وهيئة المجتمعات العمرانية.",
+      "body_en": "The Ministry of Housing issued a notice on Saturday 5 December 2026 following talk about changing how land is allocated in upcoming phases of the “Bayt El Watan” project, amid strong demand for Phase 11. The ministry said that, as of now, there are no changes to the allocation conditions in force, and urged Egyptians abroad not to follow any unofficial statements or information about amending the conditions and to rely only on official data. Any new developments will be announced through the official channels of the ministry and the New Urban Communities Authority.",
+      "source": "ماسبيرو / جريدة المال",
+      "url": "https://www.maspero.eg/economy/2026/12/05/1011484/%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86-%D8%AA%D8%B5%D8%AF%D8%B1-%D8%AA%D9%86%D9%88%D9%8A%D9%87-%D8%A8%D8%B4%D8%A3%D9%86-%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D9%8A%D8%B5-%D8%A8%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D9%88%D8%B7%D9%86-%D9%84%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC"
+    },
     {
       "id": "n31",
       "date": "2026-12-03",
