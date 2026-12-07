@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n33",
+      "date": "2026-12-07",
+      "cat": "community",
+      "title_ar": "«معاشك بكرة بالدولار»: الخارجية بتعرّف المصريين بالخارج بوثيقة المعاش الدولارية.. متاحة لكل المصريين بالخارج في أي دولة",
+      "title_en": "“Your Pension Tomorrow in Dollars”: Foreign Ministry introduces the dollar pension policy to Egyptians abroad — open to all Egyptians abroad in any country",
+      "body_ar": "يوم الإثنين 7 ديسمبر 2026 نائب وزير الخارجية للهجرة والمصريين بالخارج السفير نبيل حبشي استضاف رئيس قطاع التأمين البنكي في شركة مصر لتأمينات الحياة في لقاء بث مباشر عن وثيقة «معاشك بكرة بالدولار». الوثيقة متاحة لكل فئات المصريين بالخارج من غير ما تتقيد بدولة الإقامة أو نوع الشغل. تقدر تختار سن الاستحقاق 50 أو 55 أو 60 أو 65 سنة، وتاخد فلوسك يا مبلغ واحد مرة واحدة، يا معاش شهري لمدة 10 أو 15 سنة. فيه حد أدنى وحد أقصى للاشتراك السنوي، واللقاء اتكلم كمان عن مواعيد سداد الأقساط وحق الورثة في حالة الوفاة. للتفاصيل والاشتراك اسأل شركة مصر لتأمينات الحياة أو تابع صفحات وزارة الخارجية.",
+      "body_en": "On Monday 7 December 2026, Deputy Foreign Minister for Migration and Egyptians Abroad Ambassador Nabil Habashi hosted the head of bancassurance at Misr Life Insurance in a live session on the “Your Pension Tomorrow in Dollars” policy. The policy is open to all categories of Egyptians abroad regardless of country of residence or type of work. You can choose an entitlement age of 50, 55, 60 or 65, and receive the money either as a single lump sum or as a monthly pension for 10 or 15 years. There is a minimum and maximum annual contribution, and the session also covered premium payment dates and the heirs' rights in case of death. For details and subscription, contact Misr Life Insurance or follow the Foreign Ministry's pages.",
+      "source": "ماسبيرو",
+      "url": "https://www.maspero.eg/egypt/2026/12/07/1011979/%D9%85%D8%B9%D8%A7%D8%B4%D9%83-%D8%A8%D9%83%D8%B1%D9%87-%D8%A8%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D9%85%D8%AA%D8%A7%D8%AD%D8%A9-%D9%84%D9%83%D8%A7%D9%81%D8%A9-%D9%81%D8%A6%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC-%D8%AF%D9%88%D9%86-%D8%AA%D9%82%D9%8A%D8%AF-%D8%A8%D8%AF%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D8%A5%D9%82%D8%A7%D9%85%D8%A9"
+    },
     {
       "id": "n32",
       "date": "2026-12-05",
