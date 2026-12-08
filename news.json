@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n34",
+      "date": "2026-12-07",
+      "cat": "exams",
+      "title_ar": "📚 الخارجية والتعليم أطلقوا منصة «مدرستك في مصر» أونلاين لأبناء المصريين بالخارج من رابعة ابتدائي لتانية ثانوي",
+      "title_en": "📚 Foreign and Education ministries launch the online “Your School in Egypt” platform for children of Egyptians abroad, from Primary 4 to Secondary 2",
+      "body_ar": "يوم الإثنين 7 ديسمبر 2026 وزارة الخارجية والهجرة وشؤون المصريين بالخارج أعلنت إطلاق منصة إلكترونية ضمن مبادرة «مدرستك في مصر»، بالتعاون مع وزارة التربية والتعليم. المنصة لأبناء المصريين بالخارج من الصف الرابع الابتدائي لحد الصف الثاني الثانوي، وفيها دروس بيشرحها مدرسين متميزين على حسب مناهج وزارة التربية والتعليم. التسجيل والمتابعة من الرابط الرسمي madrastak.moe.edu.eg اللي الوزارتين بيشرفوا عليه. ممكن تفيد ولادك في المذاكرة قبل امتحانات «أبناؤنا في الخارج» (الترم الأول بيبدأ 9 يناير 2027)، بس خد بالك إن المنصة دي للدروس، والتسجيل للامتحانات نفسه لسه من منصة sabroad.emis.gov.eg.",
+      "body_en": "On Monday 7 December 2026, the Ministry of Foreign Affairs, Migration and Egyptian Expatriates announced the launch of an online platform under the “Your School in Egypt” initiative, in cooperation with the Ministry of Education. The platform is for children of Egyptians abroad from Primary 4 to Secondary 2, and offers lessons by distinguished teachers following the Ministry of Education curricula. Registration and follow-up are through the official link madrastak.moe.edu.eg, supervised by both ministries. It can help your children study ahead of the “Our Children Abroad” exams (the first term starts 9 January 2027), but note that this platform is for lessons; exam registration itself is still done on sabroad.emis.gov.eg.",
+      "source": "اليوم السابع / صدى البلد",
+      "url": "https://www.youm7.com/story/2026/12/7/%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-%D8%A5%D8%B7%D9%84%D8%A7%D9%82-%D9%85%D9%86%D8%B5%D8%A9-%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%83-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC/7647078"
+    },
     {
       "id": "n33",
       "date": "2026-12-07",
