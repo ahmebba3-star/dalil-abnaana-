@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n35",
+      "date": "2026-12-07",
+      "cat": "community",
+      "title_ar": "🌾 «مزرعتك في مصر»: بدأ تسليم العقود الموثقة والأراضي المجهزة لحاجزي المرحلة الأولى من المصريين بالخارج",
+      "title_en": "🌾 “Your Farm in Egypt”: delivery of notarized contracts and serviced plots to first-phase expat bookers has begun",
+      "body_ar": "وزارة الخارجية والهجرة وشؤون المصريين بالخارج أعلنت إن تسليم العقود الموثقة وقطع الأراضي المجهزة والمرفقة لحاجزي المرحلة الأولى من مبادرة «مزرعتك في مصر» بدأ يوم 4 ديسمبر 2026، بالتعاون مع شركة تنمية الريف المصري الجديد، وفي نفس اليوم اتفتحت المرافق الخدمية والإدارية للمشروع. باقي الحاجزين هيستلموا أراضيهم بالتتابع، والشركة هي اللي هتتواصل معاهم مباشرة. لو كنت حاجز في المرحلة الأولى، تابع مع شركة الريف المصري الجديد من قنواتها الرسمية بس، وما تتعاملش مع أي وسيط بيطلب فلوس عشان «يسرّع» التسليم.",
+      "body_en": "The Ministry of Foreign Affairs, Migration and Egyptian Expatriates announced that delivery of notarized contracts and serviced, prepared land plots to first-phase bookers of the “Your Farm in Egypt” initiative began on 4 December 2026, in cooperation with the New Egyptian Rural Development Company (Al-Reef Al-Masry), and the project's service and administrative facilities opened the same day. The remaining bookers will receive their plots in turn, and the company will contact them directly. If you booked in the first phase, follow up with the company only through its official channels, and do not deal with any intermediary who asks for money to “speed up” delivery.",
+      "source": "بوابة الأهرام / قناة النيل للأخبار",
+      "url": "https://gate.ahram.org.eg/News/6028989.aspx"
+    },
     {
       "id": "n34",
       "date": "2026-12-07",
