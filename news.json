@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n36",
+      "date": "2026-12-09",
+      "cat": "community",
+      "title_ar": "⚠️ تعميم من وزارة العمل بيمنع إلحاق المصريات بشغلانات معينة برا (رعاية وتمريض منزلي، طبخ، إدارة منزل، خدمة كافيهات).. ونائب بيطالب بسحبه",
+      "title_en": "⚠️ Labour Ministry circular bars placing Egyptian women in certain jobs abroad (home care and nursing, cooking, household management, café service) — an MP demands its withdrawal",
+      "body_ar": "وزارة العمل أصدرت تعميم بتاريخ 1 أبريل 2026 بيمنع إلحاق السيدات المصريات بالعمل في الخارج في مهن زي الرعاية والتمريض المنزلي، والطبخ في البيوت، وإدارة المنزل، وبعض شغلانات الكافيهات وتقديم الأكل والمشروبات. الموضوع اتفتح في الإعلام يوم 8 و9 ديسمبر 2026 بعد ما النائب فريدي البياضي قدّم طلب إحاطة يطالب بسحب التعميم، وقال إنه فيه تمييز ضد المرأة ومخالف للدستور، وإن ستات كتير اتمنعوا يرجعوا لشغلهم بعد إجازة في مصر وخسروا وظايفهم. هيئة مفوضي الدولة أوصت بإلغاء التعميم في الدعوى رقم 45727 لسنة 80 قضائية، والجلسة اتأجلت لـ23 يناير 2027، يعني لسه مفيش حكم نهائي، والوزارة لسه ما ردّتش. لو إنتي أو حد من قرايبك شغالة في واحدة من المهن دي برا، اتأكدي من وضعك مع مكتب التمثيل العمالي أو القنصلية قبل ما تنزلي إجازة.",
+      "body_en": "The Ministry of Labour issued a circular dated 1 April 2026 barring the placement of Egyptian women in jobs abroad such as home care and home nursing, home cooking, household management, and some café jobs serving food and drinks. The issue surfaced in the media on 8–9 December 2026 after MP Freddy El-Bayadi submitted a parliamentary briefing request demanding the circular's withdrawal, saying it discriminates against women and violates the constitution, and that many women were stopped from returning to their jobs after a holiday in Egypt and lost their jobs. The State Commissioners Authority recommended annulling the circular in case No. 45727 of judicial year 80, and the hearing was postponed to 23 January 2027, so there is no final ruling yet, and the ministry has not responded. If you or a relative work abroad in one of these jobs, check your status with the labour attaché office or the consulate before travelling to Egypt on leave.",
+      "source": "العربية / رؤيا نيوز",
+      "url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/09/%D9%85%D8%B5%D8%B1-%D9%85%D8%B7%D8%A7%D9%84%D8%A8-%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9-%D8%A8%D8%B3%D8%AD%D8%A8-%D8%AA%D8%B9%D9%85%D9%8A%D9%85-%D8%AD%D8%B8%D8%B1-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC"
+    },
     {
       "id": "n35",
       "date": "2026-12-07",
