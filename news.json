@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "exams": [
     {
       "id": "t1-2027",
@@ -84,6 +84,17 @@
       "body_en": "The Ministry of Housing issued a notice on Saturday 5 December 2026 following talk about changing how land is allocated in upcoming phases of the “Bayt El Watan” project, amid strong demand for Phase 11. The ministry said that, as of now, there are no changes to the allocation conditions in force, and urged Egyptians abroad not to follow any unofficial statements or information about amending the conditions and to rely only on official data. Any new developments will be announced through the official channels of the ministry and the New Urban Communities Authority.",
       "source": "ماسبيرو / جريدة المال",
       "url": "https://www.maspero.eg/economy/2026/12/05/1011484/%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86-%D8%AA%D8%B5%D8%AF%D8%B1-%D8%AA%D9%86%D9%88%D9%8A%D9%87-%D8%A8%D8%B4%D8%A3%D9%86-%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D9%8A%D8%B5-%D8%A8%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D9%88%D8%B7%D9%86-%D9%84%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC"
+    },
+    {
+      "id": "n37",
+      "date": "2026-12-03",
+      "cat": "consular",
+      "title_ar": "🇮🇳 المصريين المخالفين للإقامة في الهند يقدروا يخرجوا من غير غرامات من 1 ديسمبر لحد 31 مايو 2027",
+      "title_en": "🇮🇳 Egyptians overstaying in India can leave without fines from 1 December 2026 to 31 May 2027",
+      "body_ar": "السفارة المصرية في نيودلهي أعلنت يوم 3 ديسمبر 2026 إن الحكومة الهندية هتدي المواطنين المصريين اللي إقامتهم انتهت وفضلوا في الهند «تصريح خروج معجّل» (EEP) من غير أي غرامات، في الفترة من 1 ديسمبر 2026 لحد 31 مايو 2027. الشروط: ما يكونش عليك أي قضية جنائية أو محاكمة في الهند، ويكون معاك جواز سفر مصري ساري وتذكرة رجوع لمصر سارية. التقديم بيكون أونلاين على موقع مكاتب تسجيل الأجانب الهندية indianfrro.gov.in. الإجراء ده بيشمل كمان المصريين المحتجزين في مراكز الاحتجاز لو مستوفيين نفس الشروط. السفارة بتدعو أي حد ينطبق عليه الكلام ده يتواصل مع السفارة في نيودلهي أو القنصلية في مومباي خلال المهلة.",
+      "body_en": "The Egyptian Embassy in New Delhi announced on 3 December 2026 that the Indian government will grant Egyptian citizens who have overstayed their residence in India an Expedited Exit Permit (EEP) with no fines, from 1 December 2026 to 31 May 2027. Conditions: no involvement in criminal activity or trial in any Indian court, a valid Egyptian passport, and a valid return ticket to Egypt. Applications are made online via the Indian FRRO website indianfrro.gov.in. The measure also covers Egyptians in detention centres who meet the same conditions. The embassy urges eligible citizens to contact the Embassy in New Delhi or the Consulate in Mumbai during the window.",
+      "source": "بوابة الأهرام / المصريون بالخارج",
+      "url": "https://gate.ahram.org.eg/News/6016182.aspx"
     },
     {
       "id": "n31",
