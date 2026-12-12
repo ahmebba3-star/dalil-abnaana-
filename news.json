@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n38",
+      "date": "2026-12-11",
+      "cat": "community",
+      "title_ar": "📱 نازل مصر بموبايلك؟ «تليفوني» بيدّي المصريين بالخارج إعفاء مؤقت من رسوم الموبايل لمدة 90 يوم.. والطلب أونلاين",
+      "title_en": "📱 Coming to Egypt with your phone? “Telephony” gives Egyptians abroad a temporary 90-day exemption from phone fees — apply online",
+      "body_ar": "الجهاز القومي لتنظيم الاتصالات نشر فيديو توضيحي عن خدمة الإعفاء المؤقت من رسوم الموبايلات اللي جاية من برا، من خلال منظومة «تليفوني». الإعفاء للمصريين المقيمين بالخارج والسياح، على الموبايل الشخصي اللي داخل بيه مصر، ومدته لحد 90 يوم من الدخول؛ بعدها لو الموبايل فضل شغال في مصر لازم تدفع الرسوم المقررة. الخطوات: ادخل على موقع «تليفوني» الرسمي، انزل لآخر الصفحة ووافق على الشروط والأحكام، من القائمة (التلات شرط) اختار «إرسال طلب»، حدد صفتك «مغترب»، اكتب بياناتك وارفع المستندات المطلوبة (موضحة في فيديو الجهاز)، وابعت الطلب. المراجعة بتاخد حوالي 3 لـ4 ساعات عمل، وتقدر تتابع حالة الطلب ورسوم الجهاز من نفس الموقع. خد بالك: مفيش قرار بإلغاء ضريبة الموبايلات زي ما بيتقال على السوشيال ميديا (وليد رمضان، نائب رئيس شعبة الاتصالات، نفى ده)، وطلب الإحاطة الخاص بإعفاء دائم لموبايل واحد لكل مغترب لسه اقتراح.",
+      "body_en": "The National Telecom Regulatory Authority (NTRA) published an explainer video on the temporary fee exemption for mobile phones arriving from abroad, through its “Telephony” (تليفوني) system. The exemption covers Egyptians living abroad and tourists, for the personal phone they bring into Egypt, and lasts up to 90 days from entry; after that, if the phone keeps being used in Egypt, the standard fees must be paid. Steps: go to the official “Telephony” website, scroll to the bottom and accept the terms and conditions, open the menu (three lines) and choose “Send request”, select “Expatriate” as your status, enter your details and upload the required documents (shown in the NTRA video), then submit. Review takes about 3–4 working hours, and you can track the request status and the device’s fees on the same website. Note: there is no decision cancelling the phone tax, contrary to social-media claims (Walid Ramadan, deputy head of the telecom traders’ division, denied it), and the parliamentary request for a permanent exemption of one phone per expat is still only a proposal.",
+      "source": "الوفد / البنكير",
+      "url": "https://www.alwafd.news/6021962"
+    },
     {
       "id": "n36",
       "date": "2026-12-09",
