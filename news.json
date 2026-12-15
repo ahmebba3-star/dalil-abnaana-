@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n41",
+      "date": "2026-12-15",
+      "cat": "community",
+      "title_ar": "🇸🇦 تنبيه للمصريين في السعودية: مهلة تصحيح رخص العمل المنتهية بتخلص 31 ديسمبر 2026",
+      "title_en": "🇸🇦 Reminder for Egyptians in Saudi Arabia: the grace period to correct expired work permits ends 31 December 2026",
+      "body_ar": "فاضل حوالي أسبوعين على آخر المهلة اللي وزارة الموارد البشرية السعودية كانت مدّتها في منتصف السنة لحد 31 ديسمبر 2026 لتصحيح أوضاع رخص العمل. المهلة بتخص فئتين من الوافدين: (1) اللي رخصة عمله منتهية من أكتر من 12 شهر، و(2) اللي ما طلعتلوش رخصة عمل خلال 6 شهور من التحاقه بالمنشأة. الوزارة طالبت أصحاب المنشآت والعاملين بتجديد الرخص أو إصدارها قبل نهاية المهلة، وقالت إن اللي مش هيصحّح وضعه هتتطبق عليه الإجراءات النظامية. اتأكد من حالة رخصة عملك، ولو منتهية أو ما اتعملتش كلّم صاحب العمل من دلوقتي وما تستناش آخر يوم. لحد 15 ديسمبر 2026 ما لقيناش إعلان رسمي بتمديد جديد.",
+      "body_en": "About two weeks remain in the grace period for correcting work permits, which the Saudi Ministry of Human Resources extended in mid-year until 31 December 2026. It covers two groups of expatriate workers: (1) those whose work permit expired more than 12 months ago, and (2) those who were not issued a work permit within 6 months of joining their establishment. The ministry urged employers and workers to renew or issue permits before the period ends, and said those who do not correct their status will face the legal procedures. Check the status of your work permit, and if it has expired or was never issued, contact your employer now rather than waiting for the last day. As of 15 December 2026 we found no official announcement of a further extension.",
+      "source": "وزارة الموارد البشرية السعودية / Saudi Gazette",
+      "url": "https://www.hrsd.gov.sa/en/media-center/news/%D8%AA%D9%85%D8%AF%D8%AF-%D9%85%D9%87%D9%84%D8%A9-%D8%AA%D8%B5%D8%AD%D9%8A%D8%AD-%D8%A3%D9%88%D8%B6%D8%A7%D8%B9-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84"
+    },
     {
       "id": "n40",
       "date": "2026-12-13",
