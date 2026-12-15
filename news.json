@@ -31,6 +31,17 @@
   ],
   "news": [
     {
+      "id": "n42",
+      "date": "2026-12-15",
+      "cat": "community",
+      "title_ar": "🛡️ وثيقة تأمين المصريين العاملين بالخارج بـ400 جنيه في السنة: تعويض لحد 100 ألف جنيه عن الفصل التعسفي و250 ألف للعجز الكلي",
+      "title_en": "🛡️ Insurance policy for Egyptians working abroad at EGP 400 a year: up to EGP 100,000 for unfair dismissal and EGP 250,000 for total disability",
+      "body_ar": "رئيس هيئة الرقابة المالية أعلن يوم 15 ديسمبر 2026 إن اتصدر حوالي 140 ألف وثيقة تأمين للمصريين العاملين بالخارج من ساعة تحديثها في أغسطس اللي فات. القسط 400 جنيه في السنة، والوثيقة بتغطي: (1) الفصل التعسفي بتعويض لحد 100 ألف جنيه، بشرط يثبت إنهاء علاقة العمل وترحيل العامل لأسباب خارجة عن إرادته، وده بيشمل العودة الجماعية لأسباب سياسية أو اقتصادية، (2) العجز الكلي المستديم بسبب حادث بـ250 ألف جنيه، (3) تكاليف نقل الجثمان لمصر في حالة الوفاة الطبيعية أو بحادث، حسب شروط الوثيقة. يعني الفصل لوحده من غير ترحيل ممكن ما يكفيش للتعويض، فاقرا الشروط كويس قبل ما تشترك. الوثيقة بتصدرها المجمعة المصرية لتأمين السفر للخارج، وحسب جريدة الوفد الاشتراك أونلاين من موقعها epti-egypt.org أو تطبيق EPTI Egypt.",
+      "body_en": "The head of the Financial Regulatory Authority said on 15 December 2026 that about 140,000 insurance policies for Egyptians working abroad have been issued since the policy was updated last August. The premium is EGP 400 a year, and the policy covers: (1) unfair dismissal, with compensation of up to EGP 100,000, provided it is proven that the employment was terminated and the worker was deported for reasons beyond their control, including collective returns for political or economic reasons; (2) total permanent disability caused by an accident, at EGP 250,000; (3) the cost of transporting the body to Egypt in case of natural or accidental death, under the policy's terms. So dismissal alone, without deportation, may not be enough for compensation; read the terms carefully before subscribing. The policy is issued by the Egyptian travel insurance pool, and according to Al-Wafd you can subscribe online through its website epti-egypt.org or the EPTI Egypt app.",
+      "source": "بوابة الأهرام",
+      "url": "https://gate.ahram.org.eg/News/6033810.aspx"
+    },
+    {
       "id": "n41",
       "date": "2026-12-15",
       "cat": "community",
