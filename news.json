@@ -31,6 +31,28 @@
   ],
   "news": [
     {
+      "id": "n45",
+      "date": "2026-12-16",
+      "cat": "consular",
+      "title_ar": "🏦 عندك حساب في البنك الأهلي أو بنك مصر؟ تقدر تحدّث بياناتك من السفارة أو القنصلية من غير ما تنزل مصر",
+      "title_en": "🏦 Have an account at the National Bank of Egypt or Banque Misr? You can update your data at the embassy or consulate without travelling to Egypt",
+      "body_ar": "سفيرة مصر في سنغافورة فكّرت الجالية يوم 16 ديسمبر 2026 بمبادرة تحديث البيانات البنكية للمصريين بالخارج، وهي مبادرة «حدّث بياناتك في مصر» اللي اتعلنت في 2 أغسطس 2026 مع البنك المركزي والبنك الأهلي المصري وبنك مصر. الخطوات حسب موقع بنك مصر: (1) تروح السفارة أو القنصلية المصرية في بلدك بنفسك. (2) معاك أصل الرقم القومي أو جواز السفر ساري وصورة منه. (3) تملا نموذج تحديث البيانات وتوقّع عليه قدام موظف البعثة. (4) تدفع رسوم تصديق وزارة الخارجية. (5) لو شغلك أو عنوانك مختلف عن اللي في البطاقة، هات إثبات، ولو معاك جنسية تانية هات جواز سفرها. بعدها الورق بيتبعت للبنك، ورسالة SMS بتوصلك لما التحديث يتم. حاملي الجنسية الأمريكية أو الجرين كارد لازم يوقّعوا كمان نموذج W-9. خد بالك: الخدمة في الدول والبعثات المذكورة على موقع البنك، والرسوم والمواعيد بتختلف من بلد لبلد، فاتأكد من بعثتك وشروط بنكك قبل ما تروح.",
+      "body_en": "On 16 December 2026 Egypt's ambassador to Singapore reminded the community there of the bank-data update initiative for Egyptians abroad. This is the “Update Your Data in Egypt” initiative announced on 2 August 2026 with the Central Bank, the National Bank of Egypt and Banque Misr. Steps according to Banque Misr's website: (1) go in person to the Egyptian embassy or consulate in your country. (2) Bring your original valid national ID or passport and a copy. (3) Fill in the data update form and sign it in front of the mission's staff. (4) Pay the Foreign Ministry certification fee. (5) If your job or address differs from what is on your ID, bring proof, and if you hold another nationality, bring that passport. The papers are then sent to the bank, and you receive an SMS when the update is done. US citizens and Green Card holders must also sign a W-9 form. Note: the service is available in the countries and missions listed on the bank's website, and fees and appointments vary by country, so check with your mission and your bank's terms before you go.",
+      "source": "اليوم السابع / ماسبيرو / بنك مصر",
+      "url": "https://www.banquemisr.com/Home/SMEs/Retail%20Banking/Pages/Initiative%20Update%20Your%20Data%20in%20Egypt?sc_lang=ar-EG"
+    },
+    {
+      "id": "n44",
+      "date": "2026-12-16",
+      "cat": "community",
+      "title_ar": "💵 البنك المركزي: تحويلات المصريين بالخارج وصلت لرقم قياسي.. 42.5 مليار دولار في 10 شهور",
+      "title_en": "💵 Central Bank: remittances from Egyptians abroad hit a record $42.5 billion in 10 months",
+      "body_ar": "البنك المركزي المصري أعلن يوم الأربعاء 16 ديسمبر 2026 إن تحويلات المصريين العاملين بالخارج من يناير لأكتوبر 2026 وصلت لحوالي 42.5 مليار دولار، مقابل حوالي 33.9 مليار دولار في نفس الفترة من 2025، يعني زيادة حوالي 25%، وده أعلى رقم اتسجل للفترة دي. وفي شهر أكتوبر 2026 لوحده التحويلات زادت 20.2% ووصلت لحوالي 4.4 مليار دولار، مقابل حوالي 3.7 مليار في أكتوبر 2025. ده خبر للعلم بس، ومفيهوش أي تغيير في قواعد أو رسوم التحويل.",
+      "body_en": "The Central Bank of Egypt announced on Wednesday 16 December 2026 that remittances from Egyptians working abroad reached about $42.5 billion from January to October 2026, compared with about $33.9 billion in the same period of 2025. That is an increase of about 25% and the highest figure recorded for this period. In October 2026 alone, remittances rose 20.2% to about $4.4 billion, compared with about $3.7 billion in October 2025. This is for information only and involves no change to transfer rules or fees.",
+      "source": "البنك المركزي المصري / مباشر / فيتو",
+      "url": "https://www.vetogate.com/5792592"
+    },
+    {
       "id": "n43",
       "date": "2026-12-15",
       "cat": "community",
