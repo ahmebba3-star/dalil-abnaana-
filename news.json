@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n43",
+      "date": "2026-12-15",
+      "cat": "community",
+      "title_ar": "✈️ للمصريين في المنطقة الشرقية بالسعودية: مصر للطيران بترجّع رحلات الدمام برحلة كل يوم",
+      "title_en": "✈️ For Egyptians in Saudi Arabia's Eastern Province: EgyptAir is bringing back Dammam flights, once a day",
+      "body_ar": "مصر للطيران أعلنت يوم الثلاثاء 15 ديسمبر 2026 استئناف رحلاتها بين القاهرة والدمام (مطار الملك فهد الدولي) بواقع رحلة واحدة يوميًا. وحسب RT، الرحلات دي كانت متوقفة من 28 فبراير 2026. الخبر يهم المصريين في الدمام والخبر والظهران والجبيل، خصوصًا اللي ناوي ينزل مصر في إجازة نص السنة. خد بالك: الأخبار المنشورة ما حددتش تاريخ أول رحلة ولا مواعيد الإقلاع، فاتأكد من الميعاد والسعر من موقع مصر للطيران egyptair.com أو أقرب مكتب للشركة قبل ما ترتّب سفرك أو تلغي حجز تاني.",
+      "body_en": "EgyptAir announced on Tuesday 15 December 2026 that it is resuming flights between Cairo and Dammam (King Fahd International Airport), with one flight a day. According to RT, these flights had been suspended since 28 February 2026. The news matters to Egyptians in Dammam, Khobar, Dhahran and Jubail, especially those planning to travel to Egypt for the mid-year break. Note: the published reports did not give the date of the first flight or the departure times, so check the schedule and fare on EgyptAir's website egyptair.com or at the nearest EgyptAir office before arranging your trip or cancelling another booking.",
+      "source": "بوابة الأهرام / اليوم السابع / RT",
+      "url": "https://gate.ahram.org.eg/News/6033986.aspx"
+    },
     {
       "id": "n42",
       "date": "2026-12-15",
