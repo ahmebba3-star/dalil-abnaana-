@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "exams": [
     {
       "id": "t1-2027",
@@ -392,6 +392,17 @@
       "body_en": "National ID card committees started work on Saturday 14 November 2026 at the Egyptian Embassy in Athens and the Consulate General in Milan, and run until 24 November. They handle first-time cards, renewals, lost-card replacement and data corrections; in Athens they work daily from 9:30 a.m. to 6 p.m. Another committee will go to the embassy in Rome, and one to France soon with no date set; earlier committees visited Qatar, Jordan, the UAE, Lebanon, Kuwait and Saudi Arabia. Contact the embassy or consulate first to learn the required documents and book an appointment.",
       "source": "ماسبيرو",
       "url": "https://www.maspero.eg/egypt/2026/11/14/1005509/"
+    },
+    {
+      "id": "n46",
+      "date": "2026-11-09",
+      "cat": "community",
+      "title_ar": "🇦🇪 للمصريين في الإمارات: قواعد مرور جديدة من 1 يناير 2027.. مقعد الأطفال إلزامي لحد 4 سنين، وحد الـ5 عربيات للمقيم اتأجّل",
+      "title_en": "🇦🇪 For Egyptians in the UAE: new traffic rules from 1 January 2027. Child seats mandatory up to age 4, and the 5-car limit for residents is postponed",
+      "body_ar": "اللائحة التنفيذية الجديدة لقانون المرور الاتحادي في الإمارات (قرار مجلس الوزراء رقم 174 لسنة 2026) هيبدأ تطبيقها 1 يناير 2027. أهم اللي يخص الأسر: (1) الأطفال من سن 4 سنين أو أقل لازم يقعدوا في مقعد حماية مناسب لوزنهم وطولهم في الكرسي الخلفي، والاستثناء بشهادة طبية معتمدة ومعاه مرافق جنب الطفل. (2) ممنوع السواقة أكتر من 9 ساعات خلال 24 ساعة. (3) تصريح السكوتر والعجلة الكهربائية للي عنده 15 سنة أو أكتر، وصالح 3 سنين. (4) العربية الخفيفة ممكن ترخيصها يبقى سنتين بدل سنة بشروط. أما الحد الأقصى 5 عربيات لكل مقيم اللي كان ضمن اللائحة، فوزارة الداخلية الإماراتية أجّلته في نوفمبر 2026 لمزيد من الدراسة، ومفيش ميعاد جديد ليه لحد دلوقتي. لو عندك طفل صغير، جهّز المقعد قبل أول يناير، وراجع التفاصيل من وزارة الداخلية الإماراتية أو إدارة المرور في إمارتك.",
+      "body_en": "The new executive regulations of the UAE federal traffic law (Cabinet Decision No. 174 of 2026) take effect on 1 January 2027. The main points for families: (1) Children aged 4 or under must sit in a child seat suited to their weight and height in the rear, with exemptions requiring an approved medical certificate and a companion beside the child. (2) Driving more than 9 hours within 24 hours is not allowed. (3) E-scooter and e-bike permits are for those aged 15 or over and are valid for 3 years. (4) Light vehicles may be registered for two years instead of one, under certain conditions. As for the limit of 5 cars per resident that was part of the regulations, the UAE Ministry of Interior postponed it in November 2026 for further study, and there is no new date so far. If you have a young child, get the seat ready before 1 January, and check the details with the UAE Ministry of Interior or the traffic department in your emirate.",
+      "source": "الشارقة 24 + جلف نيوز",
+      "url": "https://sharjah24.ae/ar/Articles/2026/11/04/a15"
     },
     {
       "id": "n9",
