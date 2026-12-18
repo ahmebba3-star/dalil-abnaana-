@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n49",
+      "date": "2026-12-17",
+      "cat": "community",
+      "title_ar": "🗣️ منصة «اتكلم عربي» الجديدة: التعليم والخارجية أطلقوا منصة تفاعلية لتعليم أولادنا برا العربي وتاريخ مصر",
+      "title_en": "🗣️ New «Speak Arabic» platform: Education and Foreign ministries launch an interactive platform teaching Arabic and Egyptian history to children abroad",
+      "body_ar": "وزارة التربية والتعليم أطلقت يوم 17 ديسمبر منصة «اتكلم عربي» الرقمية التفاعلية لأبناء المصريين بالخارج، بالتعاون مع وزارة الخارجية وفي إطار المبادرة الرئاسية «اتكلم عربي». المنصة فيها حصص رقمية لتعليم العربي لغير الناطقين بيه، ومحتوى عن تراث مصر وتاريخها وحضارتها ورموزها الوطنية. المحتوى متقسّم على 3 فئات عمرية: من 6 لـ9 سنين، ومن 10 لـ13، ومن 14 لـ18 سنة، وبعض الفيديوهات مترجمة لـ8 لغات (عربي، إنجليزي، ألماني، إيطالي، فرنساوي، إسباني، روسي، صيني). الخبر ما ذكرش رابط التسجيل أو رسوم، فتابعوا السفارة أو القنصلية وصفحات وزارة التعليم لحد ما الرابط يتعلن.",
+      "body_en": "On 17 December the Ministry of Education launched «Speak Arabic» (Etkallem Araby), an interactive digital platform for the children of Egyptians abroad, in cooperation with the Ministry of Foreign Affairs and as part of the presidential «Speak Arabic» initiative. It offers digital classes teaching Arabic to non-native speakers, plus content on Egypt's heritage, history, civilization and national symbols. Content is split into three age groups: 6–9, 10–13 and 14–18, and some videos are subtitled or translated into 8 languages (Arabic, English, German, Italian, French, Spanish, Russian, Chinese). The report did not give a registration link or fees, so follow your embassy/consulate and the Education Ministry's pages until the link is announced.",
+      "source": "اليوم السابع",
+      "url": "https://www.youm7.com/story/2026/12/17/%D8%A5%D8%B7%D9%84%D8%A7%D9%82-%D9%85%D9%86%D8%B5%D8%A9-%C2%AB%D8%A7%D8%AA%D9%83%D9%84%D9%85-%D8%B9%D8%B1%D8%A8%D9%8A%C2%BB-%D9%84%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D9%87%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC/7659568"
+    },
     {
       "id": "n45",
       "date": "2026-12-16",
