@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n50",
+      "date": "2026-12-18",
+      "cat": "community",
+      "title_ar": "✈️ للمصريين في الرياض: مصر للطيران راجعة للرياض برحلة يومية في كل اتجاه من الأحد 21 ديسمبر",
+      "title_en": "✈️ For Egyptians in Riyadh: EgyptAir returns to Riyadh with a daily flight each way from Sunday 21 December",
+      "body_ar": "مصر للطيران أعلنت يوم الخميس 18 ديسمبر 2026 إنها هترجّع رحلاتها المنتظمة بين القاهرة والرياض ابتداءً من الأحد 21 ديسمبر 2026، برحلة كل يوم رايح (MS651) ورحلة كل يوم جاي (MS652). الرحلات دي كانت متوقفة من أكتوبر بعد الهجوم اللي حصل في مطار الملك خالد الدولي بالرياض. الحجز من موقع مصر للطيران egyptair.com، أو الكول سنتر في مصر 1717 من الموبايل أو 090070000 من الأرضي، أو الكول سنتر في السعودية ‎+966 12 229 7777، أو مكاتب الشركة ووكلاء السياحة المعتمدين. الخبر يهم اللي ناوي ينزل مصر في إجازة نص السنة؛ اتأكد من مواعيد الإقلاع والسعر قبل ما تحجز.",
+      "body_en": "EgyptAir announced on Thursday 18 December 2026 that it will resume regular flights between Cairo and Riyadh from Sunday 21 December 2026, with one flight a day outbound (MS651) and one flight a day inbound (MS652). These flights had been suspended since October after the attack at King Khalid International Airport in Riyadh. Book through EgyptAir's website egyptair.com, the call center in Egypt (1717 from mobile or 090070000 from landline), the call center in Saudi Arabia (+966 12 229 7777), or EgyptAir sales offices and accredited travel agents. The news matters to anyone planning to travel to Egypt for the mid-year break; check departure times and fares before booking.",
+      "source": "مصراوي / صدى البلد / مباشر",
+      "url": "https://www.masrawy.com/news/news_egypt/details/2026/12/18/3095992/%D9%85%D8%B5%D8%B1-%D9%84%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86-%D8%AA%D8%B3%D8%AA%D8%A3%D9%86%D9%81-%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%D9%87%D8%A7-%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-21-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1"
+    },
     {
       "id": "n49",
       "date": "2026-12-17",
