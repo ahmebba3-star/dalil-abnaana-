@@ -714,7 +714,7 @@ window.DalilStudy = function (ctx) {
   // **bold**, {{ltr math}}, new lines.
   // Purely numeric expressions (3 : 5, 12 − 4 = 8) are kept left-to-right everywhere so a ratio never
   // flips inside Arabic text; algebra with Arabic letters (3س − 5) stays right-to-left like Arabic books.
-  const LTR = (m) => `<bdi dir="ltr" class="m">${m}</bdi>`;
+  const LTR = (m) => `<bdi dir="ltr" class="m${m.length > 36 ? " lg" : ""}">${m}</bdi>`; // long ones may wrap
   function rich(t) {
     const keep = [];
     let h = esc(t).replace(/\{\{(.+?)\}\}/g, (_, m) => { keep.push(LTR(m)); return `\u0001${keep.length - 1}\u0001`; })
@@ -730,6 +730,7 @@ window.DalilStudy = function (ctx) {
     });
     return h
       .replace(/\u0001(\d+)\u0001/g, (_, i) => keep[+i])
+      .replace(/\^\(([^()<>]+)\)|\^([0-9A-Za-z\u0621-\u064a]+)/g, (_, a, b) => `<sup>${a || b}</sup>`) // 2^(n − 1)
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
       .replace(/\n/g, "<br>");
   }
@@ -1056,6 +1057,14 @@ window.DalilStudy = function (ctx) {
     return "";
   }
 
+  // lesson questions: a fixed mixed order per question, so the right answer is not always the first one
+  function mixOpts(q) {
+    const l = optList(q); if (q.t !== "mcq" || q.keep) return l;
+    let h = 7; for (const ch of String(q.id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const out = l.slice();
+    for (let i = out.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = (h >>> 16) % (i + 1); [out[i], out[j]] = [out[j], out[i]]; }
+    return out;
+  }
   function vLesson(r) {
     const c = ensureContent(r.g);
     if (!c || c.status !== "ok") return loadingBlock(c);
@@ -1068,9 +1077,9 @@ window.DalilStudy = function (ctx) {
     const done = !!p.lessons[f.l.id], marked = !!p.marks[f.l.id];
     if (!p.last || p.last.l !== f.l.id) { p.last = { g: r.g, s: sub.id, l: f.l.id }; saveProg(); }
     const check = (f.l.check || []).map((q, qi) => `<div class="st-chk" data-q="${esc(q.id)}">
-        <p class="st-chkq"><span>${num(qi + 1)}</span>${rich(q.q)}${isYoung(r.g) ? `<button class="st-say sm" data-st="say" data-say="${esc(sayText(q.q, q.t === "fill" ? [] : optList(q).map((o) => o.t)))}" aria-label="${s("listen")}">${ic("sound")}</button>` : ""}</p>
+        <p class="st-chkq"><span>${num(qi + 1)}</span>${rich(q.q)}${isYoung(r.g) ? `<button class="st-say sm" data-st="say" data-say="${esc(sayText(q.q, q.t === "fill" ? [] : mixOpts(q).map((o) => o.t)))}" aria-label="${s("listen")}">${ic("sound")}</button>` : ""}</p>
         ${q.t === "fill" ? `<div class="st-fill"><input class="input" dir="auto" autocomplete="off" placeholder="${esc(s("typeAnswer"))}" data-chkin="${esc(q.id)}"><button class="btn" data-st="chkFill" data-q="${esc(q.id)}">${s("check")}</button></div>`
-          : `<div class="st-opts">${optList(q).map((o) => `<button class="st-opt${isEmo(o.t) ? " emo" : ""}" data-st="chk" data-q="${esc(q.id)}" data-k="${esc(String(o.k))}">${rich(o.t)}</button>`).join("")}</div>`}
+          : `<div class="st-opts">${mixOpts(q).map((o) => `<button class="st-opt${isEmo(o.t) ? " emo" : ""}" data-st="chk" data-q="${esc(q.id)}" data-k="${esc(String(o.k))}">${rich(o.t)}</button>`).join("")}</div>`}
         <div class="st-fb" hidden></div>
       </div>`).join("");
     return `

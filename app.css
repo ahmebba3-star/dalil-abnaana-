@@ -609,6 +609,7 @@ main.chat-view { padding-bottom: calc(var(--safe-b) + 96px); }
 .st-t th { background: var(--paper); font-weight: 700; font-size: 13px; }
 .st-t tr:last-child td { border-bottom: 0; }
 bdi.m { font-family: "Alexandria", system-ui, sans-serif; white-space: nowrap; unicode-bidi: isolate; direction: ltr; }
+bdi.m.lg { white-space: normal; overflow-wrap: anywhere; }
 .st-pn { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
 .st-pn .btn { flex: 1; max-width: 49%; font-size: 13px; padding: 0 10px; }
 
