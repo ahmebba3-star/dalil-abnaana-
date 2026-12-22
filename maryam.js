@@ -88,9 +88,11 @@ function vLesson(r) {
       ${x.chk === null ? `<div class="nh-c">${btn("check", "تحقّق ✔", "btn", x.pool.length ? " disabled" : "")}</div>`
         : `<div class="nh-fb ${x.chk ? "good" : "bad"}">${x.chk ? pick(PRAISE) : "الترتيب الصح:"} ${en(x.s.en)}${nextB()}</div>`}`;
   } else if (x.t === "fill") {
-    const parts = x.s.en.split(new RegExp("\\b" + x.s.blank.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i"));
+    // حدود الكلمة بـ \p{L} مش \b، عشان \b مابتتعرفش على حروف زي é (résumé)
+    const m = x.s.en.match(new RegExp("^(|.*?[^\\p{L}\\p{N}_])" + x.s.blank.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\p{N}_])(.*)$", "iu"));
+    const parts = m ? [m[1], m[2]] : [x.s.en, ""];
     body = `<div class="mr-phase">تحدٍّ</div><div class="nh-q">${kid() ? "اختار الكلمة الناقصة ✏️" : "أكمل الفراغ"}</div>
-      <div class="mr-sent" dir="ltr">${parts[0]}<span class="nh-blank">${x.p !== null ? x.s.blank : "____"}</span>${parts.slice(1).join(x.s.blank)}</div><div class="mr-ar">${x.s.ar}</div>
+      <div class="mr-sent" dir="ltr">${parts[0]}<span class="nh-blank">${x.p !== null ? x.s.blank : "____"}</span>${parts[1]}</div><div class="mr-ar">${x.s.ar}</div>
       <div class="ab-opts">${x.o.map((o, j) => { let c = "nh-opt ab-opt mr-opt"; if (x.p !== null) { if (o.toLowerCase() === x.s.blank.toLowerCase()) c += " good"; else if (j === x.p) c += " bad"; }
         return `<button class="${c}" data-st="mr" data-a="pick" data-i="${j}"${x.p !== null ? " disabled" : ""} dir="ltr">${o}</button>`; }).join("")}</div>
       ${x.p !== null ? `<div class="nh-fb ${x.o[x.p].toLowerCase() === x.s.blank.toLowerCase() ? "good" : "bad"}">${x.o[x.p].toLowerCase() === x.s.blank.toLowerCase() ? pick(PRAISE) : "الصح: " + en(x.s.blank)}${nextB()}</div>` : ""}`;

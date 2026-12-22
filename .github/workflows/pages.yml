@@ -40,7 +40,7 @@ jobs:
           cp $PJ/legacy/build/pdf.min.mjs $PJ/legacy/build/pdf.worker.min.mjs www/vendor/pdfjs/
           cp -r $PJ/cmaps $PJ/standard_fonts www/vendor/pdfjs/
           for d in wasm iccs; do if [ -d "$PJ/$d" ]; then cp -r "$PJ/$d" www/vendor/pdfjs/; fi; done
-          sed -i 's#<link rel="stylesheet" href="css/app.css">#<link rel="icon" href="icon.png">\n  <meta property="og:image" content="icon.png">\n  <link rel="stylesheet" href="css/app.css">#' www/index.html
+          sed -i 's#<link rel="stylesheet" href="css/app.css">#<link rel="icon" href="icon.png">\n  <link rel="stylesheet" href="css/app.css">#' www/index.html
           touch www/.nojekyll
       - name: Configure (no ads, no accounts on the web)
         run: node scripts/configure.js

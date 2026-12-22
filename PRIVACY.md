@@ -1,7 +1,7 @@
 # سياسة الخصوصية — دليل أبنائنا بالخارج
 # Privacy Policy — Our Children Abroad Guide
 
-آخر تحديث: 8 نوفمبر 2026
+آخر تحديث: 22 ديسمبر 2026
 
 ## بالعربية
 
@@ -25,7 +25,7 @@
 - **المساعد الذكي (لو استخدمته بس):** سؤالك وآخر رسايل المحادثة بيعدّوا على خادم المساعد بتاعنا على Cloudflare، وهو بيبعتهم لخدمة Google Gemini عشان تكتب الرد. إحنا مش بنحفظ المحادثات. المحادثة بتتحفظ على موبايلك بس، وبتتمسح لما تضغط «محادثة جديدة». اللي بنحفظه على Cloudflare هو عدد الأسئلة اليومي لكل حساب لمدة يومين، عشان الحد اليومي. ولو بلّغت عن رد، بنحفظ السؤال والرد واسمك على جوجل لمدة 90 يوم عشان نراجعهم. جوجل بتعالج الأسئلة حسب [شروط Gemini API](https://ai.google.dev/gemini-api/terms)، ولو الخدمة شغالة على الباقة المجانية، جوجل ممكن تستخدم الأسئلة لتحسين خدماتها. عشان كده متكتبش بيانات شخصية زي رقم الجواز أو الرقم القومي.
 - **حذف الحساب:** تقدر تحذف حسابك وكل بياناته من التطبيق: «أهلي» ← «حذف حسابي». أو تتبع [الخطوات دي](DELETE_ACCOUNT.md).
 
-**الأطفال:** قسم «مذاكرتي» معمول للطلاب من رابعة ابتدائي لتانية ثانوي، وتحت إشراف ولي الأمر. باقي الأقسام موجّهة لأولياء الأمور، والمكالمات العائلية والمساعد الذكي للبالغين بس. مش بنجمع عن الأطفال أي بيانات غير اللي ولي الأمر بيضيفها (الاسم والصف) والتقدم في المذاكرة، ومش بنبيع أي بيانات ولا بنشاركها مع حد لأغراض إعلانية.
+**الأطفال:** قسم «مذاكرتي» معمول للطلاب من KG1 لتانية ثانوي، وتحت إشراف ولي الأمر. وفيه أقسام للأطفال الصغيرين: «أبطال العربية مع ندى» لتعليم القراءة من الحروف، و«إنجليزي مع مريم» وفيه وضع للأطفال من سن 5 سنين. باقي الأقسام موجّهة لأولياء الأمور، والمكالمات العائلية والمساعد الذكي للبالغين بس. مش بنجمع عن الأطفال أي بيانات غير اللي ولي الأمر بيضيفها (الاسم والصف) والتقدم في المذاكرة، ومش بنبيع أي بيانات ولا بنشاركها مع حد لأغراض إعلانية.
 
 **التواصل:** ahmedebbba@gmail.com
 
@@ -48,6 +48,6 @@ Our Children Abroad Guide is an independent app and is not affiliated with any E
 - Exam reminders are scheduled locally on your device.
 - News is downloaded from GitHub and exchange rates from open.er-api.com. These services may log your IP address like any website.
 - The app shows Google AdMob ads in the News section and on Study pages (a small banner, a full-screen ad after some exams at most once every 4 minutes, and an optional ad when a student chooses to reveal an answer in practice). Because children use the app, **every ad request is tagged as child-directed**, non-personalized, and limited to content rated for general audiences. Google processes ad data under the [Google Privacy Policy](https://policies.google.com/privacy) and its policies for children.
-- **Children:** the Study section is made for students from Primary 4 to Secondary 2 under a parent's supervision. Other sections are for parents; Family calls and the AI assistant are for adults only. We collect no data about children beyond what the parent adds (name and grade) and study progress, and we never sell data or share it for advertising.
+- **Children:** the Study section is made for students from KG1 to Secondary 2 under a parent's supervision. It includes sections for young children: Arabic Heroes with Nada (learning to read, starting from the letters) and English with Maryam (with a kids' mode from age 5). Other sections are for parents; Family calls and the AI assistant are for adults only. We collect no data about children beyond what the parent adds (name and grade) and study progress, and we never sell data or share it for advertising.
 
 Contact: ahmedebbba@gmail.com
