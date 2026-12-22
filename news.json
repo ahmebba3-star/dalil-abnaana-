@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n54",
+      "date": "2026-12-21",
+      "cat": "community",
+      "title_ar": "💼 الحكومة بتدرس «أوعية استثمارية» جديدة للمصريين بالخارج عشان يستثمروا مدخراتهم في مصر.. لسه دراسة مش قرار",
+      "title_en": "Government studying new “investment vehicles” for Egyptians abroad to invest their savings in Egypt — still a study, not a decision",
+      "body_ar": "رئيس الوزراء مصطفى مدبولي رأس اجتماع المجموعة الاقتصادية مساء الإثنين 21 ديسمبر 2026، بحضور محافظ البنك المركزي ووزرا المالية والخارجية والاستثمار والتخطيط ورئيس الرقابة المالية. الاجتماع ناقش مقترحات ومبادرات موجهة للمصريين بالخارج، وأكد على تقييم المبادرات الحالية ودراسة تبني مبادرات تانية، منها إنشاء «أوعية استثمارية» تديّ المصريين برا أدوات ادخار واستثمار جوه مصر بدل ما التحويلات تفضل فلوس كاش بس. لحد دلوقتي ما اتعلنش أي تفاصيل عن شكل الأوعية دي أو قيمتها أو شروطها أو ميعادها، يعني الموضوع لسه في مرحلة الدراسة ومفيش حاجة تقدر تشترك فيها. ما تصدقش أي رسالة أو إعلان بيطلب منك تحوّل فلوس على «الأوعية الجديدة» قبل ما يطلع إعلان رسمي من الحكومة أو البنك المركزي.",
+      "body_en": "Prime Minister Mostafa Madbouly chaired a meeting of the Economic Group on the evening of Monday 21 December 2026, attended by the Central Bank governor, the ministers of finance, foreign affairs, investment and planning, and the head of the Financial Regulatory Authority. The meeting discussed proposals and initiatives aimed at Egyptians abroad, and stressed evaluating current initiatives and studying the adoption of others, including creating “investment vehicles” that would give Egyptians abroad savings and investment tools inside Egypt rather than keeping remittances as cash transfers only. No details have been announced yet on the structure, size, conditions or timing of these vehicles, so the matter is still at the study stage and there is nothing to sign up for. Do not trust any message or ad asking you to transfer money into the “new vehicles” before an official announcement from the government or the Central Bank.",
+      "source": "اليوم السابع / القاهرة مباشر",
+      "url": "https://www.youm7.com/story/2026/12/22/%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%AA%D8%A8%D9%86%D9%8A-%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%A5%D9%86%D8%B4%D8%A7%D8%A1-%D8%A3%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC/7664280"
+    },
     {
       "id": "n40",
       "date": "2026-12-21",
