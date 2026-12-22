@@ -63,6 +63,7 @@ window.DalilStudy = function (ctx) {
       parentCta: "تابع أبناءك من أي جهاز",
       parentCtaSub: "سجّل دخول كولي أمر بحساب جوجل، وضيف أبناءك، واربط موبايلاتهم بكود",
       parentCtaBtn: "سجّل الدخول بجوجل",
+      parentCtaWeb: "حمّل التطبيق علشان تتابع أبناءك", parentCtaWebSub: "متابعة الأبناء وربط موبايلاتهم بكود متاحة في تطبيق الأندرويد", parentCtaWebBtn: "حمّله من Google Play",
       stageK: "رياض الأطفال والصفوف الأولى",
       youngNote: "الصف ده للأطفال أقل من 9 سنين، فمفيش حساب للطفل ولا كود ربط. ذاكر معاه من موبايلك، ونتايجه بتتحفظ هنا في متابعته.",
       studyWith: (n) => `ذاكر مع ${n}`, studyWithSub: "افتح الدروس والتدريبات باسمه على موبايلك",
@@ -203,6 +204,7 @@ window.DalilStudy = function (ctx) {
       parentCta: "Follow your children from any device",
       parentCtaSub: "Sign in as a parent with Google, add your children and link their phones with a code",
       parentCtaBtn: "Sign in with Google",
+      parentCtaWeb: "Get the app to follow your children", parentCtaWebSub: "Following your children and linking their phones works in the Android app", parentCtaWebBtn: "Get it on Google Play",
       stageK: "Kindergarten and early grades",
       youngNote: "This grade is for children under 9, so there is no child account or link code. Study together on your phone, and the results are saved here.",
       studyWith: (n) => `Study with ${n}`, studyWithSub: "Open lessons and practice under their name on your phone",
@@ -845,6 +847,12 @@ window.DalilStudy = function (ctx) {
   // prominent sign-in card at the top of the study home and the main home screen
   function parentCta() {
     if (!accountsOn() || me() || (profile && profile.mode === "student" && !profile.unlinked)) return "";
+    // نسخة الويب: حساب ولي الأمر تجريبي (demoBackend) وبيتحفظ على نفس المتصفح بس، فبندل على التطبيق
+    if (!isNative) return `<section class="st-cta">
+      <span class="ic">${ic("family")}</span>
+      <div class="grow"><b>${s("parentCtaWeb")}</b><small>${s("parentCtaWebSub")}</small></div>
+      <div class="st-cta-a"><a class="btn" href="https://play.google.com/store/apps/details?id=com.dalil.egyptiansabroad" target="_blank" rel="noopener">${s("parentCtaWebBtn")}</a></div>
+    </section>`;
     return `<section class="st-cta">
       <span class="ic">${ic("family")}</span>
       <div class="grow"><b>${s("parentCta")}</b><small>${s("parentCtaSub")}</small></div>
