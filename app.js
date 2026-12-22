@@ -1083,7 +1083,7 @@
     }
   });
 
-  /* ================= Ads (news tab + study pages) =================
+  /* ================= Ads (news, exams, consular, registration guide + study pages) =================
    * The study section is used by children, so every ad request is child-directed,
    * non-personalized and rated G (Google Play Families policy). No consent form is needed then. */
   const AD_TEST = { banner: "ca-app-pub-3940256099942544/6300978111", inter: "ca-app-pub-3940256099942544/1033173712", reward: "ca-app-pub-3940256099942544/5224354917" };
@@ -1096,13 +1096,17 @@
       adsReady = true; updateAds();
     } catch (e) { /* ignore */ }
   }
+  // reading pages for parents; never on pages with typing or tools (home, tools, family, assistant, duas, settings)
+  const AD_TABS = ["news", "exams", "consular"];
+  const wantsBanner = () => !!state.country && !sheetOpen && (state.sub ? state.sub === "regguide" : AD_TABS.includes(state.tab) || (inStudy() && Study.wantsBanner()));
+  const BANNER_MARGIN = 64 + 12; // --tab-h + a gap, so a tap on the tab bar doesn't hit the ad
   async function updateAds() {
     const A = P("AdMob"); if (!A || !adsReady) return;
-    const want = !!state.country && !state.sub && !sheetOpen && (state.tab === "news" || (inStudy() && Study.wantsBanner()));
+    const want = wantsBanner();
     view.classList.toggle("with-ad", want);
     try {
       if (want && !bannerShown) {
-        await A.showBanner({ adId: adId("banner", APP_CONFIG.ADMOB_BANNER_ID), adSize: "ADAPTIVE_BANNER", position: "BOTTOM_CENTER", margin: 64, isTesting: !!APP_CONFIG.ADMOB_TESTING, npa: true });
+        await A.showBanner({ adId: adId("banner", APP_CONFIG.ADMOB_BANNER_ID), adSize: "ADAPTIVE_BANNER", position: "BOTTOM_CENTER", margin: BANNER_MARGIN, isTesting: !!APP_CONFIG.ADMOB_TESTING, npa: true });
         bannerShown = true;
       } else if (want && bannerShown) { await A.resumeBanner(); }
       else if (!want && bannerShown) { await A.hideBanner(); }

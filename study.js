@@ -1990,8 +1990,13 @@ window.DalilStudy = function (ctx) {
     fullScreen: () => top().v === "quiz" || top().v === "book",
     reset: () => { if (top().v === "quiz" && quiz && !quiz.done) { confirmExitQuiz(); return false; } reset(); return true; },
     isStudentDevice: () => !!(profile && profile.mode === "student"),
-    // banner only on browsing pages, never during an exam, on results or inside the book
-    wantsBanner: () => !youngNow() && ["home", "grade", "subject", "lessons", "lesson", "sets", "saved", "history"].includes(top().v),
+    // banner only on browsing pages, never during an exam, on results or inside the book, and never for a young child:
+    // the student's chosen grade counts on every page, even while browsing an older grade
+    wantsBanner: () => {
+      const v = top().v, own = profile && profile.grade, g = curGrade() || own;
+      if (isYoung(g) || isYoung(own)) return false;
+      return v === "rfTips" ? !!g : ["home", "grade", "subject", "lessons", "lesson", "sets", "saved", "history"].includes(v);
+    },
     busyView: () => ["book", "quiz"].includes(top().v),
     parentKidsVisible: () => !!(accountsOn() && me())
   };
