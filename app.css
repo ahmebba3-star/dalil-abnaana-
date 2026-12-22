@@ -609,6 +609,7 @@ main.chat-view { padding-bottom: calc(var(--safe-b) + 96px); }
 .st-t th { background: var(--paper); font-weight: 700; font-size: 13px; }
 .st-t tr:last-child td { border-bottom: 0; }
 bdi.m { font-family: "Alexandria", system-ui, sans-serif; white-space: nowrap; unicode-bidi: isolate; direction: ltr; }
+bdi.m.lg { white-space: normal; overflow-wrap: anywhere; }
 .st-pn { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
 .st-pn .btn { flex: 1; max-width: 49%; font-size: 13px; padding: 0 10px; }
 
@@ -748,6 +749,10 @@ main.st-full { padding-bottom: calc(var(--safe-b) + 24px); }
 .pdf-msg { margin: auto; color: #fff; text-align: center; padding: 30px 16px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
 .pdf-msg .btn { background: #fff; color: var(--nile); }
 .pdf-foot { display: flex; justify-content: center; padding-top: 8px; }
+.pdf-mine { display: flex; justify-content: center; padding-top: 8px; }
+.st-pickb { position: relative; cursor: pointer; }
+.st-pickb:focus-within { outline: 2px solid var(--faience); outline-offset: 2px; }
+.sr-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 .pdf-pg { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
 
 /* parent */

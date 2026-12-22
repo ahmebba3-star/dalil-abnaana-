@@ -1,6 +1,6 @@
 {
  "grade": "M1",
- "updated": "2026-11-15",
+ "updated": "2026-12-22",
  "term": 1,
  "note_ar": "منهج الصف الأول الإعدادي الجديد — الفصل الدراسي الأول",
  "subjects": [
@@ -6836,53 +6836,170 @@
        "ar": "المفردات + المضارع البسيط مع ظروف التكرار",
        "en": "المفردات + المضارع البسيط مع ظروف التكرار",
        "body": [
+        "من أول ما بتصحى وتبص في الموبايل لحد ما تقرا كتاب على التابلت قبل النوم، يومك مليان تكنولوجيا. النهارده هتعرف توصف روتينك بالإنجليزي، وتقول بتعمل الحاجة كام مرة.",
+        {
+         "h": "كلمات الوحدة"
+        },
         {
          "table": {
           "head": [
-           "English",
+           "الكلمة",
            "المعنى",
-           ""
+           "مثال"
           ],
           "rows": [
            [
-            "[[e-book]]",
+            "[[ebook]]",
             "كتاب إلكتروني",
-            "📱"
+            "[[I read ebooks at night.]]"
            ],
            [
-            "[[download]]",
-            "يحمّل",
-            "⬇️"
+            "[[laptop]]",
+            "كمبيوتر محمول",
+            "[[He searches on his laptop.]]"
            ],
            [
             "[[smartboard]]",
             "سبورة ذكية",
-            "🖥️"
+            "[[We use the smartboard in class.]]"
+           ],
+           [
+            "[[night mode]]",
+            "الوضع الليلي",
+            "[[Night mode protects your eyes.]]"
+           ],
+           [
+            "[[website]]",
+            "موقع إلكتروني",
+            "[[This website is useful.]]"
            ],
            [
             "[[screen time]]",
-            "وقت الشاشة",
-            "⏱️"
+            "وقت استخدام الشاشة",
+            "[[My screen time is two hours.]]"
            ],
            [
             "[[social media]]",
-            "التواصل الاجتماعي",
-            "💬"
+            "وسائل التواصل",
+            "[[She shares photos on social media.]]"
            ],
            [
-            "[[search]]",
-            "يبحث",
-            "🔎"
+            "[[download]]",
+            "يحمّل",
+            "[[I download apps.]]"
+           ]
+          ]
+         }
+        },
+        {
+         "h": "المضارع البسيط"
+        },
+        "بنستخدمه مع **الحقائق والعادات والروتين اليومي**.",
+        {
+         "table": {
+          "head": [
+           "الشكل",
+           "القاعدة",
+           "مثال"
+          ],
+          "rows": [
+           [
+            "إثبات",
+            "[[I / you / we / they + verb]]",
+            "[[I run every day.]]"
+           ],
+           [
+            "إثبات مع المفرد",
+            "[[he / she / it + verb + s / es / ies]]",
+            "[[He runs every day.]]"
+           ],
+           [
+            "نفي",
+            "[[don't / doesn't + verb]]",
+            "[[I don't ride bikes.]]"
+           ],
+           [
+            "سؤال",
+            "[[Do / Does + subject + verb?]]",
+            "[[Does Noha speak English?]]"
+           ]
+          ]
+         }
+        },
+        {
+         "h": "ظروف التكرار"
+        },
+        {
+         "table": {
+          "head": [
+           "الظرف",
+           "النسبة",
+           "معناه"
+          ],
+          "rows": [
+           [
+            "[[always]]",
+            "{{100%}}",
+            "دائمًا"
+           ],
+           [
+            "[[usually]]",
+            "{{90%}}",
+            "عادةً"
+           ],
+           [
+            "[[often]]",
+            "{{70%}}",
+            "غالبًا"
+           ],
+           [
+            "[[sometimes]]",
+            "{{50%}}",
+            "أحيانًا"
+           ],
+           [
+            "[[rarely]]",
+            "{{10%}}",
+            "نادرًا"
+           ],
+           [
+            "[[never]]",
+            "{{0%}}",
+            "أبدًا"
            ]
           ]
          }
         },
         {
          "ul": [
-          "المضارع البسيط للعادات والروتين: [[I check my email every morning.]]",
-          "[[He / She / It + s/es/ies]]: [[She usually cycles to school.]]",
-          "النفي: [[I don't ride bikes.]] — السؤال: [[Does Noha speak English?]]",
-          "ظروف التكرار قبل الفعل وبعد [[be]]: [[I rarely play video games.]] — [[She is always online.]]"
+          "**قبل** الفعل الأساسي: [[He often uses his tablet.]]",
+          "**بعد** [[am / is / are]]: [[Ali is never late for school.]]",
+          "السؤال عن التكرار: [[How often do you use the computer?]]"
+         ]
+        },
+        {
+         "ex": {
+          "q": "كوّن جملة: [[(she / usually / cycle / to school)]]",
+          "a": "الفاعل [[she]] ⟵ نضيف [[s]] للفعل ⟵ [[cycles]]\nالظرف قبل الفعل الأساسي\n[[She usually cycles to school.]]"
+         }
+        },
+        {
+         "ex": {
+          "q": "ضع الظرف في مكانه: [[Mona is at home on Friday.]] ({{100%}})",
+          "a": "{{100%}} تعني [[always]]\nالفعل هنا [[is]] ⟵ الظرف بعده\n[[Mona is always at home on Friday.]]"
+         }
+        },
+        {
+         "tip": "بعد [[doesn't]] و[[Does]] الفعل يرجع من غير [[s]]: [[She doesn't play]] مش [[She doesn't plays]]. و[[never]] معناها منفي أصلًا، فما نحطش معاها [[don't]]."
+        },
+        {
+         "h": "الخلاصة"
+        },
+        {
+         "ul": [
+          "روتين أو حقيقة ⟵ مضارع بسيط.",
+          "[[he / she / it]] ⟵ الفعل + [[s]].",
+          "الظرف قبل الفعل الأساسي وبعد [[be]]."
          ]
         }
        ],
@@ -6895,7 +7012,8 @@
           "[[use]]",
           "[[using]]"
          ],
-         "a": 0
+         "a": 0,
+         "e": "الفاعل مفرد [[(he)]] والجملة عادة يومية."
         },
         {
          "t": "mcq",
@@ -6905,7 +7023,8 @@
           "[[always]]",
           "[[usually]]"
          ],
-         "a": 0
+         "a": 0,
+         "e": "[[never]] تعني أبدًا، ونسبتها {{0%}}."
         },
         {
          "t": "mcq",
@@ -6915,9 +7034,45 @@
           "[[printer]]",
           "[[keyboard]]"
          ],
-         "a": 0
+         "a": 0,
+         "e": "[[webcam]] كاميرا للكمبيوتر، نستخدمها في مكالمات الفيديو."
+        },
+        {
+         "t": "mcq",
+         "q": "[[Ali ...... late for school.]]",
+         "o": [
+          "[[never is]]",
+          "[[is never]]",
+          "[[never]]",
+          "[[does never]]"
+         ],
+         "a": 1,
+         "e": "الظرف يأتي بعد فعل [[be]]."
+        },
+        {
+         "t": "mcq",
+         "q": "[[...... Noha speak English?]]",
+         "o": [
+          "[[Do]]",
+          "[[Is]]",
+          "[[Does]]",
+          "[[Are]]"
+         ],
+         "a": 2,
+         "e": "[[Noha]] مفرد، فالسؤال بـ [[Does]]."
+        },
+        {
+         "t": "fill",
+         "q": "[[Our teacher shows us videos on the ...... in class.]] (السبورة الذكية)",
+         "a": [
+          "smartboard",
+          "Smartboard",
+          "smart board"
+         ],
+         "e": "سبورة تفاعلية للشرح في الفصل."
         }
-       ]
+       ],
+       "page": 17
       }
      ]
     },
@@ -6932,52 +7087,166 @@
        "ar": "can / can't للقدرة + المضارع المستمر",
        "en": "can / can't للقدرة + المضارع المستمر",
        "body": [
+        "في واحد يفهم أول ما يشوف رسمة، وواحد لازم يسمع الشرح، وواحد ما يفهمش غير لما يجرب بإيده. اعرف نوعك والمذاكرة هتبقى أسهل بكتير.",
+        {
+         "h": "أنماط التعلم"
+        },
         {
          "table": {
           "head": [
-           "English",
-           "المعنى",
-           ""
+           "النمط",
+           "يتعلم أفضل بـ",
+           "مثال"
           ],
           "rows": [
            [
-            "[[visual]]",
-            "بصري",
-            "👁️"
+            "[[visual]] بصري",
+            "الرؤية والصور والخرائط",
+            "[[Visual learners use colorful notes.]]"
            ],
            [
-            "[[auditory]]",
-            "سمعي",
-            "👂"
+            "[[auditory]] سمعي",
+            "السماع والمناقشة",
+            "[[Auditory learners listen to explanations.]]"
            ],
            [
-            "[[kinesthetic]]",
-            "حركي",
-            "🤸"
-           ],
-           [
-            "[[mind map]]",
-            "خريطة ذهنية",
-            "🧠"
-           ],
-           [
-            "[[experiment]]",
-            "تجربة",
-            "🧪"
-           ],
-           [
-            "[[leadership]]",
-            "قيادة",
-            "⭐"
+            "[[kinesthetic]] حركي",
+            "الحركة واللمس والتجربة",
+            "[[Kinesthetic learners build models.]]"
            ]
           ]
          }
         },
         {
+         "h": "كلمات مهمة"
+        },
+        {
+         "table": {
+          "head": [
+           "الكلمة",
+           "المعنى",
+           "مثال"
+          ],
+          "rows": [
+           [
+            "[[mind map]]",
+            "خريطة ذهنية",
+            "[[I draw a mind map.]]"
+           ],
+           [
+            "[[experiment]]",
+            "تجربة",
+            "[[We do experiments in the lab.]]"
+           ],
+           [
+            "[[organize]]",
+            "ينظم",
+            "[[Organize your time.]]"
+           ],
+           [
+            "[[communicate]]",
+            "يتواصل",
+            "[[Teams communicate well.]]"
+           ],
+           [
+            "[[leadership]]",
+            "قيادة",
+            "[[Teamwork teaches leadership.]]"
+           ],
+           [
+            "[[benefit]]",
+            "فائدة",
+            "[[Group work has many benefits.]]"
+           ]
+          ]
+         }
+        },
+        {
+         "h": "القدرة: [[can / can't]]"
+        },
+        {
+         "table": {
+          "head": [
+           "الشكل",
+           "مثال",
+           "المعنى"
+          ],
+          "rows": [
+           [
+            "إثبات",
+            "[[I can swim.]]",
+            "أقدر أسبح"
+           ],
+           [
+            "نفي",
+            "[[I can't answer the question.]]",
+            "مش قادر أجاوب"
+           ],
+           [
+            "سؤال",
+            "[[Can you draw?]]",
+            "تقدر ترسم؟"
+           ]
+          ]
+         }
+        },
+        "بعدها **المصدر** دايمًا، ومفيش [[s]] مع أي فاعل.",
+        {
+         "h": "المضارع المستمر: بيحصل دلوقتي"
+        },
+        {
+         "f": "[[am / is / are + verb + ing]]"
+        },
+        {
+         "table": {
+          "head": [
+           "الشكل",
+           "مثال",
+           "المعنى"
+          ],
+          "rows": [
+           [
+            "إثبات",
+            "[[He is practicing hard.]]",
+            "بيتدرب بجد"
+           ],
+           [
+            "نفي",
+            "[[They aren't playing.]]",
+            "مش بيلعبوا"
+           ],
+           [
+            "سؤال",
+            "[[Are you studying?]]",
+            "بتذاكر؟"
+           ]
+          ]
+         }
+        },
+        "**كلمات دالة**: [[now, right now, at the moment, Look!, Listen!]]. الفرق: [[He plays chess every day.]] عادة، و[[He is playing chess now.]] بيحصل دلوقتي.",
+        {
+         "ex": {
+          "q": "حوّل إلى المضارع المستمر: [[We do experiments in the lab.]]",
+          "a": "الفاعل [[we]] ⟵ [[are]]\nالفعل [[do + ing]] ⟵ [[doing]]\n[[We are doing experiments in the lab.]]"
+         }
+        },
+        {
+         "ex": {
+          "q": "صحح: [[She can swims very well.]] و[[I'm learn new words now.]]",
+          "a": "بعد [[can]] مصدر ⟵ [[She can swim very well.]]\nمع [[now]] و[[am]] نضيف [[ing]] ⟵ [[I'm learning new words now.]]"
+         }
+        },
+        {
+         "tip": "المستمر جزءان، ما ينفعش واحد من غير التاني: [[He reading]] غلط و[[He is read]] غلط. الصح [[He is reading]]."
+        },
+        {
+         "h": "الخلاصة"
+        },
+        {
          "ul": [
-          "[[can / can't + verb]]: [[I can learn by drawing mind maps.]]",
-          "المضارع المستمر [[am/is/are + v-ing]] للي بيحصل دلوقتي أو الفترة دي: [[We are studying for the exam this week.]]",
-          "الفرق: [[He plays chess every day.]] (عادة) — [[He is playing chess now.]] (دلوقتي)"
+          "[[visual]] شوف، [[auditory]] اسمع، [[kinesthetic]] اتحرك وجرب.",
+          "[[can / can't]] + مصدر من غير [[s]] ولا [[to]].",
+          "الآن ⟵ [[am / is / are + ing]]."
          ]
         }
        ],
@@ -6990,7 +7259,8 @@
           "[[listening to music]]",
           "[[moving around]]"
          ],
-         "a": 0
+         "a": 0,
+         "e": "[[visual]] مرتبطة بالرؤية."
         },
         {
          "t": "mcq",
@@ -7000,7 +7270,8 @@
           "[[take]]",
           "[[takes]]"
          ],
-         "a": 0
+         "a": 0,
+         "e": "[[Be quiet!]] تدل على أن الحدث الآن، و[[students]] جمع."
         },
         {
          "t": "mcq",
@@ -7010,30 +7281,223 @@
           "[[cans]]",
           "[[is can]]"
          ],
-         "a": 0
+         "a": 0,
+         "e": "[[can]] لا يتغير مع أي فاعل."
+        },
+        {
+         "t": "mcq",
+         "q": "[[Listen! The girls ......]]",
+         "o": [
+          "[[sing]]",
+          "[[is singing]]",
+          "[[are singing]]",
+          "[[sings]]"
+         ],
+         "a": 2,
+         "e": "[[girls]] جمع والحدث الآن."
+        },
+        {
+         "t": "mcq",
+         "q": "[[...... learners like to do experiments and build models.]]",
+         "o": [
+          "[[Visual]]",
+          "[[Auditory]]",
+          "[[Digital]]",
+          "[[Kinesthetic]]"
+         ],
+         "a": 3,
+         "e": "يتعلمون بالحركة والتجربة باليد."
+        },
+        {
+         "t": "tf",
+         "q": "[[He can to speak English.]] جملة صحيحة.",
+         "a": false,
+         "e": "لا نضع [[to]] بعد [[can]]، والصحيح [[He can speak English.]]"
         }
-       ]
+       ],
+       "page": 31
       }
      ]
     },
     {
      "id": "m1e-u3",
      "term": 1,
-     "ar": "The Past",
-     "en": "The Past",
+     "ar": "Role Models",
+     "en": "Role Models",
      "lessons": [
       {
        "id": "m1e-l3",
        "ar": "الماضي البسيط Past Simple",
        "en": "الماضي البسيط Past Simple",
        "body": [
+        "كل بطل وراه حكاية: اتولد فين، درس إيه، وعمل إيه؟ عشان نحكي قصة الدكتورة سميرة موسى أو أي قدوة بالإنجليزي، محتاجين زمن **الماضي البسيط**. (الوحدة دي في الكتاب اسمها [[Role Models]].)",
+        {
+         "h": "كلمات الوحدة"
+        },
+        {
+         "table": {
+          "head": [
+           "الكلمة",
+           "المعنى",
+           "مثال"
+          ],
+          "rows": [
+           [
+            "[[hero]]",
+            "بطل",
+            "[[She was a true hero.]]"
+           ],
+           [
+            "[[role model]]",
+            "قدوة",
+            "[[My mother is my role model.]]"
+           ],
+           [
+            "[[inspire]]",
+            "يلهم",
+            "[[Her story inspires us.]]"
+           ],
+           [
+            "[[brave]]",
+            "شجاع",
+            "[[The soldiers were brave.]]"
+           ],
+           [
+            "[[kind]]",
+            "عطوف",
+            "[[He is kind to everyone.]]"
+           ],
+           [
+            "[[determined]]",
+            "مُصِرّ",
+            "[[She was determined to study physics.]]"
+           ],
+           [
+            "[[achievement]]",
+            "إنجاز",
+            "[[It was a big achievement.]]"
+           ]
+          ]
+         }
+        },
+        {
+         "h": "إمتى نستخدم الماضي البسيط؟"
+        },
+        "مع حدث **بدأ وانتهى** في الماضي. **كلمات دالة**: [[yesterday, last week, two days ago, in 1952]].",
+        {
+         "table": {
+          "head": [
+           "الشكل",
+           "القاعدة",
+           "مثال"
+          ],
+          "rows": [
+           [
+            "إثبات",
+            "[[subject + verb (past)]]",
+            "[[We moved to Luxor three years ago.]]"
+           ],
+           [
+            "نفي",
+            "[[didn't + verb]]",
+            "[[Nada didn't go to school yesterday.]]"
+           ],
+           [
+            "سؤال",
+            "[[Did + subject + verb?]]",
+            "[[Did you finish?]]"
+           ],
+           [
+            "سؤال بأداة",
+            "[[Wh- + did + subject + verb?]]",
+            "[[Where did you go last summer?]]"
+           ]
+          ]
+         }
+        },
+        {
+         "h": "الأفعال المنتظمة"
+        },
         {
          "ul": [
-          "المنتظم: [[+ed]]: [[visited — studied — stopped]]",
-          "الشاذ يتحفظ: [[go → went]] ، [[see → saw]] ، [[make → made]] ، [[write → wrote]] ، [[buy → bought]]",
-          "النفي: [[didn't + verb]]: [[I didn't watch TV yesterday.]]",
-          "السؤال: [[Did + subject + verb?]]: [[Did you finish your homework?]]",
-          "كلمات دالة: [[yesterday — last week — ago — in 2020]]"
+          "أغلب الأفعال + [[ed]]: [[help — helped]]، والمنتهي بـ [[e]] نضيف [[d]]: [[move — moved]].",
+          "ساكن قبل [[y]] ⟵ [[ied]]: [[study — studied]].",
+          "فعل قصير زي [[stop]] نكرر آخر حرف: [[stopped]]."
+         ]
+        },
+        {
+         "h": "أفعال شاذة لازم تتحفظ"
+        },
+        {
+         "table": {
+          "head": [
+           "المضارع",
+           "الماضي",
+           "المعنى"
+          ],
+          "rows": [
+           [
+            "[[go]]",
+            "[[went]]",
+            "يذهب"
+           ],
+           [
+            "[[buy]]",
+            "[[bought]]",
+            "يشتري"
+           ],
+           [
+            "[[get]]",
+            "[[got]]",
+            "يحصل على"
+           ],
+           [
+            "[[have]]",
+            "[[had]]",
+            "يملك"
+           ],
+           [
+            "[[spend]]",
+            "[[spent]]",
+            "يقضي"
+           ],
+           [
+            "[[win]]",
+            "[[won]]",
+            "يفوز"
+           ],
+           [
+            "[[write]]",
+            "[[wrote]]",
+            "يكتب"
+           ]
+          ]
+         }
+        },
+        "**فعل [[be]] في الماضي**: [[I / he / she / it + was]] و[[we / you / they + were]]. والنفي [[wasn't / weren't]]، والسؤال [[Were you happy?]] من غير [[did]].",
+        {
+         "ex": {
+          "q": "[[We ...... (be) happy because my brother ...... (buy) a new car last week.]]",
+          "a": "[[we]] ⟵ [[were]]\nماضي [[buy]] شاذ ⟵ [[bought]]\n[[We were happy because my brother bought a new car last week.]]"
+         }
+        },
+        {
+         "ex": {
+          "q": "حوّل للماضي: [[Where does Aziz go on vacation?]]",
+          "a": "[[does]] ⟵ [[did]]\nالفعل بعد [[did]] يظل مصدرًا ⟵ [[go]]\n[[Where did Aziz go on vacation?]]"
+         }
+        },
+        {
+         "tip": "[[did]] خدت الماضي لوحدها، فالفعل بعدها مصدر: [[She didn't went]] غلط، والصح [[She didn't go]]."
+        },
+        {
+         "h": "الخلاصة"
+        },
+        {
+         "ul": [
+          "حدث انتهى ⟵ ماضي بسيط.",
+          "منتظم + [[ed]]، والشاذ يُحفظ.",
+          "بعد [[did / didn't]] مصدر، و[[was / were]] من غير [[did]]."
          ]
         }
        ],
@@ -7046,7 +7510,8 @@
           "[[visit]]",
           "[[visits]]"
          ],
-         "a": 0
+         "a": 0,
+         "e": "[[last Friday]] تدل على الماضي، و[[visit]] فعل منتظم."
         },
         {
          "t": "mcq",
@@ -7056,7 +7521,8 @@
           "[[went]]",
           "[[goes]]"
          ],
-         "a": 0
+         "a": 0,
+         "e": "بعد [[didn't]] يأتي المصدر."
         },
         {
          "t": "mcq",
@@ -7066,9 +7532,44 @@
           "[[Do]]",
           "[[Were]]"
          ],
-         "a": 0
+         "a": 0,
+         "e": "الفعل الأساسي [[see]] مع [[yesterday]]، فالسؤال بـ [[Did]]."
+        },
+        {
+         "t": "mcq",
+         "q": "[[Adel ...... late for school yesterday.]]",
+         "o": [
+          "[[were]]",
+          "[[is]]",
+          "[[was]]",
+          "[[did]]"
+         ],
+         "a": 2,
+         "e": "[[Adel]] مفرد، وماضي [[is]] هو [[was]]."
+        },
+        {
+         "t": "mcq",
+         "q": "[[My mother works hard and helps others. She is my ......]]",
+         "o": [
+          "[[award]]",
+          "[[role model]]",
+          "[[medal]]",
+          "[[website]]"
+         ],
+         "a": 1,
+         "e": "[[role model]] تعني قدوة نحب أن نكون مثلها."
+        },
+        {
+         "t": "fill",
+         "q": "[[Dr. Gamal Hemdan ...... (win) the State Appreciation Award in 1986.]]",
+         "a": [
+          "won",
+          "Won"
+         ],
+         "e": "[[win]] فعل شاذ وماضيه [[won]]."
         }
-       ]
+       ],
+       "page": 45
       }
      ]
     }
