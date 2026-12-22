@@ -186,6 +186,13 @@ jobs:
             ./gradlew --no-daemon assembleDebug
           fi
 
+      - name: Check permissions (approximate location only)
+        run: |
+          F=$(find android/app/build/intermediates -path '*merged_manifest*' -name AndroidManifest.xml)
+          if [ -z "$F" ]; then echo "::error::Merged manifest not found"; exit 1; fi
+          if grep -H ACCESS_FINE_LOCATION $F; then echo "::error::Precise location is back in the app manifest"; exit 1; fi
+          grep -H ACCESS_COARSE_LOCATION $F
+
       - name: Collect files
         run: |
           VER=$(node -p "require('./package.json').version")

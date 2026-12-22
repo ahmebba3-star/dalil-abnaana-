@@ -14,7 +14,6 @@ const perms = [
   "android.permission.INTERNET",
   "android.permission.POST_NOTIFICATIONS",
   "android.permission.ACCESS_COARSE_LOCATION",
-  "android.permission.ACCESS_FINE_LOCATION",
   "android.permission.RECORD_AUDIO",
   "android.permission.MODIFY_AUDIO_SETTINGS",
   "android.permission.VIBRATE"
@@ -22,6 +21,9 @@ const perms = [
 for (const p of perms) {
   if (!m.includes(`"${p}"`)) m = m.replace("</manifest>", `    <uses-permission android:name="${p}" />\n</manifest>`);
 }
+// الموقع لمواقيت الصلاة بس، والتقريبي يكفي: نشيل الدقيق حتى لو مكتبة ضافته (سياسة Google Play)
+if (!m.includes("xmlns:tools")) m = m.replace(/<manifest/, '<manifest xmlns:tools="http://schemas.android.com/tools"');
+if (!m.includes("ACCESS_FINE_LOCATION")) m = m.replace("</manifest>", `    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />\n</manifest>`);
 if (!m.includes("com.google.android.gms.ads.APPLICATION_ID")) {
   m = m.replace(/<application([^>]*)>/, `<application$1>\n        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${admobAppId}" />`);
 } else {
@@ -34,6 +36,14 @@ if (!m.includes("default_notification_icon")) {
 }
 if (!m.includes('android:supportsRtl="true"')) m = m.replace(/<application/, '<application android:supportsRtl="true"');
 fs.writeFileSync(mPath, m);
+
+// 1a) Capacitor بيطلب الموقع الدقيق والتقريبي مع بعض، ومن غير الدقيق بيرفض على أندرويد 11 والأقدم: نطلب التقريبي بس
+const chrome = path.join(root, "node_modules/@capacitor/android/capacitor/src/main/java/com/getcapacitor/BridgeWebChromeClient.java");
+const both = "geoPermissions = { Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION };";
+const coarse = "geoPermissions = { Manifest.permission.ACCESS_COARSE_LOCATION };";
+const java = fs.readFileSync(chrome, "utf8");
+if (java.includes(both)) fs.writeFileSync(chrome, java.replace(both, coarse));
+else if (!java.includes(coarse)) throw new Error("Capacitor changed its location prompt: review BridgeWebChromeClient.java");
 
 // 1b) resources: ringtone, notification icon and color
 const res = path.join(root, "android/app/src/main/res");
