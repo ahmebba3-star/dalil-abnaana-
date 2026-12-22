@@ -54,7 +54,9 @@ window.DalilStudy = function (ctx) {
       noSets: "مفيش أسئلة هنا لسه.",
       expected: "امتحانات تجريبية متوقعة", unitReview: "مراجعة على الوحدات",
       contentNote: "الشرح والأسئلة دي للتدريب ومن إعداد التطبيق. المرجع الرسمي هو كتاب الوزارة.",
-      bookNone: "كتب الوزارة هتتاح جوه التطبيق قريبًا إن شاء الله. لحد ما تتاح، استخدم الشرح والمراجعة، وكل درس مكتوب فيه رقم صفحته في كتابك.",
+      bookNone: "لو عندك الكتاب ملف PDF على جهازك، اختاره مرة واحدة وهيتحفظ هنا وتقراه من غير نت. الملف بيفضل على جهازك ومش بيترفع في أي مكان.",
+      bookMineSub: "ملف PDF من جهازك، بيتفتح هنا", pickBook: "اختار ملف الكتاب (PDF)", changeBook: "غيّر الملف", bookSaving: "بيتحفظ الكتاب…",
+      bookNotPdf: "الملف ده مش PDF. اختار ملف كتاب PDF.", bookBig: "الملف كبير جدًا (أكتر من 200 ميجا).", bookNoSpace: "مقدرناش نحفظ الكتاب. فضّي مساحة على جهازك وجرب تاني.", bookGone: "ملف الكتاب مش موجود على جهازك. اختاره تاني.",
       bookOpenLib: "افتح مكتبة الوزارة",
       bookPage: (n) => `صفحة ${n} في كتاب الوزارة`,
       officialExam: "امتحان رسمي من الوزارة",
@@ -192,7 +194,9 @@ window.DalilStudy = function (ctx) {
       noSets: "No questions here yet.",
       expected: "Expected mock exams", unitReview: "Unit review",
       contentNote: "These lessons and questions are practice material written for the app. The Ministry book is the official reference.",
-      bookNone: "Ministry books will be available in the app soon. Meanwhile, use the lessons and reviews; every lesson shows its page number in your book.",
+      bookNone: "If you have the book as a PDF on your device, choose it once and it will be kept here to read offline. The file stays on your device and is never uploaded.",
+      bookMineSub: "Your own PDF, opens here", pickBook: "Choose the book file (PDF)", changeBook: "Change file", bookSaving: "Saving the book…",
+      bookNotPdf: "That file isn't a PDF. Choose a PDF book.", bookBig: "That file is too large (over 200 MB).", bookNoSpace: "Couldn't save the book. Free some space on your device and try again.", bookGone: "The book file is no longer on your device. Choose it again.",
       bookOpenLib: "Open the Ministry library",
       bookPage: (n) => `Page ${n} in the Ministry book`,
       officialExam: "Official Ministry exam",
@@ -978,7 +982,8 @@ window.DalilStudy = function (ctx) {
     const wn = wrongCount(r.g, sub.id);
     const savedN = allLessons(sub).filter((l) => P_().marks[l.id]).length;
     const pastN = (sub.sets || []).filter((x) => x.kind === "past" && (x.term || 1) === t && ((x.q || []).length || x.pdf)).length;
-    const bookN = (sub.books || []).filter((b) => (b.term || 1) === t && b.url).length;
+    const books = termBooks(sub, t);
+    const bookN = books.filter((b) => b.url).length, bookMine = books.some((b, i) => myBook(r.g, sub.id, t, i));
     const revN = (sub.sets || []).filter((x) => x.kind !== "past" && (x.term || 1) === t && (x.q || []).length).length;
     const tile = (act, icn, title, sub2, extra) => `<button class="st-big" data-st="${act}" data-g="${esc(r.g)}" data-s="${esc(sub.id)}"${extra || ""}>
       <span class="ic">${ic(icn)}</span><b>${title}</b><small>${sub2}</small></button>`;
@@ -990,7 +995,7 @@ window.DalilStudy = function (ctx) {
         ${ring(st.total ? st.doneN / st.total * 100 : 0, 58, s("stats", num(st.doneN), num(st.total)))}
       </section>
       <div class="st-bigs">
-        ${tile("book", "study", s("book"), bookN ? s("bookSub") : s("soon"))}
+        ${tile("book", "study", s("book"), bookN ? s("bookSub") : bookMine ? s("bookMineSub") : s("pickBook"))}
         ${tile("lessons", "list", s("explain"), st.total ? s("lessonsN", num(st.total)) : s("soon"))}
         ${isYoung(r.g) ? tile("sets", "target", s("practiceT"), revN ? s("practiceSub") : s("soon"), ' data-k="review"') + (pastN ? tile("sets", "archive", s("past"), s("pastSub"), ' data-k="past"') : "") : `
         ${tile("sets", "archive", s("past"), pastN ? s("pastSub") : s("soon"), ' data-k="past"')}
@@ -1406,17 +1411,40 @@ window.DalilStudy = function (ctx) {
 
   /* ================= Book viewer (pdf.js) ================= */
   let pdf = null; // { url, doc, n, zoom, obs, pageObs, rendered:Set, key }
+  // a book file the user picked from their own device: kept in the same offline store, under a local address
+  const MYB = "study:myBooks", MYB_URL = "https://my-books.local/";
+  const termBooks = (sub, t) => { const l = (sub.books || []).filter((b) => (b.term || 1) === t); return l.length ? l : [{ term: t, ar: "", en: "" }]; };
+  const myKey = (g, sid, t, i) => [g, sid, t, i].join("-");
+  const myBook = (g, sid, t, i) => { const k = myKey(g, sid, t, i), m = store.get(MYB, {})[k]; return m ? { key: k, name: m.name, url: MYB_URL + k + "?" + m.at } : null; };
+  const pickBookBtn = (key, label, cls) => `<label class="btn ${cls} st-pickb">${icon("plus")}${label}<input type="file" accept="application/pdf,.pdf" data-bookpick="${esc(key)}" class="sr-file"></label>`;
+  async function saveMyBook(key, file) {
+    if (!file) return;
+    if (file.size > 200 * 1048576) return toast(s("bookBig"));
+    const head = new Uint8Array(await file.slice(0, 1024).arrayBuffer());
+    if (!String.fromCharCode.apply(null, head).includes("%PDF-")) return toast(s("bookNotPdf"));
+    toast(s("bookSaving"));
+    const all = store.get(MYB, {}), old = all[key], at = Date.now();
+    try {
+      const cache = await caches.open("dalil-books");
+      await cache.put(MYB_URL + key + "?" + at, new Response(file, { headers: { "Content-Type": "application/pdf" } }));
+      if (old) await cache.delete(MYB_URL + key + "?" + old.at);
+    } catch (e) { return toast(s("bookNoSpace")); }
+    all[key] = { name: String(file.name || "").slice(0, 120), at }; store.set(MYB, all);
+    closePdf(); ctx.refresh(true);
+  }
   function vBook(r) {
     const c = ensureContent(r.g);
     if (!c || c.status !== "ok") return loadingBlock(c);
     const sub = subjectOf(r.g, r.s); if (!sub) return "";
-    const books = r.pdf ? [{ url: r.pdf, ar: r.title, en: r.title }] : (sub.books || []).filter((b) => (b.term || 1) === term());
-    const pick = books[r.b || 0];
-    const lib = (pick && pick.page) || catalog.library || DEFAULT_CATALOG.library;
+    const books = r.pdf ? [{ url: r.pdf, ar: r.title, en: r.title }] : termBooks(sub, term());
+    const official = books[r.b || 0] || books[0];
+    const key = myKey(r.g, r.s, term(), r.b || 0), mine = r.pdf || official.url ? null : myBook(r.g, r.s, term(), r.b || 0);
+    const pick = mine ? Object.assign({}, official, { url: mine.url }) : official;
     const chips = books.length > 1 ? `<div class="chips">${books.map((b, i) => `<button class="chip" data-st="bookPick" data-i="${i}" aria-pressed="${(r.b || 0) === i}">${esc(N(b) || s("book"))}</button>`).join("")}</div>` : "";
-    if (!pick || !pick.url) {
+    if (!pick.url) {
       return `<h2 class="page-title">${s("book")} — ${esc(N(sub))}</h2>${chips}
-        <div class="st-soon">${ic("study")}<b>${s("soon")}</b><p>${s("bookNone")}</p>
+        <div class="st-soon">${ic("study")}<b>${esc(N(pick) || s("book"))}</b><p>${s("bookNone")}</p>
+        ${pickBookBtn(key, s("pickBook"), "")}
         <button class="btn ghost" data-st="lessons" data-g="${esc(r.g)}" data-s="${esc(sub.id)}">${ic("list")}${s("explain")}</button></div>`;
     }
     return `<div class="pdf-wrap">
@@ -1428,6 +1456,7 @@ window.DalilStudy = function (ctx) {
       </div>
       <div class="pdf-pages" id="pdfPages" data-url="${esc(pick.url)}"><div class="pdf-msg">${s("bookLoading")}<span class="pdf-prog" id="pdfProg"></span></div></div>
       <div class="pdf-foot"><button class="pdf-pg" data-st="goPage" id="pdfPg">—</button></div>
+      ${mine ? `<div class="pdf-mine">${pickBookBtn(key, s("changeBook"), "ghost")}</div>` : ""}
     </div>`;
   }
   let pdfjsP = null;
@@ -1445,6 +1474,7 @@ window.DalilStudy = function (ctx) {
   async function fetchBook(url, onProg) {
     let cache = null;
     try { cache = await caches.open("dalil-books"); const hit = await cache.match(url); if (hit) return new Uint8Array(await hit.arrayBuffer()); } catch (e) { cache = null; }
+    if (url.startsWith(MYB_URL)) throw new Error("gone");
     let bytes = null;
     try {
       const res = await fetch(url);
@@ -1491,6 +1521,10 @@ window.DalilStudy = function (ctx) {
     } catch (e) {
       if (pdf !== mine) return;
       pdf = null;
+      if (url.startsWith(MYB_URL)) { // cleared by the system, or a damaged file: ask for it again
+        const all = store.get(MYB, {}); delete all[url.slice(MYB_URL.length).split("?")[0]]; store.set(MYB, all);
+        toast(s("bookGone")); ctx.refresh(false); return;
+      }
       const cur = document.getElementById("pdfPages");
       if (cur) cur.innerHTML = `<div class="pdf-msg">${s("bookFail")}<button class="btn ghost" data-st="bookRetry">${ic("redo")}${s("tryAgain")}</button></div>`;
     }
@@ -1851,7 +1885,7 @@ window.DalilStudy = function (ctx) {
       }
       case "history": push({ v: "history" }); break;
       case "clearBooks":
-        (async () => { try { await caches.delete("dalil-books"); } catch (er) { /* ignore */ } toast(s("clearedBooks")); })();
+        (async () => { try { await caches.delete("dalil-books"); store.set(MYB, {}); } catch (er) { /* ignore */ } toast(s("clearedBooks")); })();
         break;
       case "resetLocal":
         confirmSheet(s("resetLocalQ"), s("resetLocal"), s("del"), async () => { store.set(progKey(), {}); prog = null; if (Raf) Raf.resetWho(); toast(s("resetDone")); refresh(); }, true);
@@ -1951,7 +1985,10 @@ window.DalilStudy = function (ctx) {
     if (Soc) Soc.mount(root, r);
     if (!root) { if (pdf) closePdf(); return; }
     if (r.v === "quiz") mountQuiz(root); else stopTimer();
-    if (r.v === "book") mountBook(root);
+    if (r.v === "book") {
+      root.querySelectorAll("[data-bookpick]").forEach((el) => el.addEventListener("change", () => saveMyBook(el.dataset.bookpick, el.files && el.files[0])));
+      mountBook(root);
+    }
     else if (pdf) closePdf();
   }
   function onBack() {
