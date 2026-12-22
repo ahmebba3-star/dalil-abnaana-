@@ -597,8 +597,8 @@ window.DalilStudy = function (ctx) {
   /* ---- syncing progress to the parent's account ---- */
   const synced = () => !!(profile && profile.sid && (profile.mode === "student" || profile.mode === "parentAs") && backend);
   // the parent's cached view of this child is stale once something new is saved
-  function syncResult(r) { if (synced()) { delete parent.stats[profile.sid]; backend.addResult(profile.sid, r).catch(() => {}); } }
-  function syncLesson(id) { if (synced()) { delete parent.stats[profile.sid]; backend.lesson(profile.sid, id).catch(() => {}); } }
+  function syncResult(r, fixed) { if (Raf) Raf.event("quiz", Object.assign({ fixed }, r)); if (synced()) { delete parent.stats[profile.sid]; backend.addResult(profile.sid, r).catch(() => {}); } }
+  function syncLesson(id) { if (Raf) Raf.event(/^(nh|ab|mr):/.test(id) ? "mini" : "les"); if (synced()) { delete parent.stats[profile.sid]; backend.lesson(profile.sid, id).catch(() => {}); } }
 
   // student device: make sure the anonymous session is still the one linked
   async function checkStudentLink() {
@@ -660,6 +660,7 @@ window.DalilStudy = function (ctx) {
   function leaveRoute(r) {
     if (r.v === "book") closePdf();
     if (r.v === "quiz") stopTimer();
+    if (Soc) Soc.leaveRoute(r);
   }
   function refresh() { ctx.rerender(); }
 
@@ -724,6 +725,23 @@ window.DalilStudy = function (ctx) {
     say: (t) => { stopSay(); setTimeout(() => say(t), 60); },
     name: () => (profile && profile.name) || ""
   });
+  /* ---- رفيق المذاكرة (rafiq.js) والأصدقاء (social.js) ---- */
+  const liveSid = () => (profile && profile.sid && !profile.unlinked && (profile.mode === "student" || profile.mode === "parentAs") ? profile.sid : null);
+  const rfCore = {
+    ic, icon, esc, num, ar, N, store, toast, openSheet, closeSheet, shuffle, isYoung, gradeName, gradeData, ensureContent, allLessons, findLesson, subjectOf, wrongCount, push, replace, back,
+    loadingBlock: (c) => loadingBlock(c), beginQuiz: (o) => beginQuiz(o), confirm: (t, b, y, run) => confirmSheet(t, b, y, run, true),
+    who: () => (profile && profile.sid) || "guest", sid: liveSid, grade: () => (profile && profile.grade) || null, name: () => ((profile && profile.name) || "").trim().split(/\s+/)[0],
+    prog: () => P_(), nextExam: () => (ctx.nextExam ? ctx.nextExam() : null), kid: (id) => (parent.kids || []).find((k) => k.id === id),
+    questions: (g) => Object.keys(QIDX).filter((k) => QIDX[k].g === g).sort().map((k) => QIDX[k]),
+    refresh: (scroll) => ctx.refresh(!!scroll), rerender: () => refresh()
+  };
+  const Raf = window.DalilRafiq ? window.DalilRafiq(rfCore) : null;
+  rfCore.raf = Raf;
+  // على الويب مفيش حسابات حقيقية، فالقسم بيعرض لينك التطبيق (__dalilSocialDb للاختبار المحلي بس)
+  const socDb = isNative ? (P("FirebaseFirestore") && window.DalilSocialDb ? window.DalilSocialDb(P("FirebaseFirestore")) : null) : window.__dalilSocialDb || null;
+  const Soc = Raf && window.DalilSocial ? window.DalilSocial(rfCore, socDb) : null;
+  if (Soc) { rfCore.onPoints = Soc.syncPoints; rfCore.onLook = Soc.onLook; rfCore.socialTiles = Soc.tiles; rfCore.socialChal = Soc.chalBlock; }
+
   const modCard = (key, ic, title, sub, g) => `<button class="st-cont nh-entry ${key}-entry" data-st="${key}"${g ? ` data-g="${esc(g)}"` : ""}>
     <span class="ic">${ic}</span><span class="grow"><b>${title}</b><small>${sub}</small></span><span class="end">${icon("chev", "flip")}</span></button>`;
   const abtalCard = (g) => window.Abtal ? modCard("abtal", "🦊", ar() ? "أبطال العربية مع ندى" : "Arabic Heroes with Nada",
@@ -755,6 +773,8 @@ window.DalilStudy = function (ctx) {
       case "nahwi": case "nahwiL": case "nahwiG": body = window.Nahwi ? window.Nahwi.view(r, nhApi) : vHome(); break;
       case "abtal": case "abtalLv": case "abtalL": case "abtalW": body = window.Abtal ? window.Abtal.view(r, mdApi) : vHome(); break;
       case "maryam": case "maryamU": case "maryamL": case "maryamG": body = window.Maryam ? window.Maryam.view(r, mdApi) : vHome(); break;
+      case "rfPlan": case "rfFocus": case "rfTips": case "rfChal": body = Raf ? Raf.view(r) : vHome(); break;
+      case "soHome": case "soBoard": case "soRoom": body = Soc ? Soc.view(r) : vHome(); break;
       default: body = vHome();
     }
     return `<div class="st${youngNow() ? " young" : ""}">${body}</div>`;
@@ -816,6 +836,7 @@ window.DalilStudy = function (ctx) {
       <p class="lead">${s("lead")}</p>
       ${state.lang === "en" ? `<p class="small" style="margin:2px 2px 0">${s("english")}</p>` : ""}
       ${profileBar()}
+      ${Raf ? Raf.card() : ""}
       ${parentCta()}
       ${countdownCard()}
       ${cont}
@@ -1165,7 +1186,7 @@ window.DalilStudy = function (ctx) {
   function beginQuiz(o) {
     stopTimer();
     const qs = o.qs.map((q) => Object.assign({}, q, { _opts: q.t === "mcq" && !q.keep ? shuffle(optList(q)) : optList(q) }));
-    quiz = { g: o.g, s: o.s, set: o.set, kind: o.kind, title: o.title, qs, mode: o.mode, i: 0, ans: {}, chk: {}, rev: {}, at: Date.now(), deadline: o.mode === "exam" ? Date.now() + o.minutes * 60000 : 0, done: false };
+    quiz = { g: o.g, s: o.s, set: o.set, kind: o.kind, title: o.title, qs, mode: o.mode, i: 0, ans: {}, chk: {}, rev: {}, duel: o.duel || null, at: Date.now(), deadline: o.mode === "exam" ? Date.now() + o.minutes * 60000 : 0, done: false };
     if (!isYoung(o.g) && ctx.ads && ctx.ads.preload) ctx.ads.preload();
     push({ v: "quiz" });
   }
@@ -1302,9 +1323,10 @@ window.DalilStudy = function (ctx) {
     const p = P_();
     let score = 0;
     const wrongIds = [];
+    let fixed = 0;
     quiz.qs.forEach((q) => {
       const ok = isRight(q, quiz.ans[q.id]) && !quiz.rev[q.id];
-      if (ok) { score++; delete p.wrong[q.id]; }
+      if (ok) { score++; if (p.wrong[q.id]) fixed++; delete p.wrong[q.id]; }
       else { wrongIds.push(q.id); p.wrong[q.id] = { g: quiz.g, s: quiz.s }; }
     });
     const total = quiz.qs.length;
@@ -1317,7 +1339,8 @@ window.DalilStudy = function (ctx) {
     p.results.push(r);
     if (p.results.length > 300) p.results = p.results.slice(-300);
     saveProg();
-    syncResult(r);
+    syncResult(r, fixed);
+    if (quiz.duel && Soc) Soc.duelDone(quiz.duel, r);
     const show = () => push({ v: "result" });
     if (!isYoung(quiz.g) && ctx.ads && ctx.ads.interstitial) ctx.ads.interstitial().then(show, show); else show();
   }
@@ -1343,6 +1366,7 @@ window.DalilStudy = function (ctx) {
         <p>${esc(s("msg", r.pct))}</p>
         <small>${esc(quiz.title)} · ${s("time")} ${fmtDur(r.dur)}</small>
       </section>
+      ${quiz.duel && Soc ? Soc.duelResult(quiz.duel) : ""}
       <div class="st-ra">
         ${quiz.wrongIds.length ? `<button class="btn" data-st="retryWrong">${ic("redo")}${s("retryWrong")}</button>` : ""}
         <button class="btn ghost" data-st="retry">${ic("redo")}${s("retry")}</button>
@@ -1603,6 +1627,7 @@ window.DalilStudy = function (ctx) {
       <h2 class="sec">${s("recent")}${st.loading ? `<span class="small">${s("loading")}</span>` : ""}</h2>
       ${results.length ? `<div class="panel">${results.slice(0, 10).map(resultRow).join("")}</div>` : `<div class="panel"><div class="empty">${s("noResults")}</div></div>`}
 
+      ${Soc ? Soc.kidPanel(k) : ""}
       ${isYoung(k.grade) ? `<div class="st-young-note">${ic("family")}<span>${s("youngNote")}</span></div>
       <button class="btn block" style="margin-top:12px" data-st="studyAs" data-sid="${esc(k.id)}">${ic("study")}${esc(s("studyWith", k.name))}</button>` : `
       <h2 class="sec">${s("linkCode")}</h2>
@@ -1644,6 +1669,7 @@ window.DalilStudy = function (ctx) {
           if (!name) { root.querySelector("#kName").focus(); return; }
           btn.disabled = true;
           try {
+            if (k && Soc && isYoung(grade) && !isYoung(k.grade)) await Soc.purge(k); // القسم الاجتماعي من رابعة ابتدائي بس
             if (k) await backend.editKid(k.id, { name, grade });
             else await backend.addKid(me().uid, { name, grade });
             closeSheet();
@@ -1801,7 +1827,7 @@ window.DalilStudy = function (ctx) {
         (async () => { try { await caches.delete("dalil-books"); } catch (er) { /* ignore */ } toast(s("clearedBooks")); })();
         break;
       case "resetLocal":
-        confirmSheet(s("resetLocalQ"), s("resetLocal"), s("del"), async () => { store.set(progKey(), {}); prog = null; toast(s("resetDone")); refresh(); }, true);
+        confirmSheet(s("resetLocalQ"), s("resetLocal"), s("del"), async () => { store.set(progKey(), {}); prog = null; if (Raf) Raf.resetWho(); toast(s("resetDone")); refresh(); }, true);
         break;
       case "reloadContent": Object.keys(content).forEach((k) => { if (content[k].status === "fail") delete content[k]; }); ctx.refresh(false); break;
       // accounts
@@ -1829,6 +1855,7 @@ window.DalilStudy = function (ctx) {
       case "delKid": {
         const k = (parent.kids || []).find((x) => x.id === el.dataset.sid); if (!k) break;
         confirmSheet(s("deleteKidQ", k.name), s("deleteKidBody"), s("del"), async () => {
+          if (Soc) await Soc.purge(k);
           await backend.delKid(k.id, k);
           if (profile && profile.sid === k.id) { profile = null; saveProfile(); prog = null; }
           delete parent.stats[k.id];
@@ -1858,6 +1885,9 @@ window.DalilStudy = function (ctx) {
         break;
       }
       case "say": say(el.dataset.say || ""); break;
+      case "rf": if (Raf) Raf.click(el); break;
+      case "rfgo": goTab(); push({ v: el.dataset.to }); break;
+      case "so": if (Soc) Soc.click(el); break;
       case "nahwi": push({ v: "nahwi", g: g || undefined }); break;
       case "nh": if (window.Nahwi) window.Nahwi.click(el, nhApi); break;
       case "abtal": push({ v: "abtal", g: g || undefined }); break;
@@ -1872,6 +1902,7 @@ window.DalilStudy = function (ctx) {
       }
       case "deleteParent":
         confirmSheet(s("deleteAllQ"), s("deleteAllBody"), s("del"), async () => {
+          if (Soc) for (const k of parent.kids || []) await Soc.purge(k);
           try { await backend.deleteParent(me().uid); }
           catch (er) { if (/recent|requires-recent-login|RECENT/i.test(String(er && (er.message || er.code)))) { toast(s("reauth")); return; } throw er; }
           if (profile && profile.mode === "parentAs") { profile = null; saveProfile(); prog = null; }
@@ -1887,8 +1918,10 @@ window.DalilStudy = function (ctx) {
   /* ================= Public API ================= */
   function mount(root) {
     // left the study tab: free the book's memory; an exam timer keeps running like a real exam
-    if (!root) { if (pdf) closePdf(); return; }
     const r = top();
+    if (Raf) Raf.mount(root, r);
+    if (Soc) Soc.mount(root, r);
+    if (!root) { if (pdf) closePdf(); return; }
     if (r.v === "quiz") mountQuiz(root); else stopTimer();
     if (r.v === "book") mountBook(root);
     else if (pdf) closePdf();
@@ -1902,7 +1935,7 @@ window.DalilStudy = function (ctx) {
     const g = profile && profile.grade;
     const sub = g ? `${esc(gradeName(g))}${profile.name ? " · " + esc(profile.name) : ""}` : s("lead");
     return `<button class="st-homecard" data-st="open">
-      <span class="st-hmark">${ic("study")}</span>
+      <span class="st-hmark${Raf ? " rf" : ""}">${Raf ? Raf.me(50) : ic("study")}</span>
       <span class="grow"><b>${s("title")}</b><small>${sub}</small></span>
       <span class="end">${icon("chev", "flip")}</span></button>`;
   }

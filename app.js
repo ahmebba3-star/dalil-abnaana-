@@ -45,7 +45,9 @@
     phoneDown: '<path d="M3 15.5c5.3-5 12.7-5 18 0l-2.5 2.6-3.6-1.6v-2.7a10 10 0 0 0-5.8 0v2.7l-3.6 1.6z"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     micOff: '<path d="M15 10V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 4.6 2.5M5 11a7 7 0 0 0 11.2 5.6M19 11a7 7 0 0 1-.5 2.6M12 18v3M3 3l18 18"/>',
-    x: '<path d="M6 6l12 12M18 6 6 18"/>'
+    x: '<path d="M6 6l12 12M18 6 6 18"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>',
+    moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'
   };
   const icon = (n, cls) => `<svg ${cls ? `class="${cls}"` : ""} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n] || ""}</svg>`;
 
@@ -67,6 +69,20 @@
     offline: false,
     loc: null
   };
+
+  /* ================= المظهر: صباحي / ليلي / حسب الموبايل ================= */
+  const darkMQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  const themeMode = () => { const m = store.get("theme", "auto"); return m === "light" || m === "dark" ? m : "auto"; };
+  const themeNow = () => (themeMode() === "auto" ? (darkMQ && darkMQ.matches ? "dark" : "light") : themeMode());
+  const applyTheme = () => document.documentElement.setAttribute("data-theme", themeNow());
+  function setTheme(m) { store.set("theme", m); applyTheme(); const y = view.scrollTop; render(); view.classList.remove("view-enter"); view.scrollTop = y; }
+  applyTheme();
+  if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener("change", () => { applyTheme(); paintThemeBtn(); });
+  function paintThemeBtn() {
+    const b = document.getElementById("themeBtn"); if (!b) return;
+    b.innerHTML = icon(themeNow() === "dark" ? "sun" : "moon");
+    b.setAttribute("aria-label", t(themeNow() === "dark" ? "themeToLight" : "themeToDark"));
+  }
 
   const cap = window.Capacitor;
   const isNative = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
@@ -865,6 +881,8 @@
       <h2 class="page-title">${t("settings")}</h2>
       <h2 class="sec">${t("language")}</h2>
       <div class="seg"><button data-lang="ar" aria-pressed="${state.lang === "ar"}">العربية</button><button data-lang="en" aria-pressed="${state.lang === "en"}">English</button></div>
+      <h2 class="sec">${t("theme")}</h2>
+      <div class="seg three">${[["light", "sun"], ["dark", "moon"], ["auto", "phone"]].map(([m, i]) => `<button data-theme-set="${m}" aria-pressed="${themeMode() === m}">${icon(i)}${t("theme_" + m)}</button>`).join("")}</div>
       <h2 class="sec">${t("country")}</h2>
       <select class="input" id="setCountry">${opts}</select>
       <h2 class="sec">${t("notifications")}</h2>
@@ -923,6 +941,7 @@
     const backBtn = document.getElementById("backBtn"), setBtn = document.getElementById("settingsBtn");
     backBtn.innerHTML = icon("back", state.lang === "ar" ? "" : "flip"); backBtn.setAttribute("aria-label", t("back"));
     setBtn.innerHTML = icon("gear"); setBtn.setAttribute("aria-label", t("settings"));
+    paintThemeBtn();
     const studyBack = inStudy() && Study.canBack();
     backBtn.hidden = !state.sub && !studyBack; setBtn.hidden = !!state.sub || onboarding || studyBack;
     const tabbar = document.getElementById("tabbar");
@@ -1016,6 +1035,7 @@
     go(b.dataset.tab);
   });
   document.getElementById("settingsBtn").addEventListener("click", () => { state.sub = "settings"; render(); view.scrollTop = 0; });
+  if (document.getElementById("themeBtn")) document.getElementById("themeBtn").addEventListener("click", () => setTheme(themeNow() === "dark" ? "light" : "dark"));
   document.getElementById("backBtn").addEventListener("click", () => {
     if (!state.sub && inStudy()) { Study.onBack(); return; }
     state.sub = null; render();
@@ -1025,10 +1045,11 @@
     if (Study && Study.onClick(e)) return;
     if (Assistant && Assistant.onClick(e)) return;
     if (Calls && Calls.onClick(e)) return;
-    const el = e.target.closest("[data-go],[data-act],[data-lang],[data-pick],[data-cat],[data-duacat],[data-duacopy],[data-duashare],[data-rc],[data-rckid],#onbStart");
+    const el = e.target.closest("[data-go],[data-act],[data-lang],[data-theme-set],[data-pick],[data-cat],[data-duacat],[data-duacopy],[data-duashare],[data-rc],[data-rckid],#onbStart");
     if (!el) return;
     if (el.dataset.go) return go(el.dataset.go);
     if (el.dataset.lang) { state.lang = el.dataset.lang; store.set("lang", state.lang); render(); return; }
+    if (el.dataset.themeSet) return setTheme(el.dataset.themeSet);
     if (el.dataset.pick) { state.pick = el.dataset.pick; render(); return; }
     if (el.id === "onbStart" && state.pick) { state.country = state.pick; store.set("country", state.country); go("home"); return; }
     if (el.dataset.cat) { state.newsCat = el.dataset.cat; render(); return; }
