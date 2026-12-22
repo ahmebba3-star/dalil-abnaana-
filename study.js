@@ -60,10 +60,6 @@ window.DalilStudy = function (ctx) {
       officialExam: "امتحان رسمي من الوزارة",
       officialSrc: "الامتحان ده منشور على منصة أبناؤنا في الخارج التابعة لوزارة التربية والتعليم، وبيتفتح من موقع الوزارة مباشرة.",
       openExam: "افتح الامتحان",
-      parentCta: "تابع أبناءك من أي جهاز",
-      parentCtaSub: "سجّل دخول كولي أمر بحساب جوجل، وضيف أبناءك، واربط موبايلاتهم بكود",
-      parentCtaBtn: "سجّل الدخول بجوجل",
-      parentCtaWeb: "حمّل التطبيق علشان تتابع أبناءك", parentCtaWebSub: "متابعة الأبناء وربط موبايلاتهم بكود متاحة في تطبيق الأندرويد", parentCtaWebBtn: "حمّله من Google Play",
       stageK: "رياض الأطفال والصفوف الأولى",
       youngNote: "الصف ده للأطفال أقل من 9 سنين، فمفيش حساب للطفل ولا كود ربط. ذاكر معاه من موبايلك، ونتايجه بتتحفظ هنا في متابعته.",
       studyWith: (n) => `ذاكر مع ${n}`, studyWithSub: "افتح الدروس والتدريبات باسمه على موبايلك",
@@ -91,8 +87,9 @@ window.DalilStudy = function (ctx) {
       myGrade: "صفي",
       // accounts
       accounts: "الحسابات",
-      parentTitle: "حساب ولي الأمر", parentSub: "سجّل أبناءك وتابع مذاكرتهم ودرجاتهم",
-      studentTitle: "أنا طالب", studentSub: "عندي كود ربط من ولي أمري",
+      parentTitle: "حساب ولي الأمر", parentSub: "اختياري: لو ولي الأمر حابب يتابع المذاكرة والدرجات",
+      studentTitle: "عندي كود ربط", studentSub: "اختياري: كود من ولي أمري",
+      soloSwapQ: "تدخل بحساب جوجل؟", soloSwapBody: "ملفك في الأصدقاء والمتصدرين هيتمسح، وتقدر تبدأه من جديد بعد الدخول. دروسك ودرجاتك هتفضل على الموبايل.",
       parentIntro: "سجّل الدخول بحساب جوجل، وضيف أبناءك وصفوفهم. كل ابن بياخد كود يربط بيه موبايله أو التابلت بتاعه، وإنت تتابع دروسه ودرجاته من حسابك.",
       p1: "تابع الدروس اللي خلّصها كل ابن",
       p2: "شوف درجاته في كل امتحان ومتوسطه في كل مادة",
@@ -201,10 +198,6 @@ window.DalilStudy = function (ctx) {
       officialExam: "Official Ministry exam",
       officialSrc: "This exam is published on the Ministry of Education's platform for Egyptian students abroad and opens directly from the Ministry's site.",
       openExam: "Open the exam",
-      parentCta: "Follow your children from any device",
-      parentCtaSub: "Sign in as a parent with Google, add your children and link their phones with a code",
-      parentCtaBtn: "Sign in with Google",
-      parentCtaWeb: "Get the app to follow your children", parentCtaWebSub: "Following your children and linking their phones works in the Android app", parentCtaWebBtn: "Get it on Google Play",
       stageK: "Kindergarten and early grades",
       youngNote: "This grade is for children under 9, so there is no child account or link code. Study together on your phone, and the results are saved here.",
       studyWith: (n) => `Study with ${n}`, studyWithSub: "Open lessons and practice under their name on your phone",
@@ -230,8 +223,9 @@ window.DalilStudy = function (ctx) {
       changeGrade: "Change grade",
       myGrade: "My grade",
       accounts: "Accounts",
-      parentTitle: "Parent account", parentSub: "Add your children and follow their study and scores",
-      studentTitle: "I'm a student", studentSub: "I have a link code from my parent",
+      parentTitle: "Parent account", parentSub: "Optional: for parents who want to follow study and scores",
+      studentTitle: "I have a link code", studentSub: "Optional: a code from my parent",
+      soloSwapQ: "Sign in with Google?", soloSwapBody: "Your friends and leaderboard profile will be deleted; you can start it again after signing in. Your lessons and scores stay on this phone.",
       parentIntro: "Sign in with Google and add your children and their grades. Each child gets a code to link their phone or tablet, and you follow their lessons and scores from your account.",
       p1: "See which lessons each child has finished",
       p2: "See every exam score and the average per subject",
@@ -491,6 +485,15 @@ window.DalilStudy = function (ctx) {
         const r = await Fs.addDocument({ reference: "students", data: { parentUid: uid, name: d.name, grade: d.grade, devices: [], createdAt: Date.now() } });
         return r.reference.id;
       },
+      // طالب من 13 سنة لوحده: من غير اسم ولا إيميل، والصف بس (students/{sid} بعلامة solo)
+      async addSolo(grade) {
+        const u = await this.anon();
+        const r = await Fs.addDocument({ reference: "students", data: { parentUid: u.uid, grade, devices: [], createdAt: Date.now(), solo: true } });
+        return { sid: r.reference.id, uid: u.uid, anon: !!u.isAnonymous };
+      },
+      soloGrade: (sid, grade) => Fs.updateDocument({ reference: "students/" + sid, data: { grade } }),
+      delSolo: (sid) => Fs.deleteDocument({ reference: "students/" + sid }),
+      async dropAnon() { const u = await this.user(); if (u && u.isAnonymous) await Auth.deleteUser(); },
       editKid: (sid, d) => Fs.updateDocument({ reference: "students/" + sid, data: { name: d.name, grade: d.grade } }),
       async delKid(sid, kid) {
         const res = await col(`students/${sid}/results`);
@@ -553,6 +556,10 @@ window.DalilStudy = function (ctx) {
       async kids(uid) { await wait(250); const d = db(); return Object.keys(d.students).map((id) => Object.assign({ id }, d.students[id])).filter((k) => k.parentUid === uid); },
       async kid(sid) { await wait(150); const k = db().students[sid]; return k ? Object.assign({ id: sid }, k) : null; },
       async addKid(uid, x) { await wait(250); const d = db(); const id = "kid" + Date.now().toString(36); d.students[id] = { parentUid: uid, name: x.name, grade: x.grade, devices: [], createdAt: Date.now() }; put(d); return id; },
+      async addSolo(grade) { const u = await this.anon(); const d = db(); const id = "solo" + Date.now().toString(36); d.students[id] = { parentUid: u.uid, grade, devices: [], createdAt: Date.now(), solo: true }; put(d); return { sid: id, uid: u.uid, anon: !!u.isAnonymous }; },
+      async soloGrade(sid, grade) { const d = db(); d.students[sid].grade = grade; put(d); },
+      async delSolo(sid) { const d = db(); delete d.students[sid]; put(d); },
+      async dropAnon() { return this.signOutAnon(); },
       async editKid(sid, x) { await wait(200); const d = db(); Object.assign(d.students[sid], { name: x.name, grade: x.grade }); put(d); },
       async delKid(sid) { await wait(250); const d = db(); delete d.students[sid]; delete d.results[sid]; delete d.progress[sid]; Object.keys(d.codes).forEach((c) => { if (d.codes[c].sid === sid) delete d.codes[c]; }); put(d); },
       async newCode(uid, sid, old) { await wait(250); const d = db(); if (old) delete d.codes[old]; const code = genCode(), exp = Date.now() + 48 * 36e5; d.codes[code] = { sid, parentUid: uid, expiresAt: exp }; Object.assign(d.students[sid], { code, codeExp: exp }); put(d); return { code, exp }; },
@@ -600,6 +607,41 @@ window.DalilStudy = function (ctx) {
   function syncResult(r, fixed) { if (Raf) Raf.event("quiz", Object.assign({ fixed }, r)); if (synced()) { delete parent.stats[profile.sid]; backend.addResult(profile.sid, r).catch(() => {}); } }
   function syncLesson(id) { if (Raf) Raf.event(/^(nh|ab|mr):/.test(id) ? "mini" : "les"); if (synced()) { delete parent.stats[profile.sid]; backend.lesson(profile.sid, id).catch(() => {}); } }
 
+  /* ---- طالب من 13 سنة لوحده (من غير ولي أمر): للأصدقاء والمتصدرين والغرف بس، وتقدمه بيفضل على موبايله ---- */
+  let solo = store.get("study:solo", null); // { sid, uid, anon }
+  const saveSolo = (v) => { solo = v; store.set("study:solo", v); };
+  const soloGradeOk = (g) => /^[MS]\d/.test(g || "");
+  // لازم نكون داخلين بنفس الحساب اللي عمل الملف
+  const soloLive = () => !!(solo && backend && (solo.anon ? !me() : me() && me().uid === solo.uid));
+  async function checkSolo() {
+    if (!solo || !backend || !backend.addSolo) return;
+    try {
+      if (solo.anon) { const u = await backend.user(); if (!u) { saveSolo(null); refresh(); return; } if (u.uid !== solo.uid) return; } else if (!soloLive()) return;
+      if (!(await backend.kid(solo.sid))) { saveSolo(null); refresh(); }
+    } catch (e) { /* offline */ }
+  }
+  async function startSolo(g) {
+    const v = await backend.addSolo(g);
+    saveSolo(v);
+    if (!profile || profile.grade !== g) { profile = { mode: "guest", grade: g }; saveProfile(); }
+    return v.sid;
+  }
+  async function dropSolo(keepAuth) {
+    if (!solo) return;
+    const v = solo;
+    if (Soc) await Soc.purge({ id: v.sid, grade: profile && profile.grade }, true);
+    await backend.delSolo(v.sid);
+    saveSolo(null);
+    if (v.anon && !keepAuth) await backend.dropAnon().catch(() => {});
+  }
+  // الدخول بجوجل بيبدّل الدخول المجهول، فنمسح ملف الطالب الأول بدل ما يفضل معلّق على الخادم
+  if (account) account.beforeSignIn = () => (!solo || !solo.anon ? Promise.resolve(true) : new Promise((done) => {
+    openSheet(`<h3>${s("soloSwapQ")}</h3><p>${s("soloSwapBody")}</p><div class="sheet-actions"><button class="btn ghost" id="swNo">${s("cancel")}</button><button class="btn" id="swYes">${s("continueAnyway")}</button></div>`, (root) => {
+      root.querySelector("#swNo").addEventListener("click", () => { closeSheet(); done(false); });
+      root.querySelector("#swYes").addEventListener("click", async (e) => { e.currentTarget.disabled = true; try { await dropSolo(); closeSheet(); done(true); } catch (er) { closeSheet(); toast(errMsg(er)); done(false); } });
+    });
+  }));
+
   // student device: make sure the anonymous session is still the one linked
   async function checkStudentLink() {
     if (!profile || profile.mode !== "student" || !backend) return;
@@ -620,7 +662,7 @@ window.DalilStudy = function (ctx) {
     if (!u || !accountsOn()) { parent.uid = null; parent.kids = null; return; }
     if (!force && parent.uid === u.uid && (parent.kids || parent.loading)) return;
     parent.uid = u.uid; parent.loading = true; parent.err = false;
-    try { parent.kids = (await backend.kids(u.uid)).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); }
+    try { parent.kids = (await backend.kids(u.uid)).filter((k) => !k.solo).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); }
     catch (e) { parent.err = true; parent.kids = parent.kids || []; }
     parent.loading = false;
     refresh();
@@ -726,14 +768,16 @@ window.DalilStudy = function (ctx) {
     name: () => (profile && profile.name) || ""
   });
   /* ---- رفيق المذاكرة (rafiq.js) والأصدقاء (social.js) ---- */
-  const liveSid = () => (profile && profile.sid && !profile.unlinked && (profile.mode === "student" || profile.mode === "parentAs") ? profile.sid : null);
+  const liveSid = () => (profile && profile.sid && !profile.unlinked && (profile.mode === "student" || profile.mode === "parentAs") ? profile.sid : soloLive() && !(profile && profile.sid) ? solo.sid : null);
   const rfCore = {
     ic, icon, esc, num, ar, N, store, toast, openSheet, closeSheet, shuffle, isYoung, gradeName, gradeData, ensureContent, allLessons, findLesson, subjectOf, wrongCount, push, replace, back,
     loadingBlock: (c) => loadingBlock(c), beginQuiz: (o) => beginQuiz(o), confirm: (t, b, y, run) => confirmSheet(t, b, y, run, true),
     who: () => (profile && profile.sid) || "guest", sid: liveSid, grade: () => (profile && profile.grade) || null, name: () => ((profile && profile.name) || "").trim().split(/\s+/)[0],
     prog: () => P_(), nextExam: () => (ctx.nextExam ? ctx.nextExam() : null), kid: (id) => (parent.kids || []).find((k) => k.id === id),
     questions: (g) => Object.keys(QIDX).filter((k) => QIDX[k].g === g).sort().map((k) => QIDX[k]),
-    refresh: (scroll) => ctx.refresh(!!scroll), rerender: () => refresh()
+    refresh: (scroll) => ctx.refresh(!!scroll), rerender: () => refresh(),
+    solo: () => !!(solo && liveSid() === solo.sid), soloGradeOk, startSolo, dropSolo: () => dropSolo(), setSoloGrade: (sid, g) => backend.soloGrade(sid, g), linked: () => !!(profile && profile.mode === "student"),
+    grades: () => (catalog.grades || DEFAULT_CATALOG.grades).filter((g) => soloGradeOk(g.id))
   };
   const Raf = window.DalilRafiq ? window.DalilRafiq(rfCore) : null;
   rfCore.raf = Raf;
@@ -837,7 +881,6 @@ window.DalilStudy = function (ctx) {
       ${state.lang === "en" ? `<p class="small" style="margin:2px 2px 0">${s("english")}</p>` : ""}
       ${profileBar()}
       ${Raf ? Raf.card() : ""}
-      ${parentCta()}
       ${countdownCard()}
       ${cont}
       ${abtalCard("")}
@@ -847,13 +890,13 @@ window.DalilStudy = function (ctx) {
         const list = grades.filter((g) => (g.stage || stageOf(g.id)) === st);
         return list.length ? `<h2 class="sec">${esc(label)}</h2><div class="st-grades">${list.map(gradeCard).join("")}</div>` : "";
       }).join("")}
-      ${accountsBlock()}
       <h2 class="sec">${s("settings")}</h2>
       <div class="panel">
         <button class="row" data-st="history"><span class="ic">${ic("chart")}</span><span class="grow"><span class="t">${s("historyT")}</span></span><span class="end">${icon("chev", "flip")}</span></button>
         <button class="row" data-st="clearBooks"><span class="ic">${ic("archive")}</span><span class="grow"><span class="t">${s("clearBooks")}</span></span></button>
         ${profile && profile.mode === "student" ? `<button class="row danger" data-st="leave"><span class="ic">${ic("link")}</span><span class="grow"><span class="t">${s("leaveLink")}</span></span></button>`
           : `<button class="row" data-st="resetLocal"><span class="ic">${icon("trash")}</span><span class="grow"><span class="t">${s("resetLocal")}</span></span></button>`}
+        ${accountRows()}
       </div>
       <p class="disclaimer">${s("contentNote")}</p>
     `;
@@ -865,32 +908,15 @@ window.DalilStudy = function (ctx) {
     return (ar() ? n : en) || g.id;
   }
 
-  // prominent sign-in card at the top of the study home and the main home screen
-  function parentCta() {
-    if (!accountsOn() || me() || (profile && profile.mode === "student" && !profile.unlinked)) return "";
-    // نسخة الويب: حساب ولي الأمر تجريبي (demoBackend) وبيتحفظ على نفس المتصفح بس، فبندل على التطبيق
-    if (!isNative) return `<section class="st-cta">
-      <span class="ic">${ic("family")}</span>
-      <div class="grow"><b>${s("parentCtaWeb")}</b><small>${s("parentCtaWebSub")}</small></div>
-      <div class="st-cta-a"><a class="btn" href="https://play.google.com/store/apps/details?id=com.dalil.egyptiansabroad" target="_blank" rel="noopener">${s("parentCtaWebBtn")}</a></div>
-    </section>`;
-    return `<section class="st-cta">
-      <span class="ic">${ic("family")}</span>
-      <div class="grow"><b>${s("parentCta")}</b><small>${s("parentCtaSub")}</small></div>
-      <div class="st-cta-a">
-        <button class="btn google" data-st="parentSignIn">${account.googleMark ? account.googleMark() : ""}${s("parentCtaBtn")}</button>
-        <button class="link-btn" data-st="studentLink">${s("studentTitle")}</button>
-      </div>
-    </section>`;
-  }
-  function accountsBlock() {
+  // حساب ولي الأمر اختياري، ومكانه في الإعدادات بس
+  function accountRows() {
     if (!accountsOn()) return "";
     const u = me();
     const isStudent = profile && profile.mode === "student" && !profile.unlinked;
     const rows = [];
     rows.push(`<button class="row" data-st="parent"><span class="ic">${ic("family")}</span><span class="grow"><span class="t">${s("parentTitle")}</span><span class="s">${u ? esc(s("signedInAs") + " " + (u.name || "")) : s("parentSub")}</span></span><span class="end">${icon("chev", "flip")}</span></button>`);
     if (!isStudent && !u) rows.push(`<button class="row" data-st="studentLink"><span class="ic">${ic("link")}</span><span class="grow"><span class="t">${s("studentTitle")}</span><span class="s">${s("studentSub")}</span></span><span class="end">${icon("chev", "flip")}</span></button>`);
-    return `<h2 class="sec">${s("accounts")}</h2><div class="panel">${rows.join("")}</div>`;
+    return rows.join("");
   }
 
   function loadingBlock(c) {
@@ -1704,6 +1730,7 @@ window.DalilStudy = function (ctx) {
           btn.disabled = true; btn.textContent = s("linking");
           try {
             const r = await backend.claim(code);
+            if (solo) await dropSolo(true).catch(() => {});
             profile = { mode: "student", sid: r.sid, name: r.name, grade: r.grade, uid: r.uid };
             saveProfile(); prog = null;
             closeSheet();
@@ -1902,6 +1929,7 @@ window.DalilStudy = function (ctx) {
       }
       case "deleteParent":
         confirmSheet(s("deleteAllQ"), s("deleteAllBody"), s("del"), async () => {
+          if (solo && !solo.anon) await dropSolo();
           if (Soc) for (const k of parent.kids || []) await Soc.purge(k);
           try { await backend.deleteParent(me().uid); }
           catch (er) { if (/recent|requires-recent-login|RECENT/i.test(String(er && (er.message || er.code)))) { toast(s("reauth")); return; } throw er; }
@@ -1950,10 +1978,11 @@ window.DalilStudy = function (ctx) {
   }
 
   checkStudentLink();
+  checkSolo();
   if (profile && profile.mode === "student") nav = [{ v: "home" }];
 
   return {
-    view, mount, onClick, onBack, homeCard, homeKids, parentCta,
+    view, mount, onClick, onBack, homeCard, homeKids,
     // أسماء الأبناء المتزامنة (لقائمة تجهيز الأوراق) — null لو مش مسجل دخول
     kidNames: () => (accountsOn() && me() && parent.kids ? parent.kids.map((k) => ({ id: k.id, name: k.name })) : null),
     label: () => s("tab"),

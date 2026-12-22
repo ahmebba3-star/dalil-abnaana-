@@ -3,7 +3,8 @@ rules_version = '2';
 // - المكالمات: المستخدم يقرا بياناته بس، وكل الكتابة بتتم من الخادم (Cloud Functions).
 // - مذاكرتي: ولي الأمر (حساب جوجل) يدير أبناءه، وجهاز الطالب (دخول مجهول) يتربط بكود لمرة واحدة،
 //   ومحدش يشوف بيانات طالب غير ولي أمره والأجهزة المربوطة بيه.
-// - الأصدقاء والمتصدرين والغرف: ولي الأمر هو اللي يفعّلها ويوافق على كل صديق، والبيانات المشتركة أرقام بس
+// - طالب لوحده (13 سنة وطالع، من أولى إعدادي): ملف بعلامة solo من غير اسم، وهو صاحبه.
+// - الأصدقاء والمتصدرين والغرف: صاحب الملف (ولي الأمر أو الطالب لوحده) يفعّلها ويوافق على كل صديق، والبيانات المشتركة أرقام بس
 //   (اسم مستعار من قايمة جاهزة + شكل + صف + نقط)، ومفيش أي نص حر بين الطلاب.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -15,6 +16,10 @@ service cloud.firestore {
     function isDeviceOf(sid) { return signedIn() && request.auth.uid in kid(sid).devices; }
     function canAccess(sid) { return isParentOf(sid) || isDeviceOf(sid); }
     function validGrade(g) { return g in ['KG1', 'KG2', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'M1', 'M2', 'M3', 'S1', 'S2G', 'S2B']; }
+    function soloGrade(g) { return g in ['M1', 'M2', 'M3', 'S1', 'S2G', 'S2B']; }
+    function isSolo(d) { return d.get('solo', false) == true; }
+    // اللي يقدر يفعّل القسم ويوافق على الأصدقاء: ولي الأمر بحساب جوجل، أو الطالب اللي داخل لوحده
+    function decides(sid) { return isParentOf(sid) && (isGoogle() || isSolo(kid(sid))); }
     function validName(n) { return n is string && n.size() > 0 && n.size() <= 40; }
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
     function validResult(r) {
@@ -66,6 +71,17 @@ service cloud.firestore {
       allow get: if signedIn()
         && (resource.data.parentUid == request.auth.uid || request.auth.uid in resource.data.devices);
 
+      // طالب لوحده: من غير اسم، ومن أولى إعدادي وطالع
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['parentUid', 'grade', 'devices', 'createdAt', 'solo'])
+        && request.resource.data.solo == true
+        && request.resource.data.parentUid == request.auth.uid
+        && soloGrade(request.resource.data.grade)
+        && request.resource.data.devices == []
+        && request.resource.data.createdAt is number;
+      allow update: if signedIn() && isSolo(resource.data) && resource.data.parentUid == request.auth.uid
+        && changed().hasOnly(['grade']) && soloGrade(request.resource.data.grade);
+
       allow create: if isGoogle()
         && request.resource.data.keys().hasOnly(['parentUid', 'name', 'grade', 'devices', 'createdAt'])
         && request.resource.data.parentUid == request.auth.uid
@@ -76,7 +92,7 @@ service cloud.firestore {
 
       allow update: if (
           // ولي الأمر: يعدّل الاسم والصف، يعمل كود ربط، أو يلغي ربط كل الأجهزة
-          isGoogle() && resource.data.parentUid == request.auth.uid
+          isGoogle() && !isSolo(resource.data) && resource.data.parentUid == request.auth.uid
           && request.resource.data.parentUid == resource.data.parentUid
           && changed().hasOnly(['name', 'grade', 'code', 'codeExp', 'devices'])
           && validName(request.resource.data.name)
@@ -84,7 +100,7 @@ service cloud.firestore {
           && (!('devices' in changed()) || request.resource.data.devices.size() == 0)
         ) || (
           // جهاز الطالب يربط نفسه بكود صالح لسه مخلصش
-          signedIn()
+          signedIn() && !isSolo(resource.data)
           && changed().hasOnly(['devices', 'claim', 'code', 'codeExp'])
           && !(request.auth.uid in resource.data.devices)
           && request.resource.data.devices.hasAll(resource.data.devices)
@@ -103,7 +119,7 @@ service cloud.firestore {
           && request.resource.data.devices.size() == resource.data.devices.size() - 1
         );
 
-      allow delete: if isGoogle() && resource.data.parentUid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.parentUid == request.auth.uid && (isGoogle() || isSolo(resource.data));
 
       // نتايج الامتحانات: الطالب أو ولي أمره بيضيفوها، والاتنين يقروها، وولي الأمر بس يمسحها
       match /results/{rid} {
@@ -124,7 +140,7 @@ service cloud.firestore {
     }
 
     /* ---------- الأصدقاء ---------- */
-    // كارت الطالب قدام غيره: ولي الأمر بس يعمله (تفعيل القسم) ويمسحه، ومفيش list
+    // كارت الطالب قدام غيره: صاحب الملف بس يعمله (تفعيل القسم) ويمسحه، ومفيش list
     match /social/{sid} {
       function validCard() {
         return request.resource.data.keys().hasOnly(['a', 'b', 'n', 'f', 'c', 'g'])
@@ -132,7 +148,7 @@ service cloud.firestore {
           && olderGrade(kid(sid).grade) && request.resource.data.g == kid(sid).grade;
       }
       allow get: if signedIn();
-      allow create: if isGoogle() && isParentOf(sid) && validCard();
+      allow create: if decides(sid) && validCard();
       allow update: if canAccess(sid) && validCard();
       allow delete: if isParentOf(sid);
     }
@@ -152,7 +168,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['code', 'exp'])
         && request.resource.data.code.matches('^[A-Z2-9]{8}$') && request.resource.data.exp is number;
     }
-    // الصداقة وثيقتين: واحدة عند كل طالب، وكل ولي أمر يوافق على اللي عند ابنه بس
+    // الصداقة وثيقتين: واحدة عند كل طالب، وكل طرف يوافق على اللي عنده بس
     match /students/{sid}/friends/{fid} {
       allow get: if canAccess(sid) || canAccess(fid);
       allow list: if canAccess(sid);
@@ -164,7 +180,7 @@ service cloud.firestore {
         && get(path1('friendCodes', request.resource.data.code)).data.expiresAt > request.time.toMillis()
         && ((canAccess(sid) && get(path1('friendCodes', request.resource.data.code)).data.sid == fid)
           || (canAccess(fid) && get(path1('friendCodes', request.resource.data.code)).data.sid == sid));
-      allow update: if (isGoogle() && isParentOf(sid) && changed().hasOnly(['ok']) && request.resource.data.ok is bool)
+      allow update: if (decides(sid) && changed().hasOnly(['ok']) && request.resource.data.ok is bool)
         || (canAccess(sid) && changed().hasOnly(['room'])
           && (request.resource.data.room == null || request.resource.data.room.matches('^[A-Z2-9]{20}$')));
       allow delete: if canAccess(sid) || canAccess(fid);

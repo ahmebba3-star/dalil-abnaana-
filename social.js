@@ -1,8 +1,9 @@
 /* ================= الأصدقاء والمتصدرين والتحديات والغرف =================
  * أمان الأطفال الأول:
  * - مفيش شات ولا أي خانة كتابة بتوصل لحد تاني: الاسم المستعار من كلمات جاهزة، والتشجيع عبارات جاهزة.
- * - ولي الأمر هو اللي بيفعّل القسم، وهو اللي بيوافق على كل صديق (من الناحيتين).
- * - مش متاح لأقل من رابعة ابتدائي، ومفيش بحث عن طلاب.
+ * - من 13 سنة (وأولى إعدادي وطالع): الطالب يدخل لوحده ويقبل أصحابه بنفسه، وولي الأمر اختياري.
+ * - أصغر من كده (من رابعة ابتدائي): ولي الأمر هو اللي بيفعّل القسم وبيوافق على كل صديق.
+ * - مفيش بحث عن طلاب، والصداقة بكود بس.
  * القواعد اللي بتطبّق ده على الخادم في firestore.rules.
  * Friends, leaderboard, friend challenges and study rooms. No free text ever leaves the device.
  */
@@ -29,7 +30,7 @@ window.DalilSocial = function (core, db) {
   const utcDay = () => Math.floor(Date.now() / DAY);
   const week = (d) => Math.floor(((d == null ? utcDay() : d) + 5) / 7); // من السبت للجمعة
   const isPerm = (e) => /permission|PERMISSION/.test(String((e && (e.message || e.code)) || e || ""));
-  const errText = (e) => (isPerm(e) ? L("العملية اترفضت. اتأكد إن التطبيق متحدّث، وإن ولي الأمر مفعّل القسم.", "That was refused. Check the app is up to date and a parent has turned this on.") : L("في مشكلة في الاتصال، جرّب تاني.", "Connection problem. Try again."));
+  const errText = (e) => (isPerm(e) ? L("العملية اترفضت. اتأكد إن التطبيق متحدّث، وإن القسم متفعّل عندك.", "That was refused. Check the app is up to date and this section is turned on.") : L("في مشكلة في الاتصال، جرّب تاني.", "Connection problem. Try again."));
 
   /* ---------- مسارات البيانات ---------- */
   const pCard = (s) => "social/" + s, pFr = (s, f) => `students/${s}/friends/${f}`, pRow = (w, g, s) => `board/${w}/${g}/${s}`;
@@ -48,7 +49,7 @@ window.DalilSocial = function (core, db) {
     const m = mem[sid] = Object.assign({ friends: [] }, c, { loading: true, at: Date.now(), err: null });
     try {
       let card = await db.get(pCard(sid));
-      if (card && older(g) && card.g !== g) { const old = card.g; card = Object.assign(pub(card), { g }); await db.set(pCard(sid), card); await dropRows(sid, old); }
+      if (card && older(g) && card.g !== g) { const old = card.g; if (core.solo()) { if (!core.soloGradeOk(g)) { m.card = card; m.loading = false; return; } await core.setSoloGrade(sid, g); } card = Object.assign(pub(card), { g }); await db.set(pCard(sid), card); await dropRows(sid, old); }
       m.card = card;
       const list = card ? await db.list(`students/${sid}/friends`, { limit: MAXF + 10 }) : [];
       m.friends = (await Promise.all(list.map(async (f) => {
@@ -67,6 +68,38 @@ window.DalilSocial = function (core, db) {
     await db.set(pCard(k.id), Object.assign(newAlias(), { f: look.f, c: look.c, g: k.grade }));
     await load(k.id, k.grade, true);
   }
+  /* ---------- دخول الطالب لوحده: 13 سنة وطالع ----------
+   * الشهر والسنة مش بيتحفظوا ولا بيتبعتوا؛ بنحفظ على الموبايل بس الوقت اللي يكمّل فيه 13. */
+  const AGE = 13;
+  const okFrom = (y, m) => new Date(y + AGE, m, 1).getTime(); // أول الشهر اللي بعد شهر الميلاد
+  const tooYoung = () => openSheet(`<h3>${L("محتاج ولي الأمر", "A parent is needed")}</h3><p class="lead" style="margin:0 0 12px">${L("القسم ده لوحدك من 13 سنة. ولي الأمر يقدر يفعّلهولك من حسابه، وباقي مذاكرتي كله مفتوح ليك دلوقتي.", "You can join on your own from age 13. A parent can turn it on from their account, and the rest of Study is open to you now.")}</p><div class="sheet-actions"><button class="btn" data-close>${L("تمام", "OK")}</button></div>`);
+  function startSheet() {
+    if (!db) return;
+    if (store.get("study:soFrom", 0) > Date.now()) { tooYoung(); return; }
+    const g0 = core.grade(), Y = new Date().getFullYear(), opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`, none = `<option value=""></option>`;
+    const months = Array.from({ length: 12 }, (_, i) => opt(i + 1, new Date(2024, i, 15).toLocaleDateString(core.ar() ? "ar-EG" : "en", { month: "long" }))).join("");
+    openSheet(`<h3>${L("ادخل مع أصحابك", "Join your friends")}</h3>
+      <div class="field"><label for="ssM">${L("شهر ميلادك", "Birth month")}</label><select id="ssM" class="input">${none}${months}</select></div>
+      <div class="field"><label for="ssY">${L("سنة ميلادك", "Birth year")}</label><select id="ssY" class="input">${none}${Array.from({ length: 40 }, (_, i) => opt(Y - 4 - i, String(Y - 4 - i))).join("")}</select></div>
+      ${core.soloGradeOk(g0) ? "" : `<div class="field"><label for="ssG">${L("صفك", "Your grade")}</label><select id="ssG" class="input">${none}${core.grades().map((g) => opt(g.id, core.gradeName(g.id))).join("")}</select></div>`}
+      <p class="small">${L("اللي هيظهر لغيرك: اسم مستعار وشكل رفيقك وصفك ونقطك بس. مش بنطلب اسمك ولا إيميلك، وتاريخ ميلادك مش بيتبعت.", "Others see only a nickname, your buddy, grade and points. We don't ask for your name or email, and your birth date is never sent.")}</p>
+      <div class="sheet-actions"><button class="btn ghost" data-close>${L("إلغاء", "Cancel")}</button><button class="btn" id="ssGo">${L("ابدأ", "Start")}</button></div>`, (root) => {
+      const b = root.querySelector("#ssGo");
+      b.addEventListener("click", async () => {
+        const val = (id) => { const e = root.querySelector(id); return e ? e.value : ""; }, m = +val("#ssM"), y = +val("#ssY"), g = core.soloGradeOk(g0) ? g0 : val("#ssG");
+        if (!m || !y || !g) { toast(L("كمّل البيانات الأول", "Fill in all the fields first")); return; }
+        const from = okFrom(y, m); store.set("study:soFrom", from);
+        if (from > Date.now()) { tooYoung(); return; }
+        b.disabled = true;
+        try { await start(g); closeSheet(); core.refresh(true); } catch (e) { b.disabled = false; toast(errText(e)); }
+      });
+    });
+  }
+  async function start(g) {
+    const sid = core.sid() || await core.startSolo(g);
+    await turnOn({ id: sid, grade: g });
+    syncPoints();
+  }
   async function unfriend(sid, f) {
     const p = pDuels(sid, f);
     const d = await db.list(p, { limit: 50 });
@@ -74,7 +107,7 @@ window.DalilSocial = function (core, db) {
     await Promise.all([db.del(pFr(f, sid)), db.del(pFr(sid, f))]);
   }
   // مسح كل أثر للطالب من القسم الاجتماعي (إيقاف القسم أو حذف الابن)
-  async function purge(k) {
+  async function purge(k, strict) {
     if (!db) return;
     try {
       const list = await db.list(`students/${k.id}/friends`, { limit: 50 });
@@ -85,7 +118,7 @@ window.DalilSocial = function (core, db) {
       await Promise.all(gs.map((g) => dropRows(k.id, g)));
       if (card) await db.del(pCard(k.id));
       delete mem[k.id];
-    } catch (e) { if (!isPerm(e)) throw e; } // قواعد قديمة على الخادم = القسم عمره ما اشتغل
+    } catch (e) { if (strict || !isPerm(e)) throw e; } // قواعد قديمة على الخادم = القسم عمره ما اشتغل
   }
 
   /* ---------- كود الصداقة ---------- */
@@ -106,6 +139,7 @@ window.DalilSocial = function (core, db) {
     if (await db.get(pFr(sid, c.sid)).catch(() => null)) throw new Error("dup");
     const d = { ok: false, at: Date.now(), code };
     await db.batch([[pFr(sid, c.sid), d], [pFr(c.sid, sid), d]]);
+    if (core.solo()) await db.update(pFr(sid, c.sid), { ok: true }); // هو اللي طلب الصداقة
   }
 
   /* ---------- نقط الأسبوع ---------- */
@@ -138,14 +172,18 @@ window.DalilSocial = function (core, db) {
   const title = (e, a, b) => `<h2 class="page-title">${e} ${L(a, b)}</h2>`;
   // بيرجّع رسالة بدل الصفحة لو القسم مش متاح للطالب ده
   function gate() {
-    if (!db) return `<div class="st-soon"><b>${L("القسم ده في تطبيق الأندرويد", "This section is in the Android app")}</b><p>${L("الأصدقاء والمتصدرين والغرف محتاجين حساب ولي الأمر في التطبيق.", "Friends, leaderboard and rooms need a parent account in the app.")}</p><a class="btn" href="${PLAY}" target="_blank" rel="noopener">${L("حمّل التطبيق", "Get the app")}</a></div>`;
+    if (!db) return `<div class="st-soon"><b>${L("القسم ده في تطبيق الأندرويد", "This section is in the Android app")}</b><p>${L("الأصدقاء والمتصدرين والغرف شغالين في التطبيق بس.", "Friends, leaderboard and rooms work only in the app.")}</p><a class="btn" href="${PLAY}" target="_blank" rel="noopener">${L("حمّل التطبيق", "Get the app")}</a></div>`;
     const sid = core.sid(), g = core.grade();
-    if (!sid) return `<div class="st-soon"><b>${L("محتاج حساب ولي الأمر", "A parent account is needed")}</b><p>${L("ولي الأمر يضيفك في حسابه، ويفعّل «الأصدقاء والمتصدرين»، وتربط موبايلك بالكود.", "Your parent adds you to their account, turns on “Friends and leaderboard”, and you link your phone with the code.")}</p><button class="btn" data-st="parent">${L("حساب ولي الأمر", "Parent account")}</button></div>`;
-    if (!older(g)) return `<div class="st-soon"><p>${L("القسم ده من رابعة ابتدائي وطالع. تحديات رفيقك متاحة ليك دلوقتي!", "This section starts from Primary 4. Your buddy's challenges are open to you now!")}</p><button class="btn" data-st="rfgo" data-to="rfChal">${L("التحديات", "Challenges")}</button></div>`;
+    if (g && !older(g)) return `<div class="st-soon"><p>${L("القسم ده من رابعة ابتدائي وطالع. تحديات رفيقك متاحة ليك دلوقتي!", "This section starts from Primary 4. Your buddy's challenges are open to you now!")}</p><button class="btn" data-st="rfgo" data-to="rfChal">${L("التحديات", "Challenges")}</button></div>`;
+    if (!sid && !core.linked() && g && !core.soloGradeOk(g) && older(g)) return `<div class="st-soon"><b>${L("محتاج موافقة ولي الأمر", "A parent's approval is needed")}</b><p>${L("في ابتدائي، ولي الأمر يضيفك في حسابه ويفعّل القسم، وتربط موبايلك بالكود. من أولى إعدادي و13 سنة تقدر تدخل لوحدك.", "In primary, a parent adds you, turns this on and gives you a link code. From Prep 1 and age 13 you can join on your own.")}</p><button class="btn" data-st="studentLink">${L("عندي كود ربط", "I have a link code")}</button> <button class="link-btn" data-st="parent">${L("حساب ولي الأمر", "Parent account")}</button></div>`;
+    if (!sid && core.linked()) return `<div class="st-soon"><b>${L("الجهاز اتشال من حساب ولي أمرك", "This device was unlinked")}</b><p>${L("اربطه بكود جديد، أو الغي الربط من إعدادات المذاكرة وادخل لوحدك.", "Link it with a new code, or unlink in Study settings and join on your own.")}</p><button class="btn" data-st="studentLink">${L("اربط بكود", "Link with a code")}</button></div>`;
+    if (!sid) return `<div class="st-soon"><b>${L("ادخل مع أصحابك", "Join your friends")}</b><p>${L("لو عندك 13 سنة أو أكتر، ابدأ لوحدك في ثواني: من غير إيميل ولا كود ولا موافقة.", "If you're 13 or older, start on your own in seconds: no email, code or approval.")}</p><button class="btn" data-st="so" data-a="start">${L("ابدأ", "Start")}</button><p class="small" style="margin-top:14px">${L("أصغر من 13؟ ولي الأمر يفعّلهولك من حسابه.", "Under 13? A parent turns it on from their account.")}</p><button class="link-btn" data-st="studentLink">${L("عندي كود ربط", "I have a link code")}</button> <button class="link-btn" data-st="parent">${L("حساب ولي الأمر", "Parent account")}</button></div>`;
+    if (core.solo() && !core.soloGradeOk(g)) return `<div class="st-soon"><p>${L("الدخول لوحدك من أولى إعدادي وطالع. راجع صفك في مذاكرتي.", "Joining on your own starts from Prep 1. Check your grade in Study.")}</p></div>`;
     load(sid, g);
     const m = of(sid);
     if (m.err && !m.card) return `<div class="card"><p style="margin:0 0 10px">${esc(errText(m.err))}</p><button class="btn ghost" data-st="so" data-a="reload">${ic("redo")}${L("جرّب تاني", "Try again")}</button></div>`;
     if (m.loading && !m.card) return core.loadingBlock();
+    if (!m.card && core.solo()) return `<div class="st-soon"><b>${L("فاضل خطوة", "One step left")}</b><p>${L("ملفك لسه ما اكتملش. اضغط كمّل والنت شغال.", "Your profile isn't finished. Tap Continue while online.")}</p><button class="btn" data-st="so" data-a="finish">${L("كمّل", "Continue")}</button></div>`;
     if (!m.card) return `<div class="st-soon"><b>${L("ولي أمرك لسه ما فعّلش القسم", "Your parent hasn't turned this on yet")}</b><p>${L("اطلب منه يفتح «حساب ولي الأمر»، يدخل على اسمك، ويفعّل «الأصدقاء والمتصدرين».", "Ask them to open “Parent account”, tap your name and turn on “Friends and leaderboard”.")}</p><button class="btn ghost" data-st="so" data-a="reload">${ic("redo")}${L("اتفعّل؟ حدّث", "Done? Refresh")}</button></div>`;
     return "";
   }
@@ -158,12 +196,12 @@ window.DalilSocial = function (core, db) {
       <section class="rf-hero"><span class="rf-face">${face(m.card, 72)}</span><div class="grow"><small>${L("اسمك قدام أصحابك", "Your name to friends")}</small><b class="rf-name">${esc(alias(m.card))}</b><p class="rf-say">${L("محدش بيشوف اسمك الحقيقي.", "Nobody sees your real name.")}</p><button class="link-btn" data-st="so" data-a="alias">${ic("redo")}${L("اسم تاني", "New name")}</button></div></section>
       ${pageErr(m)}
       <div class="rf-two"><button class="btn" data-st="so" data-a="code">${icon("key")}${L("كود الصداقة بتاعي", "My friend code")}</button><button class="btn ghost" data-st="so" data-a="enter">${icon("plus")}${L("ضيف صديق", "Add a friend")}</button></div>
-      <h2 class="sec">${L("أصحابي", "My friends")}<span class="small">${num(on.length)}</span></h2>
+      <h2 class="sec">${L("أصحابي", "My friends")}<button data-st="so" data-a="reload">${L("حدّث", "Refresh")}</button></h2>
       ${on.length ? `<div class="rf-tasks">${on.map((f) => `<div class="so-fr"><span class="rf-face">${face(f.card, 46)}</span><span class="grow"><b>${esc(alias(f.card))}</b><small>${esc(core.gradeName(f.card.g))} · ${num(f.p)}⭐</small></span>
         ${f.their.room ? `<button class="btn" data-st="so" data-a="join" data-r="${esc(f.their.room)}">${L("ادخل غرفته", "Join room")}</button>` : f.card.g === core.grade() ? `<button class="btn ghost" data-st="so" data-a="duel" data-f="${esc(f.id)}">⚔️ ${L("تحدّاه", "Challenge")}</button>` : ""}
         <button class="icon-btn" data-st="so" data-a="unf" data-f="${esc(f.id)}" aria-label="${esc(L("شيل الصديق", "Remove friend"))}">${icon("x")}</button></div>`).join("")}</div>` : `<div class="panel"><div class="empty">${L("لسه مفيش أصحاب. ابعت كودك لصاحبك، أو اكتب كوده.", "No friends yet. Share your code or enter theirs.")}</div></div>`}
-      ${wait.length ? `<h2 class="sec">${L("مستني الموافقة", "Waiting for approval")}</h2><div class="rf-tasks">${wait.map((f) => `<div class="so-fr"><span class="rf-face">${face(f.card, 46)}</span><span class="grow"><b>${esc(alias(f.card))}</b><small>${!f.ok ? L("ولي أمرك لسه ما وافقش", "Your parent hasn't approved yet") : L("ولي أمره لسه ما وافقش", "Their parent hasn't approved yet")}</small></span><button class="icon-btn" data-st="so" data-a="unf" data-f="${esc(f.id)}" aria-label="${esc(L("إلغاء", "Cancel"))}">${icon("x")}</button></div>`).join("")}</div>` : ""}
-      <p class="disclaimer">${L("ضيف بس أصحابك اللي تعرفهم بجد. مفيش شات هنا، وولي الأمر بيوافق على كل صديق.", "Only add friends you really know. There's no chat here, and a parent approves every friend.")}</p>`;
+      ${wait.length ? `<h2 class="sec">${L("مستني الموافقة", "Waiting for approval")}</h2><div class="rf-tasks">${wait.map((f) => `<div class="so-fr"><span class="rf-face">${face(f.card, 46)}</span><span class="grow"><b>${esc(alias(f.card))}</b><small>${!f.ok ? (core.solo() ? L("عايز يصاحبك. تعرفه؟", "Wants to be friends. Do you know them?") : L("ولي أمرك لسه ما وافقش", "Your parent hasn't approved yet")) : L("مستني موافقة الطرف التاني", "Waiting for the other side")}</small></span>${!f.ok && core.solo() ? `<button class="btn" data-st="so" data-a="appr" data-f="${esc(f.id)}">${L("اقبل", "Accept")}</button>` : ""}<button class="icon-btn" data-st="so" data-a="unf" data-f="${esc(f.id)}" aria-label="${esc(L("إلغاء", "Cancel"))}">${icon("x")}</button></div>`).join("")}</div>` : ""}
+      <p class="disclaimer">${L("ضيف بس أصحابك اللي تعرفهم بجد. مفيش شات هنا.", "Only add friends you really know. There's no chat here.")}</p>${core.solo() ? `<button class="link-btn" data-st="so" data-a="quit">${L("اخرج من القسم وامسح ملفي", "Leave and delete my profile")}</button>` : ""}`;
   }
 
   function vBoard(r) {
@@ -338,10 +376,10 @@ window.DalilSocial = function (core, db) {
     if (m.err && !m.card) return `${head}<div class="card"><p style="margin:0">${esc(errText(m.err))}</p></div>`;
     if (m.loading && !m.card) return head + core.loadingBlock();
     if (!m.card) return `${head}<div class="card so-par"><p>${L(`مقفول. لو فعّلته، ${esc(k.name)} يقدر يضيف أصحابه بكود، ويدخل المتصدرين والتحديات وغرف المذاكرة.`, `Off. If you turn it on, ${esc(k.name)} can add friends by code and use the leaderboard, challenges and study rooms.`)}</p>
-      <ul><li>${L("الباقيين بيشوفوا اسم مستعار وشكل الشخصية والصف والنقط بس، مش الاسم الحقيقي.", "Others see only a nickname, character, grade and points, never the real name.")}</li><li>${L("مفيش شات ولا كتابة حرة.", "No chat and no free text.")}</li><li>${L("مفيش صديق بيتضاف غير بموافقتك وموافقة ولي أمره.", "No friend is added without your approval and their parent's.")}</li></ul>
+      <ul><li>${L("الباقيين بيشوفوا اسم مستعار وشكل الشخصية والصف والنقط بس، مش الاسم الحقيقي.", "Others see only a nickname, character, grade and points, never the real name.")}</li><li>${L("مفيش شات ولا كتابة حرة.", "No chat and no free text.")}</li><li>${L("مفيش صديق بيتضاف غير بموافقتك.", "No friend is added without your approval.")}</li></ul>
       <button class="btn" data-st="so" data-a="on" data-sid="${esc(k.id)}">${L("موافق، فعّل القسم", "I agree, turn it on")}</button></div>`;
     return `${head}<div class="card so-par"><p>${L("اسمه المستعار: ", "Nickname: ")}<b>${esc(alias(m.card))}</b></p>
-      ${m.friends.length ? m.friends.map((f) => `<div class="so-fr"><span class="rf-face">${face(f.card, 40)}</span><span class="grow"><b>${esc(alias(f.card))}</b><small>${esc(core.gradeName(f.card.g))} · ${!f.ok ? L("مستني موافقتك", "Needs your approval") : f.their.ok ? L("أصحاب", "Friends") : L("مستني ولي أمره", "Waiting for their parent")}</small></span>${f.ok ? "" : `<button class="btn" data-st="so" data-a="appr" data-sid="${esc(k.id)}" data-f="${esc(f.id)}">${L("وافق", "Approve")}</button>`}<button class="icon-btn" data-st="so" data-a="unf" data-sid="${esc(k.id)}" data-f="${esc(f.id)}" aria-label="${esc(L("شيل الصديق", "Remove friend"))}">${icon("x")}</button></div>`).join("") : `<p class="small">${L("لسه مفيش طلبات صداقة.", "No friend requests yet.")}</p>`}
+      ${m.friends.length ? m.friends.map((f) => `<div class="so-fr"><span class="rf-face">${face(f.card, 40)}</span><span class="grow"><b>${esc(alias(f.card))}</b><small>${esc(core.gradeName(f.card.g))} · ${!f.ok ? L("مستني موافقتك", "Needs your approval") : f.their.ok ? L("أصحاب", "Friends") : L("مستني الطرف التاني", "Waiting for the other side")}</small></span>${f.ok ? "" : `<button class="btn" data-st="so" data-a="appr" data-sid="${esc(k.id)}" data-f="${esc(f.id)}">${L("وافق", "Approve")}</button>`}<button class="icon-btn" data-st="so" data-a="unf" data-sid="${esc(k.id)}" data-f="${esc(f.id)}" aria-label="${esc(L("شيل الصديق", "Remove friend"))}">${icon("x")}</button></div>`).join("") : `<p class="small">${L("لسه مفيش طلبات صداقة.", "No friend requests yet.")}</p>`}
       <p class="small">${L("قبل ما توافق، اسأل ابنك مين الصديق ده في الحقيقة.", "Before approving, ask your child who this friend really is.")}</p>
       <button class="link-btn" data-st="so" data-a="off" data-sid="${esc(k.id)}">${L("اقفل القسم وامسح بياناته", "Turn off and delete its data")}</button></div>`;
   }
@@ -353,6 +391,9 @@ window.DalilSocial = function (core, db) {
     const a = el.dataset.a, f = el.dataset.f, sid = el.dataset.sid || core.sid(), kid = el.dataset.sid ? core.kid(el.dataset.sid) : { id: sid, grade: core.grade() };
     if (a === "reload") { board.at = 0; load(sid, core.grade(), true); core.refresh(false); }
     else if (a === "tab") core.replace({ v: "soBoard", k: el.dataset.k });
+    else if (a === "start") startSheet();
+    else if (a === "finish") busy(el, () => start(core.grade()));
+    else if (a === "quit") core.confirm(L("تخرج من القسم؟", "Leave this section?"), L("هيتمسح اسمك المستعار وأصحابك والتحديات ونقط آخر 6 أسابيع. دروسك ودرجاتك مش هتتأثر.", "Your nickname, friends, challenges and the last 6 weeks of points will be deleted. Your lessons and scores stay."), L("امسح ملفي", "Delete my profile"), async () => { leave(); await core.dropSolo(); core.refresh(true); });
     else if (a === "on") busy(el, () => turnOn(kid));
     else if (a === "off") core.confirm(L("تقفل القسم؟", "Turn this off?"), L("هيتمسح الاسم المستعار والأصدقاء والتحديات ونقط آخر 6 أسابيع.", "The nickname, friends, challenges and the last 6 weeks of points will be deleted."), L("اقفل وامسح", "Turn off"), async () => { await purge(kid); await load(kid.id, kid.grade, true); core.refresh(false); });
     else if (a === "appr") busy(el, async () => { await db.update(pFr(sid, f), { ok: true }); await load(sid, kid.grade, true); });
@@ -360,7 +401,7 @@ window.DalilSocial = function (core, db) {
     else if (a === "alias") busy(el, async () => { const m = of(sid), c = Object.assign({}, m.card, newAlias()); await db.set(pCard(sid), Object.assign(pub(c), { g: c.g })); m.card = c; core.refresh(false); });
     else if (a === "code") busy(el, async () => {
       const c = await myCode(sid);
-      openSheet(`<h3>${L("كود الصداقة بتاعك", "Your friend code")}</h3><section class="code-card st-code"><div class="code" dir="ltr">${c.code.split("").map((x) => `<span>${esc(x)}</span>`).join("")}</div><p class="code-hint">${L("ابعته لصاحبك اللي تعرفه بس. شغّال يومين، وولي الأمر لازم يوافق من الناحيتين.", "Send it only to a friend you know. Valid for two days; both parents must approve.")}</p></section><div class="sheet-actions"><button class="btn ghost" data-close>${L("تمام", "OK")}</button><button class="btn" id="soCp">${icon("copy")}${L("انسخ", "Copy")}</button></div>`,
+      openSheet(`<h3>${L("كود الصداقة بتاعك", "Your friend code")}</h3><section class="code-card st-code"><div class="code" dir="ltr">${c.code.split("").map((x) => `<span>${esc(x)}</span>`).join("")}</div><p class="code-hint">${L("ابعته لصاحبك اللي تعرفه بس. شغّال يومين، ولما يكتبه اقبله من صفحة الأصدقاء.", "Send it only to a friend you know. Valid for two days; once they enter it, accept them on the Friends page.")}</p></section><div class="sheet-actions"><button class="btn ghost" data-close>${L("تمام", "OK")}</button><button class="btn" id="soCp">${icon("copy")}${L("انسخ", "Copy")}</button></div>`,
         (root) => root.querySelector("#soCp").addEventListener("click", async () => { try { await navigator.clipboard.writeText(c.code); toast(L("اتنسخ", "Copied")); } catch (e) { toast(c.code); } }));
     });
     else if (a === "enter") openSheet(`<h3>${L("ضيف صديق", "Add a friend")}</h3><div class="field"><label for="soIn">${L("اكتب كود صاحبك", "Enter your friend's code")}</label><input id="soIn" class="input st-codein" dir="ltr" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div class="sheet-actions"><button class="btn ghost" data-close>${L("إلغاء", "Cancel")}</button><button class="btn" id="soAdd">${L("ابعت الطلب", "Send request")}</button></div>`, (root) => {
@@ -369,7 +410,7 @@ window.DalilSocial = function (core, db) {
       b.addEventListener("click", async () => {
         if (i.value.length !== 8) { i.focus(); return; }
         b.disabled = true;
-        try { await addFriend(sid, i.value); closeSheet(); toast(L("الطلب اتبعت. مستني موافقة ولي الأمر.", "Request sent. Waiting for parents' approval.")); await load(sid, core.grade(), true); }
+        try { await addFriend(sid, i.value); closeSheet(); toast(core.solo() ? L("الطلب اتبعت. صاحبك يقبله من عنده.", "Request sent. Your friend needs to accept it.") : L("الطلب اتبعت. مستني موافقة ولي الأمر.", "Request sent. Waiting for your parent's approval.")); await load(sid, core.grade(), true); }
         catch (e) { b.disabled = false; const m = String(e && e.message); toast(m === "bad-code" ? L("الكود غلط أو انتهى", "Wrong or expired code") : m === "self" ? L("ده كودك أنت 😄", "That's your own code 😄") : m === "dup" ? L("ضفته قبل كده", "Already added") : m === "full" ? L(`وصلت لحد ${num(MAXF)} صديق`, `You've reached ${num(MAXF)} friends`) : errText(e)); }
       });
     });

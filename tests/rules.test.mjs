@@ -89,6 +89,21 @@ test("الغرف: صاحبها وأصدقاؤه بس يدخلوا", async () => 
   await ok(setDoc(doc(A("d2"), `rooms/${RID}/in/s2`), m)); await ok(updateDoc(doc(A("d2"), `rooms/${RID}/in/s2`), { ch: 3 })); await no(updateDoc(doc(A("d2"), `rooms/${RID}/in/s2`), { ch: "hello" })); await no(setDoc(doc(A("d3"), `rooms/${RID}/in/s3`), m));
   await ok(getDocs(collection(A("d2"), `rooms/${RID}/in`))); await no(deleteDoc(doc(A("d2"), "rooms/" + RID))); await ok(deleteDoc(doc(A("d1"), `rooms/${RID}/in/s2`))); await ok(deleteDoc(doc(A("d1"), "rooms/" + RID)));
 });
+test("طالب لوحده: من غير اسم، من أولى إعدادي، وبيتحكم في ملفه بس", async () => {
+  const D = A("z1"), solo = (x = {}) => ({ parentUid: "z1", grade: "M2", devices: [], createdAt: now, solo: true, ...x });
+  await no(setDoc(doc(D, "students/z"), solo({ name: "Ahmed" }))); await no(setDoc(doc(D, "students/z"), solo({ grade: "P6" }))); await no(setDoc(doc(D, "students/z"), solo({ parentUid: "p1" }))); await no(setDoc(doc(D, "students/z"), solo({ solo: false }))); await no(setDoc(doc(D, "students/z"), solo({ devices: ["d1"] })));
+  await no(setDoc(doc(D, "students/z"), { parentUid: "z1", name: "x", grade: "M2", devices: [], createdAt: now }));
+  await ok(setDoc(doc(D, "students/z"), solo())); await ok(getDoc(doc(D, "students/z"))); await no(getDoc(doc(A("d1"), "students/z")));
+  await no(setDoc(doc(D, "social/z"), { ...F, g: "M1" })); await no(setDoc(doc(A("d1"), "social/z"), { ...F, g: "M2" })); await ok(setDoc(doc(D, "social/z"), { ...F, g: "M2" }));
+  await ok(updateDoc(doc(D, "students/z"), { grade: "M1" })); await no(updateDoc(doc(D, "students/z"), { grade: "P4" })); await no(updateDoc(doc(D, "students/z"), { name: "x" })); await no(updateDoc(doc(D, "students/z"), { solo: false })); await no(updateDoc(doc(D, "students/z"), { devices: ["d1"] })); await no(updateDoc(doc(A("d1"), "students/z"), { grade: "M2" }));
+  await ok(setDoc(doc(D, "social/z"), { ...F, g: "M1" }));
+  const b = writeBatch(D); for (const [p, q] of [["z", "s2"], ["s2", "z"]]) b.set(doc(D, `students/${p}/friends/${q}`), { ok: false, at: now, code: CODE }); await ok(b.commit());
+  await ok(updateDoc(doc(D, "students/z/friends/s2"), { ok: true })); await no(updateDoc(doc(D, "students/s2/friends/z"), { ok: true })); await no(updateDoc(doc(A("d2"), "students/s2/friends/z"), { ok: true })); await ok(updateDoc(doc(G("p2"), "students/s2/friends/z"), { ok: true }));
+  await ok(setDoc(doc(D, "pairs/s2/with/z/duels/x1"), { g: "M1", s: "math", q: ["a", "b", "c", "d", "e"], by: "z", at: now, ra: null, rb: null }));
+  await ok(setDoc(doc(D, `board/${wk}/M1/z`), { ...F, d: day, dp: 20, p: 20 })); await no(setDoc(doc(D, "linkCodes/ABCDEFG5"), { sid: "z", parentUid: "z1", expiresAt: now + DAY }));
+  await no(deleteDoc(doc(A("d1"), "students/z"))); await no(deleteDoc(doc(A("d1"), "students/s1")));
+  await ok(deleteDoc(doc(D, "students/s2/friends/z"))); await ok(deleteDoc(doc(D, "students/z/friends/s2"))); await ok(deleteDoc(doc(D, `board/${wk}/M1/z`))); await ok(deleteDoc(doc(D, "social/z"))); await ok(deleteDoc(doc(D, "students/z")));
+});
 test("المسح: ولي الأمر يقدر يمسح كل أثر، حتى الحاجات اللي مش موجودة", async () => {
   await befriend(); const P = G("p1");
   await ok(getDocs(query(collection(P, "pairs/s1/with/s2/duels"), limit(50))));

@@ -416,6 +416,7 @@ window.DalilCalls = function (ctx) {
   const emitAuth = () => authListeners.forEach((f) => { try { f(me); } catch (e) { /* ignore */ } });
   async function signIn(opts) {
     if (busy) return false;
+    if (account.beforeSignIn && !(await account.beforeSignIn())) return false; // study.js: ملف الطالب المجهول
     busy = true; rerender(); emitAuth();
     let ok = false;
     try {
@@ -890,10 +891,8 @@ window.DalilCalls = function (ctx) {
   }
 
   init();
-  return {
-    view, onClick, onBack, label: () => s("tab"),
-    // shared Google account for other features (AI assistant)
-    account: {
+  // shared Google account for other features (AI assistant)
+  const account = {
       available: !!backend,
       demo: !!(backend && backend.demo),
       ready: () => authChecked,
@@ -905,6 +904,6 @@ window.DalilCalls = function (ctx) {
       idToken: () => backend.idToken(),
       onChange: (f) => authListeners.push(f),
       googleMark
-    }
   };
+  return { view, onClick, onBack, label: () => s("tab"), account };
 };
