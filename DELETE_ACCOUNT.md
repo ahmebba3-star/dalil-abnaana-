@@ -4,7 +4,7 @@
 ## حساب ولي الأمر في «مذاكرتي»
 
 1. افتح **«مذاكرتي»** ← **«حساب ولي الأمر»**.
-2. لحذف ابن واحد: اضغط على اسمه ← **«حذف الابن من الحساب»**. هتتمسح درجاته وتقدمه وأكواد الربط بتاعته.
+2. لحذف ابن واحد: اضغط على اسمه ← **«حذف الابن من الحساب»**. هتتمسح درجاته وتقدمه وأكواد الربط بتاعته، وبياناته في قسم الأصدقاء والمتصدرين. ولو عايز تمسح بيانات الأصدقاء بس، اضغط **«اقفل القسم وامسح بياناته»** في صفحة الابن.
 3. لحذف كل حاجة: انزل لآخر الصفحة ← **«حذف حساب ولي الأمر»**. هيتمسح كل أبنائك وكل بياناتهم وحسابك.
 
 جهاز الطالب يقدر يلغي ربط نفسه من **«مذاكرتي»** ← **«إلغاء ربط الجهاز ده»**.
@@ -26,7 +26,7 @@
 
 ## English
 
-**Study parent account:** open **Study → Parent account**. Tap a child → **Remove child from account** to delete that child's scores, progress and link codes, or tap **Delete parent account** at the bottom to delete all children and the account. A student device can unlink itself from **Study → Unlink this device**.
+**Study parent account:** open **Study → Parent account**. Tap a child → **Remove child from account** to delete that child's scores, progress, link codes and friends-section data (or **Turn off and delete its data** to remove only the friends section), or tap **Delete parent account** at the bottom to delete all children and the account. A student device can unlink itself from **Study → Unlink this device**.
 
 **Calls account:** 
 **In the app:** open **Family**, scroll to the bottom, tap **Delete my account** and confirm. Your name, invite code, family list, blocked list and account are deleted immediately. Your name is removed from past call records, which then show "deleted account".

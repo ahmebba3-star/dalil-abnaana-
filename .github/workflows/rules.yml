@@ -1,0 +1,33 @@
+name: Test Firestore rules
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["firestore.rules", "tests/**", ".github/workflows/rules.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Install emulator and test tools (outside the app's packages)
+        run: |
+          mkdir -p "$RUNNER_TEMP/rt/tests" && cp firestore.rules "$RUNNER_TEMP/rt/" && cp tests/rules.test.mjs "$RUNNER_TEMP/rt/tests/"
+          cd "$RUNNER_TEMP/rt"
+          echo '{"firestore":{"rules":"firestore.rules"},"emulators":{"firestore":{"port":8080},"ui":{"enabled":false}}}' > firebase.json
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund firebase-tools@16.0.1 @firebase/rules-unit-testing@5.0.2 firebase@12.19.0
+      - name: Run
+        working-directory: ${{ runner.temp }}/rt
+        run: npx firebase emulators:exec --only firestore --project demo-dalil "node --test tests/rules.test.mjs"

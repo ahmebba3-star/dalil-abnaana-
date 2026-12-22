@@ -3,6 +3,8 @@ rules_version = '2';
 // - المكالمات: المستخدم يقرا بياناته بس، وكل الكتابة بتتم من الخادم (Cloud Functions).
 // - مذاكرتي: ولي الأمر (حساب جوجل) يدير أبناءه، وجهاز الطالب (دخول مجهول) يتربط بكود لمرة واحدة،
 //   ومحدش يشوف بيانات طالب غير ولي أمره والأجهزة المربوطة بيه.
+// - الأصدقاء والمتصدرين والغرف: ولي الأمر هو اللي يفعّلها ويوافق على كل صديق، والبيانات المشتركة أرقام بس
+//   (اسم مستعار من قايمة جاهزة + شكل + صف + نقط)، ومفيش أي نص حر بين الطلاب.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -22,6 +24,21 @@ service cloud.firestore {
         && r.pct >= 0 && r.pct <= 100
         && r.title is string && r.title.size() <= 150;
     }
+
+    /* ---------- دوال الأصدقاء والمتصدرين ---------- */
+    function path1(c, x) { return /databases/$(database)/documents/$(c)/$(x); }
+    function olderGrade(g) { return validGrade(g) && !(g in ['KG1', 'KG2', 'P1', 'P2', 'P3']); }
+    function socialOn(sid) { return exists(path1('social', sid)); }
+    // شكل الطالب قدام غيره: أرقام من قوايم ثابتة، مفيش كلام
+    function validFace(d) {
+      return d.a is number && d.a >= 0 && d.a < 64 && d.b is number && d.b >= 0 && d.b < 64
+        && d.n is number && d.n >= 10 && d.n <= 99
+        && d.f is number && d.f >= 0 && d.f < 32 && d.c is number && d.c >= 0 && d.c < 32;
+    }
+    function halfFriend(x, y) { return get(/databases/$(database)/documents/students/$(x)/friends/$(y)).data.ok == true; }
+    function friends(x, y) { return halfFriend(x, y) && halfFriend(y, x); }
+    function dayNow() { return int(request.time.toMillis() / 86400000); }
+    function weekNow() { return int((dayNow() + 5) / 7); }
 
     /* ---------- المكالمات (زي ما هي) ---------- */
     match /users/{uid} {
@@ -103,6 +120,118 @@ service cloud.firestore {
           && request.resource.data.lessons is map
           && request.resource.data.lessons.size() <= 3000;
         allow delete: if isParentOf(sid);
+      }
+    }
+
+    /* ---------- الأصدقاء ---------- */
+    // كارت الطالب قدام غيره: ولي الأمر بس يعمله (تفعيل القسم) ويمسحه، ومفيش list
+    match /social/{sid} {
+      function validCard() {
+        return request.resource.data.keys().hasOnly(['a', 'b', 'n', 'f', 'c', 'g'])
+          && validFace(request.resource.data)
+          && olderGrade(kid(sid).grade) && request.resource.data.g == kid(sid).grade;
+      }
+      allow get: if signedIn();
+      allow create: if isGoogle() && isParentOf(sid) && validCard();
+      allow update: if canAccess(sid) && validCard();
+      allow delete: if isParentOf(sid);
+    }
+    // كود صداقة صالح يومين؛ لازم تعرف الكود نفسه
+    match /friendCodes/{code} {
+      allow get: if signedIn() && resource.data.expiresAt > request.time.toMillis();
+      allow create: if code.matches('^[A-Z2-9]{8}$')
+        && request.resource.data.keys().hasOnly(['sid', 'expiresAt'])
+        && canAccess(request.resource.data.sid) && socialOn(request.resource.data.sid)
+        && request.resource.data.expiresAt is number
+        && request.resource.data.expiresAt <= request.time.toMillis() + 3 * 86400000;
+      allow delete: if signedIn() && (resource == null || canAccess(resource.data.sid));
+    }
+    match /students/{sid}/codes/{cid} {
+      allow read, delete: if canAccess(sid);
+      allow create, update: if canAccess(sid) && cid == 'friend'
+        && request.resource.data.keys().hasOnly(['code', 'exp'])
+        && request.resource.data.code.matches('^[A-Z2-9]{8}$') && request.resource.data.exp is number;
+    }
+    // الصداقة وثيقتين: واحدة عند كل طالب، وكل ولي أمر يوافق على اللي عند ابنه بس
+    match /students/{sid}/friends/{fid} {
+      allow get: if canAccess(sid) || canAccess(fid);
+      allow list: if canAccess(sid);
+      allow create: if sid != fid
+        && request.resource.data.keys().hasOnly(['ok', 'at', 'code'])
+        && request.resource.data.ok == false && request.resource.data.at is number
+        && request.resource.data.code.matches('^[A-Z2-9]{8}$')
+        && socialOn(sid) && socialOn(fid)
+        && get(path1('friendCodes', request.resource.data.code)).data.expiresAt > request.time.toMillis()
+        && ((canAccess(sid) && get(path1('friendCodes', request.resource.data.code)).data.sid == fid)
+          || (canAccess(fid) && get(path1('friendCodes', request.resource.data.code)).data.sid == sid));
+      allow update: if (isGoogle() && isParentOf(sid) && changed().hasOnly(['ok']) && request.resource.data.ok is bool)
+        || (canAccess(sid) && changed().hasOnly(['room'])
+          && (request.resource.data.room == null || request.resource.data.room.matches('^[A-Z2-9]{20}$')));
+      allow delete: if canAccess(sid) || canAccess(fid);
+    }
+
+    /* ---------- المتصدرين: صف في الأسبوع، وبحد أقصى 150 نقطة في اليوم ---------- */
+    match /board/{wk}/{grade}/{sid} {
+      function n() { return request.resource.data; }
+      function validRow() {
+        return n().keys().hasOnly(['a', 'b', 'n', 'f', 'c', 'd', 'dp', 'p']) && validFace(n())
+          && wk == string(weekNow()) && grade == kid(sid).grade && olderGrade(grade)
+          && n().d == dayNow() && n().dp is number && n().dp > 0 && n().dp <= 150 && n().p is number;
+      }
+      allow get: if signedIn();
+      allow list: if signedIn() && request.query.limit <= 50;
+      allow create: if canAccess(sid) && socialOn(sid) && validRow() && n().p == n().dp;
+      allow update: if canAccess(sid) && socialOn(sid) && validRow()
+        && ((n().d == resource.data.d && n().dp >= resource.data.dp && n().p - resource.data.p == n().dp - resource.data.dp)
+          || (n().d > resource.data.d && n().p == resource.data.p + n().dp));
+      allow delete: if canAccess(sid);
+    }
+
+    /* ---------- تحدي بين صديقين: نفس الأسئلة، وكل واحد يسجل نتيجته مرة واحدة ---------- */
+    match /pairs/{a}/with/{b}/duels/{id} {
+      function mine() { return a < b && (canAccess(a) || canAccess(b)); }
+      function validRun(r, max) {
+        return r.keys().hasOnly(['sc', 't']) && r.sc is number && r.sc >= 0 && r.sc <= max && r.t is number && r.t >= 1 && r.t <= 3600;
+      }
+      allow read, delete: if mine();
+      allow create: if mine() && friends(a, b)
+        && request.resource.data.keys().hasOnly(['g', 's', 'q', 'by', 'at', 'ra', 'rb'])
+        && validGrade(request.resource.data.g)
+        && request.resource.data.s is string && request.resource.data.s.size() <= 30
+        && request.resource.data.q is list && request.resource.data.q.size() >= 5 && request.resource.data.q.size() <= 10
+        && request.resource.data.q.join(',').size() <= 500
+        && request.resource.data.by in [a, b] && canAccess(request.resource.data.by)
+        && request.resource.data.at is number
+        && request.resource.data.ra == null && request.resource.data.rb == null;
+      allow update: if a < b && friends(a, b) && (
+        (canAccess(a) && changed().hasOnly(['ra']) && resource.data.ra == null && validRun(request.resource.data.ra, resource.data.q.size()))
+        || (canAccess(b) && changed().hasOnly(['rb']) && resource.data.rb == null && validRun(request.resource.data.rb, resource.data.q.size())));
+    }
+
+    /* ---------- غرف المذاكرة: رقمها السري بيوصل للأصدقاء بس، والتشجيع أرقام عبارات جاهزة ---------- */
+    match /rooms/{rid} {
+      function validRoom() {
+        return request.resource.data.keys().hasOnly(['host', 'start', 'focus', 'brk', 'rounds', 'exp'])
+          && rid.matches('^[A-Z2-9]{20}$')
+          && request.resource.data.start is number
+          && request.resource.data.focus in [15, 25, 45] && request.resource.data.brk in [5, 10]
+          && request.resource.data.rounds in [1, 2, 3, 4]
+          && request.resource.data.exp is number && request.resource.data.exp <= request.time.toMillis() + 5 * 3600000;
+      }
+      allow get: if signedIn() && (resource == null || resource.data.exp > request.time.toMillis());
+      allow create: if validRoom() && canAccess(request.resource.data.host) && socialOn(request.resource.data.host);
+      allow delete: if signedIn() && (resource == null || canAccess(resource.data.host));
+
+      match /in/{sid} {
+        function room() { return get(/databases/$(database)/documents/rooms/$(rid)).data; }
+        allow read: if signedIn() && (room().exp > request.time.toMillis() || canAccess(room().host));
+        allow create, update: if canAccess(sid) && room().exp > request.time.toMillis()
+          && request.resource.data.keys().hasOnly(['a', 'b', 'n', 'f', 'c', 'ch', 'at'])
+          && validFace(request.resource.data)
+          && request.resource.data.ch is number && request.resource.data.ch >= 0 && request.resource.data.ch < 32
+          && request.resource.data.at is number
+          && (sid == room().host || friends(room().host, sid));
+        allow delete: if canAccess(sid) || canAccess(room().host);
       }
     }
 
