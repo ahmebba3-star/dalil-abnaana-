@@ -27,7 +27,7 @@
 
 **الأطفال:** قسم «مذاكرتي» معمول للطلاب من KG1 لتانية ثانوي، وتحت إشراف ولي الأمر. وفيه أقسام للأطفال الصغيرين: «أبطال العربية مع ندى» لتعليم القراءة من الحروف، و«إنجليزي مع مريم» وفيه وضع للأطفال من سن 5 سنين. باقي الأقسام موجّهة لأولياء الأمور، والمكالمات العائلية والمساعد الذكي للبالغين بس. مش بنجمع عن الأطفال أي بيانات غير اللي ولي الأمر بيضيفها (الاسم والصف) والتقدم في المذاكرة، ومش بنبيع أي بيانات ولا بنشاركها مع حد لأغراض إعلانية.
 
-**التواصل:** ahmedebbba@gmail.com
+**التواصل:** support@ahmedabba.com
 
 ## English
 
@@ -50,4 +50,4 @@ Our Children Abroad Guide is an independent app and is not affiliated with any E
 - The app shows Google AdMob ads in the News section and on Study pages (a small banner, a full-screen ad after some exams at most once every 4 minutes, and an optional ad when a student chooses to reveal an answer in practice). Because children use the app, **every ad request is tagged as child-directed**, non-personalized, and limited to content rated for general audiences. Google processes ad data under the [Google Privacy Policy](https://policies.google.com/privacy) and its policies for children.
 - **Children:** the Study section is made for students from KG1 to Secondary 2 under a parent's supervision. It includes sections for young children: Arabic Heroes with Nada (learning to read, starting from the letters) and English with Maryam (with a kids' mode from age 5). Other sections are for parents; Family calls and the AI assistant are for adults only. We collect no data about children beyond what the parent adds (name and grade) and study progress, and we never sell data or share it for advertising.
 
-Contact: ahmedebbba@gmail.com
+Contact: support@ahmedabba.com

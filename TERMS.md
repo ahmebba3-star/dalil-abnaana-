@@ -23,7 +23,7 @@
 
 «دليل أبنائنا بالخارج» تطبيق مستقل، ومش تابع لأي جهة حكومية مصرية.
 
-للتواصل أو للإبلاغ عن مخالفة: ahmedebbba@gmail.com
+للتواصل أو للإبلاغ عن مخالفة: support@ahmedabba.com
 
 ## English
 
@@ -45,4 +45,4 @@ Assistant answers are generated automatically by AI and may be incomplete or wro
 
 Our Children Abroad Guide is an independent app and is not affiliated with any Egyptian government body.
 
-Contact or report abuse: ahmedebbba@gmail.com
+Contact or report abuse: support@ahmedabba.com
