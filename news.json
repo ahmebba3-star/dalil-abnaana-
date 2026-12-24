@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n55",
+      "date": "2026-12-22",
+      "cat": "community",
+      "title_ar": "✈️ مسافر من مطار القاهرة؟ مقابل خدمات الركاب المغادرين هيبقى 30 دولار بدل 25 من 1 يناير 2027.. وبيتضاف على التذكرة",
+      "title_en": "✈️ Flying out of Cairo Airport? The departing-passenger service fee rises to $30 from $25 on 1 January 2027 — added to the ticket price",
+      "body_ar": "وزارة الطيران المدني رفعت مقابل خدمات الركاب المغادرين من مطار القاهرة الدولي من 25 دولار (الرقم ده ما اتغيرش من 2014) لـ30 دولار، بالقرار رقم 1040 لسنة 2026 اللي اتنشر في الوقائع المصرية. المواعيد: 25 دولار لحد آخر ديسمبر 2026، و30 دولار من 1 يناير 2027 لحد 31 ديسمبر 2029، وبعدين 35 دولار من 1 يناير 2030. المقابل ده على كل راكب مغادر على الرحلات المنتظمة والشارتر. المركز الإعلامي لمجلس الوزراء وضّح مساء 22 ديسمبر إن دي مش رسوم جديدة، دي زيادة 5 دولار على الرسوم الموجودة، وإنها بتتضاف على سعر التذكرة ومش بتتدفع لوحدها في المطار، يعني مش هتقف في طابور تدفعها. الأخبار المنشورة ما قالتش هل التذاكر المحجوزة قبل القرار هتتأثر ولا لأ، فلو حاجز رجوع من القاهرة بعد 1 يناير اسأل شركة الطيران.",
+      "body_en": "The Ministry of Civil Aviation has raised the service fee for passengers departing Cairo International Airport from $25 (unchanged since 2014) to $30, under Decision No. 1040 of 2026 published in the Official Gazette. The schedule: $25 until the end of December 2026, $30 from 1 January 2027 to 31 December 2029, then $35 from 1 January 2030. It applies to every departing passenger on scheduled and charter flights. The Cabinet Media Center clarified on the evening of 22 December that this is not a new fee but a $5 increase on the existing one, and that it is added to the ticket price rather than paid separately at the airport, so you won’t queue to pay it. The published reports do not say whether tickets booked before the decision are affected, so if you are booked to fly back from Cairo after 1 January, ask your airline.",
+      "source": "مصراوي / المركز الإعلامي لمجلس الوزراء / العربية",
+      "url": "https://www.masrawy.com/news/news_egypt/details/2026/12/22/3097961/%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%AA%D8%AD%D8%B3%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%84-%D8%A8%D8%B4%D8%A3%D9%86-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%83%D8%A7%D8%A8-%D8%A8%D9%85%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9"
+    },
     {
       "id": "n54",
       "date": "2026-12-21",
@@ -95,6 +106,17 @@
       "body_en": "On Friday 18 December 2026, EgyptAir launched its first direct route between Cairo and Stockholm (Arlanda Airport), with 4 flights a week on Tuesdays, Fridays, Saturdays and Sundays, year-round. The flight takes about 4.5 hours on an Airbus A321neo with business and economy cabins; flight numbers are MS765 (Cairo–Stockholm) and MS766 (Stockholm–Cairo). Egypt's ambassador to Sweden said the route spares the Egyptian community the connecting flights they previously needed to travel home. Book via egyptair.com, the 1717 call center in Egypt, EgyptAir offices or accredited travel agents; check schedules and fares before booking.",
       "source": "اليوم السابع / الوفد / الأهرام أونلاين",
       "url": "https://www.youm7.com/story/2026/12/18/%D9%85%D8%B5%D8%B1-%D9%84%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86-%D8%AA%D8%AF%D8%B4%D9%86-%D8%AE%D8%B7%D9%87%D8%A7-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-%D8%A5%D9%84%D9%89-%D8%B3%D8%AA%D9%88%D9%83%D9%87%D9%88%D9%84%D9%85-%D8%A8%D9%88%D8%A7%D9%82%D8%B9-4-%D8%B1%D8%AD%D9%84%D8%A7%D8%AA/7660279"
+    },
+    {
+      "id": "n56",
+      "date": "2026-12-17",
+      "cat": "community",
+      "title_ar": "🇸🇦 للمصريين في السعودية: توطين 16 مهنة في النقل والموانئ واللوجستيات من 17 يونيو 2027.. منها سواقين الأتوبيسات المدرسية والونش",
+      "title_en": "🇸🇦 For Egyptians in Saudi Arabia: 16 transport, ports and logistics jobs to be localized from 17 June 2027 — including school bus and tow-truck drivers",
+      "body_ar": "وزارة الموارد البشرية السعودية بالشراكة مع وزارة النقل أعلنت يوم 17 ديسمبر 2026 توطين 16 مهنة في قطاع النقل والخدمات اللوجستية، والتطبيق من 17 يونيو 2027 مع مهلة 6 شهور للمنشآت. أهم النسب: 50% لمدير الميناء ومدير عمليات الموانئ ومدير النقل البحري، ولكهربائي وميكانيكي السكك الحديدية. 30% لـ8 مهن بحرية ومهن الموانئ زي ربان السفينة والملاح البحري ومراقب حركة السفن ومراقب الميناء. 35% للمخلّص/وسيط الشحن. 70% لسواق الأتوبيس في النقل التعليمي الحكومي، وفي النقل التعليمي الخاص بالتدريج: 35% من يونيو 2027 و55% من يونيو 2028 و70% من يونيو 2029. و20% لسواق الشاحنة الثقيلة في خدمات السحب والونش. لو شغال في مهنة من دول، اتكلم مع صاحب الشغل بدري عن وضعك، وتابع موقع الوزارة hrsd.gov.sa لقائمة المهن الكاملة.",
+      "body_en": "On 17 December 2026 the Saudi Ministry of Human Resources, in partnership with the Ministry of Transport, announced the localization of 16 professions in the transport and logistics sector, effective 17 June 2027 with a six-month grace period for establishments. Key rates: 50% for port manager, port operations manager and maritime transport manager, and for railway electrician and railway mechanic; 30% for 8 maritime and port professions such as ship master, marine navigator, vessel traffic controller and port controller; 35% for freight broker; 70% for bus drivers in government educational transport, and in private educational transport phased in at 35% from June 2027, 55% from June 2028 and 70% from June 2029; and 20% for heavy-truck drivers in towing and recovery services. If you work in one of these jobs, talk to your employer early about your situation, and check the ministry’s site hrsd.gov.sa for the full list.",
+      "source": "Saudi Gazette / وزارة الموارد البشرية السعودية",
+      "url": "https://saudigazette.com.sa/article/667044/saudi-arabia/saudi-arabia-to-localize-16-transport-and-logistics-professions-effective-june-17-2027"
     },
     {
       "id": "n49",
