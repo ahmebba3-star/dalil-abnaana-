@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n50",
+      "date": "2026-12-24",
+      "cat": "community",
+      "title_ar": "✈️ للمصريين في الرياض: رحلات مصر للطيران المباشرة القاهرة–الرياض رجعت يومية من الخميس 24 ديسمبر",
+      "title_en": "✈️ For Egyptians in Riyadh: EgyptAir's direct Cairo–Riyadh flights are back on a daily schedule from Thursday 24 December",
+      "body_ar": "تحديث: مصر للطيران رجّعت رحلاتها اليومية المباشرة بين القاهرة والرياض (MS651 رايح وMS652 راجع) من يوم الخميس 24 ديسمبر 2026، بعد ما كانت أجّلت الرجوع من 21 ديسمبر بسبب «بعض التعديلات التشغيلية». الرحلات دي كانت متوقفة من 10 أكتوبر بعد الهجوم اللي حصل على مطار الملك خالد الدولي بالرياض. الأخبار المنشورة ما ذكرتش مواعيد الإقلاع، فاتأكد من ميعاد رحلتك قبل ما تروح المطار. أرقام مصر للطيران: 1717 من أي موبايل في مصر، أو 090070000 من الأرضي، ومن برا مصر ‎+966 12 229 7777 أو ‎+971 4 230 6666، أو موقع egyptair.com أو أقرب مكتب مبيعات.",
+      "body_en": "Update: EgyptAir resumed its daily direct flights between Cairo and Riyadh (MS651 outbound and MS652 return) on Thursday 24 December 2026, after having postponed the return from 21 December because of “some operational adjustments”. These flights had been suspended since 10 October after the attack on King Khalid International Airport in Riyadh. Published reports did not give departure times, so confirm your flight time before going to the airport. EgyptAir numbers: 1717 from any mobile in Egypt, 090070000 from a landline, and from abroad +966 12 229 7777 or +971 4 230 6666, or egyptair.com or the nearest sales office.",
+      "source": "فيتو / القاهرة مباشر / مصراوي",
+      "url": "https://www.vetogate.com/5797519"
+    },
     {
       "id": "n55",
       "date": "2026-12-22",
@@ -62,17 +73,6 @@
       "body_en": "Update: on Monday 21 December 2026 the Housing Ministry announced that people who booked in Bayt Al-Watan have 4 options for using the money they transferred that is sitting in their e-wallet, after announcing 3 options on 13 December. The options: (1) transfer the balance to investment land on the Foreign Investment portal, starting with the January 2027 offering, to pay or complete the booking deposit or pay installments; (2) transfer it to the \"Beitak fi Misr\" initiative and book in its third offering; (3) pay an installment for yourself or someone else in Bayt Al-Watan; (4) get a refund of the wallet balance, either all of it or what is left after booking. You can use all or part of the balance, but each SWIFT transfer has its own transaction number and the same transfer cannot be used for more than one option. The published reports do not mention an application deadline or how long refunds take. In the 13 December announcement for the 11th offering, applications were made by email to bayt_waten11@mhud.gov.eg with the form, booking code, transfer details and chosen option; check the current steps on the ministry's official channels before sending. If you choose \"Beitak fi Misr\", note that its registration runs until 10 January 2027.",
       "source": "ماسبيرو (أ ش أ) / الوفد / فيتو",
       "url": "https://www.maspero.eg/economy/2026/12/21/1015964/%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86-%D8%A5%D8%AA%D8%A7%D8%AD%D8%A9-4-%D8%A8%D8%AF%D8%A7%D8%A6%D9%84-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%AD%D8%A7%D8%AC%D8%B2%D9%8A%D9%86-%D8%A8%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%84%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC"
-    },
-    {
-      "id": "n50",
-      "date": "2026-12-20",
-      "cat": "community",
-      "title_ar": "⚠️ للمصريين في الرياض: مصر للطيران أجّلت رجوع رحلات القاهرة–الرياض للخميس 24 ديسمبر بدل 21 ديسمبر",
-      "title_en": "⚠️ For Egyptians in Riyadh: EgyptAir postpones the return of Cairo–Riyadh flights to Thursday 24 December instead of 21 December",
-      "body_ar": "تحديث: مصر للطيران أعلنت مساء الأحد 20 ديسمبر 2026 تأجيل رجوع رحلاتها اليومية المباشرة بين القاهرة والرياض (MS651 وMS652) ليوم الخميس 24 ديسمبر 2026، بدل يوم 21 ديسمبر اللي كان معلن قبل كده. السبب حسب بيان الشركة: «بعض التعديلات التشغيلية». الرحلات دي كانت متوقفة من أكتوبر بعد الهجوم اللي حصل في مطار الملك خالد الدولي بالرياض. لو حاجز من 21 لـ23 ديسمبر، كلّم الشركة قبل ما تروح المطار واسأل عن تغيير الحجز أو الاسترداد، لأن الأخبار المنشورة عن البيان ما فيهاش تفاصيل عن التذاكر المحجوزة. أرقام مصر للطيران: 1717 من أي موبايل في مصر، أو 090070000 من الأرضي، ومن برا مصر ‎+966 12 229 7777 أو ‎+971 4 230 6666، أو موقع egyptair.com أو أقرب مكتب مبيعات. واتأكد من ميعاد الإقلاع تاني قبل السفر.",
-      "body_en": "Update: on the evening of Sunday 20 December 2026 EgyptAir announced that the return of its daily direct flights between Cairo and Riyadh (MS651 and MS652) is postponed to Thursday 24 December 2026, instead of the previously announced 21 December. The reason given in the airline’s statement is “some operational adjustments”. These flights had been suspended since October after the attack at King Khalid International Airport in Riyadh. If you are booked between 21 and 23 December, contact the airline before going to the airport and ask about rebooking or a refund, because the published reports on the statement give no details about tickets already booked. EgyptAir numbers: 1717 from any mobile in Egypt, 090070000 from a landline, and from abroad +966 12 229 7777 or +971 4 230 6666, or egyptair.com or the nearest sales office. Check the departure time again before you travel.",
-      "source": "مصراوي / المصريون بالخارج / مباشر",
-      "url": "https://www.masrawy.com/news/news_egypt/details/2026/12/20/3096829/%D9%85%D8%B5%D8%B1-%D9%84%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86-%D8%AA%D8%B9%D9%84%D9%86-%D8%AA%D8%A3%D8%AC%D9%8A%D9%84-%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-%D8%B1%D8%AD%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-3-%D8%A3%D9%8A%D8%A7%D9%85-%D9%85%D8%A7-%D8%A7%D9%84%D8%B3%D8%A8%D8%A8-"
     },
     {
       "id": "n53",
@@ -339,6 +339,17 @@
       "url": "https://www.maspero.eg/egypt/2026/11/29/1009848/%D9%86%D8%A7%D8%A6%D8%A8-%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9-%D9%84%D9%84%D9%87%D8%AC%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC-%D9%8A%D9%84%D8%AA%D9%82%D9%8A-%D8%A3%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%AC%D8%A7%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A8%D9%83%D9%8A%D9%86%D9%8A%D8%A7"
     },
     {
+      "id": "n21",
+      "date": "2026-11-28",
+      "cat": "consular",
+      "title_ar": "لجنة إصدار بطاقة الرقم القومي في فرنسا من 28 نوفمبر لـ8 ديسمبر",
+      "title_en": "National ID card committee in France from 28 November to 8 December",
+      "body_ar": "حسب الجدول المبدئي اللي أعلنته وزارة الخارجية، لجنة مصلحة الأحوال المدنية هتشتغل في فرنسا من 28 نوفمبر لحد 8 ديسمبر 2026، وده آخر محطة في جولة اللجان بعد اليونان وإيطاليا. اللجنة بتعمل إصدار بطاقة أول مرة وتجديد البطاقة المنتهية وبدل فاقد وتعديل البيانات. المصريين في الدول المجاورة يقدروا يقدّموا في البعثة اللي مستضيفة اللجنة بشرط التنسيق معاها مسبقًا. الجدول مبدئي والوزارة ما حددتش في أنهي بعثة بالظبط، فكلّم السفارة المصرية في باريس أو القنصلية التابع ليها قبل ما تروح عشان تتأكد من المكان والميعاد والأوراق المطلوبة.",
+      "body_en": "According to the preliminary schedule announced by the Ministry of Foreign Affairs, the Civil Status Authority committee will work in France from 28 November to 8 December 2026, the last stop of the committees' tour after Greece and Italy. The committee handles first-time cards, renewal of expired cards, lost-card replacement and data corrections. Egyptians in neighbouring countries can apply at the mission hosting the committee, with prior coordination with it. The schedule is preliminary and the ministry did not specify the exact mission, so contact the Egyptian Embassy in Paris or your consulate before going to confirm the place, dates and required documents.",
+      "source": "وزارة الخارجية المصرية / مصراوي",
+      "url": "https://www.mfa.gov.eg/ar/Ministers/Details/MinistryNews/6935"
+    },
+    {
       "id": "n27",
       "date": "2026-11-25",
       "cat": "community",
@@ -392,17 +403,6 @@
       "body_en": "On 22 November 2026 the Official Gazette published Presidential Decree No. 493 of 2026 moving the seat of Egypt's Consulate General in Germany from Hamburg to Munich. The decree did not set a date for operations to start in Munich, nor did it address which German states each mission will serve. If you live in northern Germany and deal with the Hamburg consulate, or have a pending transaction there (passport, power of attorney, attestation), follow the official pages of the Egyptian Embassy in Berlin and the consulate to learn the actual move date and where to handle your paperwork afterwards.",
       "source": "الجريدة الرسمية / القاهرة 24",
       "url": "https://www.cairo24.com/2533781"
-    },
-    {
-      "id": "n21",
-      "date": "2026-11-28",
-      "cat": "consular",
-      "title_ar": "لجنة إصدار بطاقة الرقم القومي في فرنسا من 28 نوفمبر لـ8 ديسمبر",
-      "title_en": "National ID card committee in France from 28 November to 8 December",
-      "body_ar": "حسب الجدول المبدئي اللي أعلنته وزارة الخارجية، لجنة مصلحة الأحوال المدنية هتشتغل في فرنسا من 28 نوفمبر لحد 8 ديسمبر 2026، وده آخر محطة في جولة اللجان بعد اليونان وإيطاليا. اللجنة بتعمل إصدار بطاقة أول مرة وتجديد البطاقة المنتهية وبدل فاقد وتعديل البيانات. المصريين في الدول المجاورة يقدروا يقدّموا في البعثة اللي مستضيفة اللجنة بشرط التنسيق معاها مسبقًا. الجدول مبدئي والوزارة ما حددتش في أنهي بعثة بالظبط، فكلّم السفارة المصرية في باريس أو القنصلية التابع ليها قبل ما تروح عشان تتأكد من المكان والميعاد والأوراق المطلوبة.",
-      "body_en": "According to the preliminary schedule announced by the Ministry of Foreign Affairs, the Civil Status Authority committee will work in France from 28 November to 8 December 2026, the last stop of the committees' tour after Greece and Italy. The committee handles first-time cards, renewal of expired cards, lost-card replacement and data corrections. Egyptians in neighbouring countries can apply at the mission hosting the committee, with prior coordination with it. The schedule is preliminary and the ministry did not specify the exact mission, so contact the Egyptian Embassy in Paris or your consulate before going to confirm the place, dates and required documents.",
-      "source": "وزارة الخارجية المصرية / مصراوي",
-      "url": "https://www.mfa.gov.eg/ar/Ministers/Details/MinistryNews/6935"
     },
     {
       "id": "n19",
@@ -513,6 +513,17 @@
       "body_en": "As of 7 November 2026, the Ministry of Education has not announced the opening of registration for the 2026/2027 “Our Children Abroad” exams, and the official platform still shows the 2025/2026 instructions. Last year registration opened around 13 November 2025 and the fee was 150 US dollars per student. Prepare your parent account and documents now and follow the official platform sabroad.emis.gov.eg; we'll post here when registration opens.",
       "source": "المصري في الخليج / المنصة الرسمية",
       "url": "https://sabroad.emis.gov.eg/Home/"
+    },
+    {
+      "id": "n57",
+      "date": "2026-10-26",
+      "cat": "consular",
+      "title_ar": "🇱🇾 للمصريين في ليبيا: اللي معاه إقامة ليبية سارية وتأشيرة خروج وعودة يسافر من غير تصريح مسبق.. وأسرته كمان",
+      "title_en": "🇱🇾 For Egyptians in Libya: holders of a valid Libyan residence permit and exit/re-entry visa can travel without prior permission, and so can their families",
+      "body_ar": "وزارة الخارجية أعلنت إن المصريين اللي معاهم إقامة ليبية سارية وتأشيرة خروج وعودة يقدروا يسافروا ليبيا من غير ما يطلّعوا تصريح مسبق. الإعفاء ده بيشمل كمان الأب والأم والزوجة والأولاد، سواء مسافرين مع صاحب الإقامة أو لوحدهم، بشرط يقدّموا في مطار السفر في مصر ما يثبت إن صاحب الإقامة معاه إقامة ليبية سارية وتأشيرة خروج وعودة. أما الشركات المصرية اللي بتبعت عمال لمشروعات في ليبيا، فالعمال اللي مش داخلين في الإعفاء لازم يطلعولهم موافقة مسبقة من مكتب التصديقات والخدمات القنصلية بتاع الخارجية في أحمد عرابي بالمهندسين.",
+      "body_en": "The Ministry of Foreign Affairs announced that Egyptians holding a valid Libyan residence permit and an exit/re-entry visa can travel to Libya without obtaining prior permission. The exemption also covers the holder's father, mother, wife and children, whether they travel with the residency holder or on their own, provided they show at the departure airport in Egypt proof that the holder has a valid Libyan residence permit and exit/re-entry visa. Egyptian companies sending workers to projects in Libya must still obtain prior approval for workers not covered by the exemption, from the ministry's authentication and consular services office on Ahmed Orabi Street in Mohandessin.",
+      "source": "الأهرام أونلاين (Ahram Online) / وزارة الخارجية المصرية",
+      "url": "https://english.ahram.org.eg/News/580987.aspx"
     },
     {
       "id": "n11",
