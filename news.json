@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "exams": [
     {
       "id": "t1-2027",
@@ -40,6 +40,17 @@
       "body_en": "The Minister of Housing announced that registration and receipt of dollar transfers for the third offering of the \"Beitak fi Misr\" initiative for Egyptians abroad are extended to Sunday, 31 January 2027 instead of 10 January, to give more time to those who have not yet completed registration or transfers. The extension does not cover the unit selection and booking stage, whose date will be announced later. The offering includes about 4,000 units in cities such as New Alamein, New Cairo, Shorouk, 6 October, Sheikh Zayed, the New Capital, New Mansoura and New Damietta. Registration is online at beitakfemisr.com for Egyptians living abroad aged 21 or over; payment is by US-dollar bank transfer to the New Urban Communities Authority's account at the Central Bank of Egypt using your unique code. The minimum transfer is $5,000 and the booking deposit is $10,000 per unit plus fees. Tip: transfer early so it can be reviewed before the deadline. Hotline: 19010.",
       "source": "اليوم السابع",
       "url": "https://www.youm7.com/story/2026/12/25/%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86-%D9%85%D8%AF-%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%A8%D8%A7%D9%84%D8%B7%D8%B1%D8%AD-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D9%85%D9%86-%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A8%D9%8A%D8%AA%D9%83-%D9%81%D9%89-%D9%85%D8%B5%D8%B1/7668383"
+    },
+    {
+      "id": "n59",
+      "date": "2026-12-24",
+      "cat": "community",
+      "title_ar": "🕋 للمصريين المقيمين في السعودية: تسجيل حج الداخل 1448 اتفتح على «نسك».. وحجز الباقات من 30 ديسمبر",
+      "title_en": "🕋 For Egyptians residing in Saudi Arabia: domestic Hajj 1448 registration opened on Nusuk; package booking from 30 December",
+      "body_ar": "وزارة الحج والعمرة السعودية فتحت من الخميس 24 ديسمبر 2026 تسجيل بيانات الراغبين في الحج من داخل المملكة لموسم 1448هـ، للمواطنين والمقيمين نظاميًا، وعن طريق تطبيق «نسك» بس. المرحلة التانية (حجز الباقات) بتبدأ الأربعاء 30 ديسمبر 2026 ولحد 7 ذي الحجة. خلي بالك: تسجيل البيانات مش حجز ومش ضمان لمكان. الشروط للمقيم: إقامة سارية لحد آخر ذي الحجة ومر على إصدارها سنة على الأقل، والسن 15 سنة ميلادي أو أكتر، والالتزام باشتراطات وتطعيمات وزارة الصحة. الأولوية لأول مرة يحج، واللي حج في آخر 5 سنين يقدر يسجّل من 25 شوال لو فيه أماكن (ماعدا المحرم). الدفع إلكتروني عن طريق «سداد»، والتعاقد بس مع الشركات المرخّصة على «نسك» — وحذّرت الوزارة من الشركات والروابط غير الرسمية. للاستفسار: 1966.",
+      "body_en": "Saudi Arabia's Ministry of Hajj and Umrah opened registration on Thursday 24 December 2026 for those wishing to perform Hajj from inside the Kingdom for the 1448 AH season, for citizens and legal residents, only through the Nusuk app. Stage two (package booking) starts Wednesday 30 December 2026 and runs until 7 Dhu al-Hijjah. Note: registering your data is not a booking and does not guarantee a place. Conditions for residents: a residence permit valid until the end of Dhu al-Hijjah and issued at least one year ago, age 15 (Gregorian) or older, and compliance with Ministry of Health requirements and vaccinations. Priority goes to first-time pilgrims; those who performed Hajj in the last 5 years can register from 25 Shawwal if places remain (a mahram is exempt). Payment is electronic via SADAD, and contracting is only with licensed companies listed on Nusuk — the ministry warned against unlicensed companies and unofficial links. Inquiries: 1966.",
+      "source": "ماسبيرو / سبق",
+      "url": "https://maspero.eg/arab-and-world/2026/12/24/1016984/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AD%D8%AC-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%A8%D8%AF%D8%A1-%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%A7%D8%BA%D8%A8%D9%8A%D9%86-%D9%81%D9%8A-%D8%A7%D9%84%D8%AD%D8%AC"
     },
     {
       "id": "n50",
