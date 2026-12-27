@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "exams": [
     {
       "id": "t1-2027",
@@ -30,6 +30,17 @@
     }
   ],
   "news": [
+    {
+      "id": "n60",
+      "date": "2026-12-26",
+      "cat": "community",
+      "title_ar": "🇸🇦 للمصريين في السعودية: فاتورة الكهرباء هتزيد من 1 يناير 2027.. 21 هللة للكيلوواط بدل 18 ورسوم ثابتة من 70 ريال في الشهر",
+      "title_en": "For Egyptians in Saudi Arabia: electricity bills rise from 1 January 2027 — 21 halalas per kWh instead of 18, plus a fixed fee from 70 riyals a month",
+      "body_ar": "«السعودية للطاقة» أعلنت تعريفة كهرباء جديدة بتبدأ من 1 يناير 2027، وده يخص أي حد ساكن في السعودية ومعاه عداد سكني. السعر السكني هيبقى 21 هللة للكيلوواط ساعة لحد 6 آلاف كيلوواط في الشهر (بدل 18)، و33 هللة للي فوق كده (بدل 30). وكمان هيتضاف رسم ثابت شهري حسب سعة القاطع: 70 ريال (من 20 لأقل من 100 أمبير)، 80 ريال (100 لأقل من 200)، 90 ريال (200 لأقل من 300)، و100 ريال (300 أمبير وأكتر). الرسم ده بيحل محل رسوم القراءة والصيانة والفوترة القديمة، والضريبة المضافة بتتحسب فوق كل ده. مثال: لو بتستهلك 1000 كيلوواط في الشهر وقاطعك أقل من 100 أمبير، هتدفع حوالي 210 ريال استهلاك + 70 ريال ثابت = 280 ريال قبل الضريبة. الاستهلاك قبل 1 يناير بيتحسب بالسعر القديم. حط الزيادة دي في حساب ميزانية البيت أو لما تتفاوض على إيجار شامل الكهرباء، وتابع التفاصيل من موقع الشركة وقنواتها الرسمية.",
+      "body_en": "The Saudi Electricity Company has announced a new electricity tariff starting 1 January 2027, which affects anyone living in Saudi Arabia with a residential meter. The residential rate becomes 21 halalas per kWh up to 6,000 kWh a month (instead of 18), and 33 halalas above that (instead of 30). A fixed monthly charge is also added, based on breaker capacity: 70 riyals (20 to under 100 A), 80 riyals (100 to under 200 A), 90 riyals (200 to under 300 A), and 100 riyals (300 A and above). This charge replaces the old meter-reading, maintenance and billing fees, and VAT is added on top. Example: if you use 1,000 kWh a month with a breaker under 100 A, you will pay about 210 riyals for consumption + 70 riyals fixed = 280 riyals before VAT. Consumption before 1 January is billed at the old rates. Factor this increase into your household budget or when negotiating a rent that includes electricity, and follow the details on the company's website and official channels.",
+      "source": "صحيفة سبق / المصري في الخليج",
+      "url": "https://sabq.org/article/mzza5x9"
+    },
     {
       "id": "n58",
       "date": "2026-12-25",
