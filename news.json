@@ -31,6 +31,17 @@
   ],
   "news": [
     {
+      "id": "n61",
+      "date": "2026-12-27",
+      "cat": "community",
+      "title_ar": "🇰🇼 للمصريين في الكويت: من 1 يناير 2027 طلب «الإلغاء النهائي للسفر» بقى إلكتروني على أنظمة القوى العاملة بدل الشكوى العمالية",
+      "title_en": "🇰🇼 For Egyptians in Kuwait: from 1 January 2027, 'final travel cancellation' requests go electronic on the Manpower Authority's systems instead of the labour-complaint route",
+      "body_ar": "الهيئة العامة للقوى العاملة في الكويت أعلنت إن من أول يناير 2027 اللي عايز يسافر نهائي ويلغي إذن العمل يقدّم طلب «الإلغاء النهائي للسفر» إلكترونيًا على الأنظمة الآلية للهيئة، بدل ما كان بيتقدم عن طريق الشكوى العمالية، وده حسب التعميم رقم 22 لسنة 2026. صاحب الشغل بيوصله إشعار إلكتروني أول ما الطلب يتقدم، والعامل بيعرف مقدمًا المدة اللي الطلب هيتعتمد بعدها (المصري في الخليج ذكر إنها 30 يوم من إخطار صاحب العمل). المدة بتقل لـ7 أيام في حالات زي إن ملف صاحب العمل موقوف بسبب عدم دفع المرتبات، أو إقامة العامل منتهية، أو في بلاغ تغيّب ضده. بعد الاعتماد بتكمّل إجراءات المغادرة مع الداخلية. مهم: تقديم الطلب أو اعتماده ما يعنيش إنك اتنازلت عن حقوقك أو إنك استلمت مستحقاتك ومكافأة نهاية الخدمة.",
+      "body_en": "Kuwait's Public Authority for Manpower announced that from 1 January 2027, anyone leaving for good and cancelling their work permit files a 'final travel cancellation' request electronically on the Authority's automated systems, instead of through the labour-complaint route, under Circular No. 22 of 2026. The employer is notified electronically as soon as the request is filed, and the worker is told in advance how long approval will take (Al-Masry in the Gulf reports 30 days from the employer's notification). The period drops to 7 days in cases such as the employer's file being suspended over unpaid wages, the worker's residence having expired, or an absconding report filed against the worker. After approval, departure procedures are completed with the Interior Ministry. Important: filing or approval does not mean you waive your rights or confirm receipt of your dues and end-of-service benefits.",
+      "source": "كويت نيوز / المصري في الخليج",
+      "url": "https://kuwaitnews.com/141638/"
+    },
+    {
       "id": "n60",
       "date": "2026-12-26",
       "cat": "community",
