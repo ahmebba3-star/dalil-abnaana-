@@ -940,7 +940,7 @@
       bar = document.getElementById("webSoon");
     }
     const ar = state.lang === "ar";
-    bar.innerHTML = `<span class="ws-ic" aria-hidden="true">📱</span><span class="ws-t"><b>${ar ? "التطبيق متاح على Google Play" : "Now on Google Play"}</b> ${ar ? "نزّله على موبايلك الأندرويد عشان التذكيرات والمكالمات وكل المميزات." : "Get it on your Android phone for reminders, calls and every feature."}</span><a class="ws-go" href="https://play.google.com/store/apps/details?id=com.dalil.egyptiansabroad" target="_blank" rel="noopener">${ar ? "حمّله" : "Get it"}</a>`;
+    bar.innerHTML = `<span class="ws-ic" aria-hidden="true">📱</span><span class="ws-t"><b>${ar ? "التطبيق متاح على Google Play" : "Now on Google Play"}</b> ${ar ? "نزّله على موبايلك الأندرويد عشان التذكيرات والمكالمات وكل المميزات." : "Get it on your Android phone for reminders, calls and every feature."}</span><a class="ws-go" href="https://play.google.com/store/apps/details?id=com.dalil.egyptiansabroad&referrer=utm_source%3Dweb_app%26utm_medium%3Dshare%26utm_campaign%3Dlaunch" target="_blank" rel="noopener">${ar ? "حمّله" : "Get it"}</a>`;
   }
 
   function render() {
