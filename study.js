@@ -786,6 +786,7 @@ window.DalilStudy = function (ctx) {
     solo: () => !!(solo && liveSid() === solo.sid), soloGradeOk, startSolo, dropSolo: () => dropSolo(), setSoloGrade: (sid, g) => backend.soloGrade(sid, g), linked: () => !!(profile && profile.mode === "student"),
     grades: () => (catalog.grades || DEFAULT_CATALOG.grades).filter((g) => soloGradeOk(g.id))
   };
+  rfCore.cheer = (k, p) => cheer(k, p);
   const Raf = window.DalilRafiq ? window.DalilRafiq(rfCore) : null;
   rfCore.raf = Raf;
   // على الويب مفيش حسابات حقيقية، فالقسم بيعرض لينك التطبيق (__dalilSocialDb للاختبار المحلي بس)
@@ -816,6 +817,7 @@ window.DalilStudy = function (ctx) {
       case "lesson": body = vLesson(r); break;
       case "sets": body = vSets(r); break;
       case "mocks": body = vMocks(r); break;
+      case "bank": body = vBank(r); break;
       case "book": body = vBook(r); break;
       case "quiz": body = vQuiz(); break;
       case "result": body = vResult(); break;
@@ -826,7 +828,7 @@ window.DalilStudy = function (ctx) {
       case "nahwi": case "nahwiL": case "nahwiG": body = window.Nahwi ? window.Nahwi.view(r, nhApi) : vHome(); break;
       case "abtal": case "abtalLv": case "abtalL": case "abtalW": body = window.Abtal ? window.Abtal.view(r, mdApi) : vHome(); break;
       case "maryam": case "maryamU": case "maryamL": case "maryamG": body = window.Maryam ? window.Maryam.view(r, mdApi) : vHome(); break;
-      case "rfPlan": case "rfFocus": case "rfTips": case "rfChal": body = Raf ? Raf.view(r) : vHome(); break;
+      case "rfPlan": case "rfFocus": case "rfTips": case "rfChal": case "rfMine": case "rfYday": case "rfNight": body = Raf ? Raf.view(r) : vHome(); break;
       case "soHome": case "soBoard": case "soRoom": body = Soc ? Soc.view(r) : vHome(); break;
       default: body = vHome();
     }
@@ -1010,6 +1012,8 @@ window.DalilStudy = function (ctx) {
       <div class="panel" style="margin-top:12px">
         <button class="row" data-st="mistakes" data-g="${esc(r.g)}" data-s="${esc(sub.id)}" ${wn ? "" : "disabled"}>
           <span class="ic warnic">${ic("redo")}</span><span class="grow"><span class="t">${s("mistakes")}</span><span class="s">${wn ? esc(s("mistakesSub", num(wn))) : s("noMistakes")}</span></span>${wn ? `<span class="end">${icon("chev", "flip")}</span>` : ""}</button>
+        <button class="row" data-st="bank" data-g="${esc(r.g)}" data-s="${esc(sub.id)}">
+          <span class="ic">📚</span><span class="grow"><span class="t">${ar() ? "بنك الأسئلة" : "Question bank"}</span><span class="s">${ar() ? `${num(bankList(r.g, sub.id).filter((x) => x.term === t).length)} سؤال محلول: اختار، أكمل، علل، ومقالي` : `${bankList(r.g, sub.id).filter((x) => x.term === t).length} solved questions`}</span></span><span class="end">${icon("chev", "flip")}</span></button>
         <button class="row" data-st="saved" data-g="${esc(r.g)}" data-s="${esc(sub.id)}">
           <span class="ic">${ic("star")}</span><span class="grow"><span class="t">${s("saved")}</span><span class="s">${savedN ? s("lessonsN", num(savedN)) : s("noSaved")}</span></span><span class="end">${icon("chev", "flip")}</span></button>
       </div>
@@ -1018,6 +1022,56 @@ window.DalilStudy = function (ctx) {
       ${recent.length ? `<h2 class="sec">${s("recent")}</h2><div class="panel">${recent.map(resultRow).join("")}</div>` : ""}
     `;
   }
+  // أهمية الدرس في الامتحان (تقدير من الامتحانات السابقة): imp 3 = بييجي كتير، 2 = مهم
+  const impBadge = (l) => (l && l.imp >= 2 ? ` <span class="st-imp i${l.imp}" title="${esc(ar() ? "تقدير من امتحانات السنين اللي فاتت" : "Estimate from past years' exams")}">${l.imp >= 3 ? (ar() ? "🔥 بييجي كتير" : "🔥 Often asked") : (ar() ? "⭐ مهم" : "⭐ Important")}</span>` : "");
+
+  /* ================= بنك الأسئلة لكل مادة (اقتراح الطلبة) ================= */
+  const QTYPES = [["all", "الكل", "All"], ["mcq", "اختار", "Choose"], ["tf", "صح وغلط", "True/False"], ["fill", "أكمل", "Complete"], ["essay", "علل واذكر ومقالي", "Explain & essay"]];
+  function bankList(g, sid) {
+    const sub = subjectOf(g, sid); if (!sub) return [];
+    const unitOfLesson = {}; (sub.units || []).forEach((u, ui) => (u.lessons || []).forEach((l) => { unitOfLesson[l.id] = { ui, term: u.term || 1 }; }));
+    const out = [];
+    (sub.units || []).forEach((u, ui) => (u.lessons || []).forEach((l) => (l.check || []).forEach((q) => out.push({ q, ui, term: u.term || 1 }))));
+    (sub.sets || []).forEach((x) => { if (x.kind === "past") return; const m = /-u(\d+)/.exec(x.id || ""); (x.q || []).forEach((q) => out.push({ q, ui: q.u != null ? q.u : m ? +m[1] - 1 : -1, term: x.term || 1 })); });
+    const seen = new Set(); return out.filter((x) => (seen.has(x.q.id) ? false : seen.add(x.q.id)));
+  }
+  function vBank(r) {
+    const c = ensureContent(r.g); if (!c || c.status !== "ok") return loadingBlock(c);
+    const sub = subjectOf(r.g, r.s); if (!sub) return "";
+    const t = term(), f = r.f || "all", u = r.u == null ? -1 : +r.u;
+    const all = bankList(r.g, r.s).filter((x) => x.term === t);
+    const list = all.filter((x) => (f === "all" || x.q.t === f) && (u < 0 || x.ui === u));
+    const cnt = (k) => all.filter((x) => k === "all" || x.q.t === k).length;
+    const units = (sub.units || []).map((x, i) => ({ x, i })).filter(({ x }) => (x.term || 1) === t);
+    return `<h2 class="page-title">📚 ${ar() ? "بنك الأسئلة" : "Question bank"}: ${esc(N(sub))}</h2>
+      <p class="lead">${ar() ? `${num(all.length)} سؤال محلول في الترم ده. اختار النوع والوحدة، وحل 20 سؤال عشوائي، أو امتحان كامل فيه كل الأنواع.` : `${all.length} solved questions this term. Pick a type and unit, then practise 20 random questions or a full mixed exam.`}</p>
+      <div class="chips" role="group">${QTYPES.map(([k, a, e]) => cnt(k) ? `<button class="chip" data-st="bank" data-g="${esc(r.g)}" data-s="${esc(r.s)}" data-f="${k}" data-u="${u}" aria-pressed="${f === k}">${ar() ? a : e} <small>${num(cnt(k))}</small></button>` : "").join("")}</div>
+      ${units.length > 1 ? `<div class="chips" role="group" style="margin-top:6px"><button class="chip" data-st="bank" data-g="${esc(r.g)}" data-s="${esc(r.s)}" data-f="${f}" data-u="-1" aria-pressed="${u < 0}">${ar() ? "كل الوحدات" : "All units"}</button>${units.map(({ x, i }) => `<button class="chip" data-st="bank" data-g="${esc(r.g)}" data-s="${esc(r.s)}" data-f="${f}" data-u="${i}" aria-pressed="${u === i}">${esc((N(x) || "").replace(/:.*$/, ""))}</button>`).join("")}</div>` : ""}
+      <div class="st-bankgo">
+        <button class="btn block" data-st="bankGo" data-g="${esc(r.g)}" data-s="${esc(r.s)}" data-f="${f}" data-u="${u}" ${list.length ? "" : "disabled"}>${ic("play")}${ar() ? `حل ${num(Math.min(20, list.length))} سؤال` : `Practise ${Math.min(20, list.length)}`}</button>
+        <button class="btn ghost block" data-st="bankMix" data-g="${esc(r.g)}" data-s="${esc(r.s)}" ${all.length >= 8 ? "" : "disabled"}>${ic("timer")}${ar() ? "امتحان شامل (كل الأنواع)" : "Mixed exam (all types)"}</button>
+      </div>
+      <h2 class="sec">${ar() ? "الأسئلة بإجاباتها" : "Questions with answers"}<span class="small">${num(list.length)}</span></h2>
+      ${list.slice(0, 200).map((x, i) => `<details class="st-rv"><summary><span class="st-rvn">${num(i + 1)}</span><span class="grow">${rich(x.q.q)}</span><span class="st-qt">${esc((QTYPES.find((y) => y[0] === x.q.t) || QTYPES[1])[ar() ? 1 : 2])}</span></summary>
+        <div class="st-rvb">${x.q.t === "mcq" ? `<ol class="st-bopts">${(x.q.o || []).map((o, k) => `<li class="${k === x.q.a ? "right" : ""}">${rich(o)}</li>`).join("")}</ol>` : `<p>${s("rightAnswer")} <b>${rich(rightText(x.q))}</b></p>`}${x.q.e ? `<p class="small">${rich(x.q.e)}</p>` : ""}</div></details>`).join("") || `<div class="st-soon"><p>${s("noSets")}</p></div>`}
+      ${list.length > 200 ? `<p class="small">${ar() ? "ظاهر أول 200 سؤال. حل الباقي من زرار «حل 20 سؤال»." : "Showing the first 200."}</p>` : ""}`;
+  }
+  function bankStart(el, mixed) {
+    const g = el.dataset.g, sid = el.dataset.s, sub = subjectOf(g, sid), t = term();
+    const all = bankList(g, sid).filter((x) => x.term === t);
+    let qs;
+    if (mixed) { // امتحان شامل: من كل نوع حاجة، زي ورقة الامتحان
+      const by = (k) => shuffle(all.filter((x) => x.q.t === k)).map((x) => x.q);
+      qs = [].concat(by("mcq").slice(0, 10), by("tf").slice(0, 5), by("fill").slice(0, 5), by("essay").slice(0, 5));
+      if (qs.length < 15) qs = qs.concat(shuffle(all.map((x) => x.q)).filter((q) => !qs.includes(q))).slice(0, 25);
+    } else {
+      const f = el.dataset.f || "all", u = +el.dataset.u;
+      qs = shuffle(all.filter((x) => (f === "all" || x.q.t === f) && (u < 0 || x.ui === u)).map((x) => x.q)).slice(0, 20);
+    }
+    if (!qs.length) return;
+    startSheet(g, sid, null, qs, (ar() ? (mixed ? "امتحان شامل: " : "بنك الأسئلة: ") : (mixed ? "Mixed exam: " : "Question bank: ")) + N(sub));
+  }
+
   function resultRow(x) {
     return `<div class="st-res"><span class="st-score ${pctTone(x.pct)}">${num(x.pct)}%</span>
       <span class="grow"><b>${esc(x.title || "")}</b><small>${esc(s("scoreOf", num(x.score), num(x.total)))} · ${esc(fmtDay(x.at))}${x.subjName ? " · " + esc(x.subjName) : ""}</small></span></div>`;
@@ -1040,7 +1094,7 @@ window.DalilStudy = function (ctx) {
             const ready = (l.body || []).length > 0;
             return `<button class="row st-lrow${isDone ? " done" : ""}" data-st="lesson" data-g="${esc(r.g)}" data-s="${esc(sub.id)}" data-l="${esc(l.id)}" ${ready ? "" : "disabled"}>
               <span class="st-lnum">${isDone ? ic("check") : num(li + 1)}</span>
-              <span class="grow"><span class="t">${esc(N(l))}</span>${ready ? (l.check && l.check.length ? `<span class="s">${s("checkYourself")}: ${esc(s("questionsN", num(l.check.length)))}</span>` : "") : `<span class="s">${s("soon")}</span>`}</span>
+              <span class="grow"><span class="t">${esc(N(l))}${impBadge(l)}</span>${ready ? (l.check && l.check.length ? `<span class="s">${s("checkYourself")}: ${esc(s("questionsN", num(l.check.length)))}</span>` : "") : `<span class="s">${s("soon")}</span>`}</span>
               ${p.marks[l.id] ? `<span class="st-starred">${ic("star")}</span>` : ""}
             </button>`;
           }).join("")}</div>
@@ -1081,7 +1135,7 @@ window.DalilStudy = function (ctx) {
     const prev = list[i - 1], next = list[i + 1];
     const done = !!p.lessons[f.l.id], marked = !!p.marks[f.l.id];
     if (!p.last || p.last.l !== f.l.id) { p.last = { g: r.g, s: sub.id, l: f.l.id }; saveProg(); }
-    const check = (f.l.check || []).map((q, qi) => `<div class="st-chk" data-q="${esc(q.id)}">
+    const check = (f.l.check || []).map((q, qi) => q.t === "essay" ? `<details class="st-chk st-rv"><summary><span class="st-rvn">${num(qi + 1)}</span><span class="grow">${rich(q.q)}</span></summary><div class="st-rvb"><p>${s("rightAnswer")} <b>${rich(String(q.a || ""))}</b></p></div></details>` : `<div class="st-chk" data-q="${esc(q.id)}">
         <p class="st-chkq"><span>${num(qi + 1)}</span>${rich(q.q)}${isYoung(r.g) ? `<button class="st-say sm" data-st="say" data-say="${esc(sayText(q.q, q.t === "fill" ? [] : mixOpts(q).map((o) => o.t)))}" aria-label="${s("listen")}">${ic("sound")}</button>` : ""}</p>
         ${q.t === "fill" ? `<div class="st-fill"><input class="input" dir="auto" autocomplete="off" placeholder="${esc(s("typeAnswer"))}" data-chkin="${esc(q.id)}"><button class="btn" data-st="chkFill" data-q="${esc(q.id)}">${s("check")}</button></div>`
           : `<div class="st-opts">${mixOpts(q).map((o) => `<button class="st-opt${isEmo(o.t) ? " emo" : ""}" data-st="chk" data-q="${esc(q.id)}" data-k="${esc(String(o.k))}">${rich(o.t)}</button>`).join("")}</div>`}
@@ -1257,6 +1311,7 @@ window.DalilStudy = function (ctx) {
   }
   function isRight(q, a) {
     if (a === undefined || a === null || a === "") return false;
+    if (q.t === "essay") return String(a) === "1";
     if (q.t === "tf") return String(a) === String(!!q.a);
     if (q.t === "fill") {
       const want = Array.isArray(q.a) ? q.a : [q.a];
@@ -1284,18 +1339,27 @@ window.DalilStudy = function (ctx) {
   }
   function answerText(q, a) {
     if (a === undefined || a === null || a === "") return s("noAnswer");
+    if (q.t === "essay") return (quiz && quiz.txt && quiz.txt[q.id]) || (String(a) === "1" ? (ar() ? "قيّمت نفسك: صح" : "Self-graded: right") : (ar() ? "قيّمت نفسك: محتاج مراجعة" : "Self-graded: review"));
     if (q.t === "tf") return String(a) === "true" ? s("tfTrue") : s("tfFalse");
     if (q.t === "fill") return String(a);
     return (q.o || [])[Number(a)] || "";
   }
-  const rightText = (q) => (q.t === "tf" ? (q.a ? s("tfTrue") : s("tfFalse")) : q.t === "fill" ? (Array.isArray(q.a) ? q.a[0] : q.a) : (q.o || [])[q.a]);
+  const rightText = (q) => (q.t === "essay" ? String(q.a || "") : q.t === "tf" ? (q.a ? s("tfTrue") : s("tfFalse")) : q.t === "fill" ? (Array.isArray(q.a) ? q.a[0] : q.a) : (q.o || [])[q.a]);
 
   function vQuiz() {
     if (!quiz) return "";
     const q = quiz.qs[quiz.i], n = quiz.qs.length;
     const a = quiz.ans[q.id], checked = quiz.mode === "practice" && (quiz.chk[q.id] || quiz.rev[q.id]);
     const ok = checked && isRight(q, a) && !quiz.rev[q.id];
-    const opts = q.t === "fill"
+    const isEssay = q.t === "essay";
+    if (isEssay) quiz.txt = quiz.txt || {};
+    const essayBox = isEssay ? `<div class="st-essay">
+        <textarea class="input" id="qzEssay" rows="4" dir="auto" placeholder="${esc(ar() ? "اكتب إجابتك هنا (أو قولها لنفسك)…" : "Write your answer (or say it to yourself)…")}" ${a !== undefined ? "disabled" : ""}>${esc(quiz.txt[q.id] || "")}</textarea>
+        ${quiz.shown && quiz.shown[q.id] ? `<div class="st-model"><b>${ar() ? "الإجابة النموذجية" : "Model answer"}</b><div>${rich(String(q.a || ""))}</div>${(q.k || []).length ? `<p class="small">${ar() ? "لازم إجابتك يكون فيها:" : "Your answer should include:"} ${q.k.map((x) => `<span class="st-kw">${esc(x)}</span>`).join(" ")}</p>` : ""}</div>
+          ${a === undefined ? `<p class="small" style="margin:8px 0 6px">${ar() ? "قارن إجابتك وقيّم نفسك بأمانة:" : "Compare and grade yourself honestly:"}</p><div class="st-selfg"><button class="btn" data-st="qzSelf" data-k="1">✅ ${ar() ? "إجابتي صح" : "I got it"}</button><button class="btn ghost" data-st="qzSelf" data-k="0">📌 ${ar() ? "محتاج أراجعها" : "Need to review"}</button></div>` : ""}`
+          : `<button class="btn block" data-st="qzEssayShow" style="margin-top:8px">${ic("eye")}${ar() ? "خلصت، وريني الإجابة النموذجية" : "Done, show the model answer"}</button>`}
+      </div>` : "";
+    const opts = isEssay ? essayBox : q.t === "fill"
       ? `<div class="st-fill"><input class="input" id="qzFill" dir="auto" autocomplete="off" placeholder="${esc(s("typeAnswer"))}" value="${esc(a || "")}" ${checked ? "disabled" : ""}>${quiz.mode === "practice" && !checked ? `<button class="btn" data-st="qzCheck">${s("check")}</button>` : ""}</div>`
       : `<div class="st-opts">${q._opts.map((o) => {
           let cls = "";
@@ -1305,7 +1369,7 @@ window.DalilStudy = function (ctx) {
           if (isEmo(o.t)) cls += " emo";
           return `<button class="st-opt${cls}" data-st="qzPick" data-k="${esc(String(o.k))}" aria-pressed="${sel}" ${checked ? "disabled" : ""}>${rich(o.t)}</button>`;
         }).join("")}</div>`;
-    const fb = checked ? `<div class="st-fb ${ok ? "ok" : "no"}">
+    const fb = checked && !isEssay ? `<div class="st-fb ${ok ? "ok" : "no"}">
         <b>${quiz.rev[q.id] ? s("revealed") : ok ? s("correct") : s("wrong")}</b>
         ${ok ? "" : `<span>${s("rightAnswer")} <b>${rich(rightText(q))}</b></span>`}
         ${q.e ? `<p>${rich(q.e)}</p>` : ""}</div>` : "";
@@ -1324,7 +1388,7 @@ window.DalilStudy = function (ctx) {
         ${q.img ? `<img class="qz-img" src="${esc(q.img)}" alt="">` : ""}
         ${opts}
         ${fb}
-        ${quiz.mode === "practice" && !checked ? `<button class="link-btn qz-reveal" data-st="qzReveal">${ic("eye")}${s("showAnswer")}</button>` : ""}
+        ${quiz.mode === "practice" && !checked && !isEssay ? `<button class="link-btn qz-reveal" data-st="qzReveal">${ic("eye")}${s("showAnswer")}</button>` : ""}
       </div>
       ${quiz.mode === "exam" ? `<div class="qz-dots" role="group">${quiz.qs.map((x, k) => `<button data-st="qzGo" data-i="${k}" class="${k === quiz.i ? "cur" : ""}${quiz.ans[x.id] !== undefined && quiz.ans[x.id] !== "" ? " ans" : ""}" aria-label="${esc(s("qOf", num(k + 1), num(n)))}">${num(k + 1)}</button>`).join("")}</div>` : ""}
       <div class="qz-nav">
@@ -1374,6 +1438,23 @@ window.DalilStudy = function (ctx) {
     quiz.rev[q.id] = true;
     ctx.refresh(false);
   }
+  // رحّال بيشجّع بالصوت (اقتراح الطلبة)، والكلام حسب الولد أو البنت
+  const girl = () => store.get("study:gender", "") === "f";
+  const voiceOn = () => store.get("study:voice", "on") !== "off";
+  const G2 = (m, f) => (girl() ? f : m);
+  function cheer(kind, pct) {
+    if (!voiceOn() || !ar()) return;
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    let t = "";
+    if (kind === "lesson") t = pick([G2("برافو عليك! خلّصت الدرس.", "برافو عليكي! خلّصتي الدرس."), G2("شاطر! درس كمان خلص.", "شاطرة! درس كمان خلص.")]);
+    else if (kind === "task") t = G2("هايل! خلّصت مهمة من مهامك.", "هايل! خلّصتي مهمة من مهامك.");
+    else if (kind === "tasksAll") t = G2("برافو عليك! خلّصت كل مهام النهارده، وخدت نجوم زيادة.", "برافو عليكي! خلّصتي كل مهام النهارده، وخدتي نجوم زيادة.");
+    else if (pct >= 85) t = pick([G2(`برافو عليك! جبت ${pct} في المية. إنت جامد!`, `برافو عليكي! جبتي ${pct} في المية. إنتي جامدة!`), G2(`ممتاز! ${pct} في المية، كمّل كده.`, `ممتازة! ${pct} في المية، كمّلي كده.`)]);
+    else if (pct >= 60) t = G2(`شغل حلو! ${pct} في المية. راجع الأسئلة الغلط وهتبقى أحسن.`, `شغل حلو! ${pct} في المية. راجعي الأسئلة الغلط وهتبقي أحسن.`);
+    else t = G2(`ولا يهمك، ${pct} في المية بداية. راجع الدرس وجرّب تاني، وأنا معاك.`, `ولا يهمك، ${pct} في المية بداية. راجعي الدرس وجرّبي تاني، وأنا معاكي.`);
+    setTimeout(() => { try { stopSay(); say(t); } catch (e) {} }, 700);
+  }
+
   function finishQuiz(force) {
     if (!quiz || quiz.done) return;
     const missing = quiz.qs.filter((q) => quiz.ans[q.id] === undefined || quiz.ans[q.id] === "").length;
@@ -1406,7 +1487,7 @@ window.DalilStudy = function (ctx) {
     saveProg();
     syncResult(r, fixed);
     if (quiz.duel && Soc) Soc.duelDone(quiz.duel, r);
-    const show = () => push({ v: "result" });
+    const show = () => { push({ v: "result" }); if (!quiz.duel) cheer("quiz", r.pct); };
     if (!isYoung(quiz.g) && ctx.ads && ctx.ads.interstitial) ctx.ads.interstitial().then(show, show); else show();
   }
   function confirmExitQuiz() {
@@ -1430,6 +1511,14 @@ window.DalilStudy = function (ctx) {
         <h2>${esc(s("scoreOf", num(r.score), num(r.total)))}</h2>
         <p>${esc(s("msg", r.pct))}</p>
         <small>${esc(quiz.title)} · ${s("time")} ${fmtDur(r.dur)}</small>
+        ${(() => { // اتحدّى نفسك امبارح: مقارنة بآخر مرة قبل النهارده لنفس الامتحان
+          if (!r.set || r.set === "mistakes" || r.set === "night") return "";
+          const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+          const prev = P_().results.filter((x) => x.set === r.set && x.at < d0.getTime()).pop();
+          if (!prev) return "";
+          const dp = r.pct - prev.pct, dt = prev.dur - r.dur;
+          return `<p class="st-vs">${ar() ? "آخر مرة" : "Last time"}: ${num(prev.pct)}% · ${fmtDur(prev.dur)} — ${dp > 0 ? (ar() ? `اتحسّنت ${num(dp)}% 🚀` : `+${dp}% 🚀`) : dp === 0 ? (ar() ? "نفس الدرجة" : "Same score") : (ar() ? `أقل ${num(-dp)}%، جرّب تاني` : `${dp}%, try again`)}${dt > 5 ? (ar() ? ` وأسرع بـ ${fmtDur(dt)}` : `, ${fmtDur(dt)} faster`) : ""}</p>`;
+        })()}
       </section>
       ${quiz.duel && Soc ? Soc.duelResult(quiz.duel) : ""}
       <div class="st-ra">
@@ -1882,6 +1971,9 @@ window.DalilStudy = function (ctx) {
       case "sets": push({ v: "sets", g, s: sid, k: el.dataset.k }); break;
       case "mocks": if (top().v === "mocks") replace({ v: "mocks", g: g || null }); else push({ v: "mocks", g: g || null }); break;
       case "shareCert": shareCert(); break;
+      case "bank": { const nr = { v: "bank", g, s: sid, f: el.dataset.f || "all", u: el.dataset.u != null ? +el.dataset.u : -1 }; if (top().v === "bank") replace(nr); else push(nr); break; }
+      case "bankGo": bankStart(el, false); break;
+      case "bankMix": bankStart(el, true); break;
       case "pastPdf": {
         const sub = subjectOf(g, sid); const set = sub && (sub.sets || []).find((x) => x.id === el.dataset.set);
         if (set && set.pdf) push({ v: "book", g, s: sid, pdf: set.pdf, title: N(set) });
@@ -1901,7 +1993,7 @@ window.DalilStudy = function (ctx) {
       case "mark": { const p = P_(); const id = el.dataset.l; if (p.marks[id]) delete p.marks[id]; else p.marks[id] = Date.now(); saveProg(); ctx.refresh(false); break; }
       case "done": {
         const p = P_(); const id = el.dataset.l;
-        if (!p.lessons[id]) { p.lessons[id] = Date.now(); saveProg(); syncLesson(id); }
+        if (!p.lessons[id]) { p.lessons[id] = Date.now(); saveProg(); syncLesson(id); cheer("lesson"); }
         ctx.refresh(false); break;
       }
       case "chk": case "chkFill": {
@@ -1924,6 +2016,8 @@ window.DalilStudy = function (ctx) {
         ctx.refresh(false); break;
       }
       case "qzCheck": qzCheck(); break;
+      case "qzEssayShow": { const q = quiz.qs[quiz.i], t = document.getElementById("qzEssay"); quiz.txt = quiz.txt || {}; quiz.shown = quiz.shown || {}; if (t) quiz.txt[q.id] = t.value.slice(0, 1500); quiz.shown[q.id] = 1; ctx.refresh(false); break; }
+      case "qzSelf": { const q = quiz.qs[quiz.i]; quiz.ans[q.id] = el.dataset.k === "1" ? "1" : "0"; if (quiz.mode === "practice") quiz.chk[q.id] = true; ctx.refresh(false); break; }
       case "qzReveal": qzReveal(); break;
       case "qzNext": qzMove(1); break;
       case "qzPrev": qzMove(-1); break;
