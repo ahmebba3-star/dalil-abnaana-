@@ -5,6 +5,14 @@ const [oldF, newF] = process.argv.slice(2);
 const oldIds = new Set((JSON.parse(fs.readFileSync(oldF, "utf8")).news || []).map((n) => n.id));
 const news = JSON.parse(fs.readFileSync(newF, "utf8")).news || [];
 const only = (process.env.ONLY_ID || "").trim();
+// "dryrun": اختبار المفتاح من غير ما أي إشعار يوصل لحد
+if (only === "dryrun") {
+  admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.SA)) });
+  admin.messaging().send({ topic: "n_ar", notification: { title: "test", body: "test" } }, true)
+    .then((id) => console.log("DRY RUN OK: key works, nothing was delivered.", id))
+    .catch((e) => { console.error("DRY RUN FAILED:", e.message); process.exit(1); });
+  return;
+}
 const items = only ? news.filter((n) => n.id === only) : news.filter((n) => n.push && !oldIds.has(n.id));
 if (!items.length) { console.log("No new alerts."); process.exit(0); }
 admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.SA)) });
