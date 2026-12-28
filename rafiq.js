@@ -278,7 +278,8 @@ window.DalilRafiq = function (core) {
       <div class="grow"><b class="rf-name">${esc(myName())}</b><p class="rf-say">${esc(speech())}</p>
       <div class="rf-chips"><span>⭐ ${num(st().stars)}</span><span>🔥 ${L(`${num(st().streak)} ${st().streak === 1 ? "يوم" : st().streak === 2 ? "يومين" : st().streak <= 10 && st().streak > 2 ? "أيام" : "يوم"}`, `${num(st().streak)} day${st().streak === 1 ? "" : "s"}`)}</span></div></div></section>`;
   }
-  const TILES = () => [["rfPlan", "🗓️", L("خطة الامتحانات", "Exam plan")], ["rfFocus", "⏱️", L("تركيز", "Focus")], ["rfChal", "🎯", L("تحديات", "Challenges")], ["rfTips", "💡", L("طرق المذاكرة", "How to study")]]
+  const TILES = () => [["rfMine", "✅", L("مهامي النهارده", "My tasks"), myDot()], ["rfPlan", "🗓️", L("خطة الامتحانات", "Exam plan")], ["rfFocus", "⏱️", L("تركيز", "Focus")], ["rfChal", "🎯", L("تحديات", "Challenges")],
+    ["rfYday", "🔁", L("اتحدّى نفسك امبارح", "Beat yesterday")], ["rfNight", "🌙", L("مراجعة قبل النوم", "Bedtime review"), morningDue()], ["rfWorry", "💭", L("دفتر القلق", "Worry notebook")], ["rfTips", "💡", L("طرق المذاكرة", "How to study")]]
     .concat(core.socialTiles ? core.socialTiles() : []);
   function card() {
     st();
@@ -412,7 +413,128 @@ window.DalilRafiq = function (core) {
 
   /* ================= الربط ================= */
   let tick = null;
-  function view(r) { settleFocus(); return ({ rfPlan: vPlan, rfFocus: vFocus, rfTips: vTips, rfChal: vChal }[r.v] || vPlan)(); }
+  /* ================= مهامي النهارده (الطالب بيكتب خطته بنفسه) =================
+     كل مهمة تخلص = نجمتين، ولو خلّص كل المهام (2 على الأقل) = 10 نجوم زيادة. النص بيفضل على الموبايل بس. */
+  function my() {
+    const s = st(), d = today();
+    if (!s.my || s.my.d !== d) { if (s.my && s.my.items && s.my.items.length) s.myPrev = { d: s.my.d, n: s.my.items.length, done: s.my.items.filter((x) => x.done).length }; s.my = { d, items: [], bonus: 0 }; save(); }
+    return s.my;
+  }
+  const myDot = () => { const m = st().my; return !m || m.d !== today() || !m.items.length; };
+  function vMine() {
+    const m = my(), prev = st().myPrev, n = m.items.length, dn = m.items.filter((x) => x.done).length;
+    const yd = prev && gap(prev.d, Date.now()) === 1 ? prev : null;
+    return `<h2 class="page-title">✅ ${L("مهامي النهارده", "My tasks today")}</h2>
+      <p class="lead">${L("اكتب اللي ناوي تعمله النهارده بنفسك، جنب مهام الخطة. كل مهمة تخلّصها = ⭐⭐، ولو خلّصت كلهم = 10 نجوم زيادة.", "Write what you plan to do today, alongside the plan's tasks. Each task done = ⭐⭐, finish them all = 10 bonus stars.")}</p>
+      ${yd ? `<div class="notice">${L(`امبارح خلّصت ${num(yd.done)} من ${num(yd.n)}.`, `Yesterday you finished ${yd.done} of ${yd.n}.`)} ${yd.done === yd.n ? "🎉" : L("النهارده فرصة جديدة 💪", "Today is a new chance 💪")}</div>` : ""}
+      <div class="rf-myadd"><input class="input" id="rfMyIn" maxlength="80" placeholder="${esc(L("مثلًا: أحل تمارين الدرس التاني رياضيات", "e.g. Solve the maths lesson 2 exercises"))}" ${n >= 10 ? "disabled" : ""}><button class="btn" data-st="rf" data-a="myAdd" ${n >= 10 ? "disabled" : ""}>${L("ضيف", "Add")}</button></div>
+      ${n ? `<div class="nh-prog"><div style="width:${dn / n * 100}%"></div></div><p class="small">${L(`${num(dn)} من ${num(n)}`, `${dn} of ${n}`)}${m.bonus ? " · " + L("خدت النجوم الزيادة 🌟", "Bonus earned 🌟") : ""}</p>` : ""}
+      <div class="panel rf-mylist">${m.items.map((x) => `<div class="row"><button class="rf-mycheck ${x.done ? "on" : ""}" data-st="rf" data-a="myTick" data-id="${x.id}" aria-pressed="${!!x.done}" aria-label="${esc(L("خلصت", "Done"))}">${x.done ? "✓" : ""}</button><span class="grow ${x.done ? "rf-mydone" : ""}">${esc(x.t)}</span><button class="rf-mydel" data-st="rf" data-a="myDel" data-id="${x.id}" aria-label="${esc(L("امسح", "Delete"))}">✕</button></div>`).join("") || `<p class="small" style="padding:12px 14px;margin:0">${L("لسه مفيش مهام. اكتب أول مهمة فوق.", "No tasks yet. Add your first one above.")}</p>`}</div>`;
+  }
+  function myClick(a, el) {
+    const m = my();
+    if (a === "myAdd") {
+      const inp = document.getElementById("rfMyIn"), t = (inp && inp.value || "").trim().slice(0, 80);
+      if (!t) { if (inp) inp.focus(); return; }
+      if (m.items.length >= 10) return;
+      m.items.push({ id: Date.now().toString(36), t, done: 0 }); save(); core.refresh(false);
+      setTimeout(() => { const i = document.getElementById("rfMyIn"); if (i) i.focus(); }, 50);
+    } else if (a === "myTick") {
+      const x = m.items.find((y) => y.id === el.dataset.id); if (!x || x.done) return;
+      x.done = 1; award(2);
+      if (!m.bonus && m.items.length >= 2 && m.items.every((y) => y.done)) { m.bonus = 1; award(10); toast(L("خلّصت كل مهامك! +10 ⭐", "All tasks done! +10 ⭐")); if (core.cheer) core.cheer("tasksAll"); }
+      else if (core.cheer) core.cheer("task");
+      save(); if (core.onPoints) core.onPoints(); core.refresh(false);
+    } else if (a === "myDel") {
+      const x = m.items.find((y) => y.id === el.dataset.id); if (!x || x.done) { if (x) toast(L("المهمة اللي خلصت مبتتمسحش", "Done tasks can't be deleted")); return; }
+      m.items = m.items.filter((y) => y !== x); save(); core.refresh(false);
+    }
+  }
+
+  /* ================= اتحدّى نفسك امبارح ================= */
+  function vYday() {
+    const res = core.prog().results || [], y = iso(addDays(midnight(), -1));
+    const mine = res.filter((r) => iso(midnight(r.at)) === y && r.set && r.set !== "mistakes" && r.kind !== "night");
+    const seen = new Set(), list = mine.filter((r) => (seen.has(r.set) ? false : seen.add(r.set)));
+    return `<h2 class="page-title">🔁 ${L("اتحدّى نفسك امبارح", "Beat yesterday")}</h2>
+      <p class="lead">${L("نفس الامتحانات اللي حلّيتها امبارح. حلّها تاني وشوف درجتك ووقتك اتحسّنوا قد إيه. المنافسة هنا مع نفسك بس.", "The same quizzes you took yesterday. Take them again and see how much your score and time improved. You only compete with yourself.")}</p>
+      ${list.length ? `<div class="st-sets">${list.map((r) => `<button class="st-set" data-st="startSet" data-g="${esc(r.g)}" data-s="${esc(r.s)}" data-set="${esc(r.set)}"><span class="st-setic">🔁</span><span class="grow"><b>${esc(r.title)}</b><small>${esc(r.subjName)} · ${L("امبارح", "Yesterday")}: ${num(r.pct)}% · ${mmss(r.dur * 1000)}</small></span><span class="end">${ic("play")}</span></button>`).join("")}</div>`
+        : `<div class="st-soon"><p>${L("محلّتش امتحانات امبارح. حلّ امتحان النهارده، وبكرة هتلاقيه هنا تتحدّى بيه نفسك.", "You didn't take quizzes yesterday. Take one today and tomorrow it'll be here to beat.")}</p></div>`}`;
+  }
+
+  /* ================= مراجعة قبل النوم + سؤالين الصبح ================= */
+  function nightPool() {
+    const p = core.prog(), d = today(), g = core.grade(); if (!g) return [];
+    const doneToday = Object.keys(p.lessons || {}).filter((id) => iso(midnight(p.lessons[id])) === d);
+    const all = core.questions(g);
+    let pool = all.filter((x) => doneToday.some((l) => String(x.q.id).startsWith(l + "-")));
+    if (pool.length < 5) pool = pool.concat(Object.keys(p.wrong || {}).map((k) => all.find((x) => x.q.id === k)).filter(Boolean));
+    if (pool.length < 5) pool = pool.concat(core.shuffle(all).slice(0, 10));
+    const uniq = []; const ids = new Set(); pool.forEach((x) => { if (!ids.has(x.q.id)) { ids.add(x.q.id); uniq.push(x); } });
+    return uniq;
+  }
+  const morningDue = () => { const m = st().morning; return !!(m && m.d === today() && !m.done); };
+  function vNight() {
+    const g = core.grade(); if (!g) return needGrade();
+    const h = new Date().getHours(), m = st().morning;
+    return `<h2 class="page-title">🌙 ${L("مراجعة قبل النوم", "Bedtime review")}</h2>
+      <p class="lead">${L("5 دقايق بس: 5 أسئلة هادية من اللي ذاكرته النهارده. ولما تصحى هتلاقي سؤالين صغيرين يتأكدوا إن المعلومة ثبتت.", "Just 5 minutes: 5 calm questions from what you studied today. When you wake up, two small questions check it stuck.")}</p>
+      ${morningDue() ? `<button class="st-cont rf-morning" data-st="rf" data-a="morning"><span class="ic">☀️</span><span class="grow"><b>${L("سؤالين الصبح", "Two morning questions")}</b><small>${L("من مراجعة امبارح بالليل", "From last night's review")}</small></span><span class="end">${ic("play")}</span></button>` : ""}
+      <button class="btn block" data-st="rf" data-a="night">🌙 ${L("ابدأ مراجعة النهارده", "Start tonight's review")}</button>
+      <p class="small">${h < 18 ? L("أحسن وقت ليها قبل النوم بنص ساعة.", "Best done half an hour before bed.") : L("تصبح على خير بعد ما تخلّص 😴", "Good night after you finish 😴")}${m && m.done && m.d === today() ? " · " + L("حلّيت سؤالين الصبح النهارده ✅", "Morning questions done today ✅") : ""}</p>`;
+  }
+  function startNight() {
+    const pool = nightPool(); if (!pool.length) { toast(L("ذاكر درس الأول وبعدين راجع", "Study a lesson first")); return; }
+    const qs = core.shuffle(pool).slice(0, 5), rest = pool.filter((x) => !qs.includes(x));
+    const pickM = core.shuffle(qs).slice(0, 2).map((x) => x.q.id);
+    st().morning = { d: iso(addDays(midnight(), 1)), ids: pickM, done: 0 }; save();
+    scheduleMorning();
+    core.beginQuiz({ g: core.grade(), s: qs[0].sub, set: "night", kind: "night", title: L("مراجعة قبل النوم", "Bedtime review"), qs: qs.map((x) => x.q), mode: "practice", minutes: 5 });
+    void rest;
+  }
+  function startMorning() {
+    const m = st().morning; if (!m) return;
+    const all = core.questions(core.grade()), qs = m.ids.map((id) => all.find((x) => x.q.id === id)).filter(Boolean);
+    if (!qs.length) { m.done = 1; save(); core.refresh(false); return; }
+    m.done = 1; save();
+    core.beginQuiz({ g: core.grade(), s: qs[0].sub, set: "night", kind: "night", title: L("سؤالين الصبح", "Morning questions"), qs: qs.map((x) => x.q), mode: "practice", minutes: 3 });
+  }
+  async function scheduleMorning() {
+    const LN = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.LocalNotifications; if (!LN) return;
+    try {
+      const p = await LN.checkPermissions(); if (p.display !== "granted") return;
+      const at = addDays(midnight(), 1); at.setHours(7, 15, 0, 0);
+      await LN.cancel({ notifications: [{ id: 7715 }] }).catch(() => {});
+      await LN.schedule({ notifications: [{ id: 7715, title: L("☀️ صباح الخير!", "☀️ Good morning!"), body: L("سؤالين صغيرين من مراجعة امبارح مستنيينك في مذاكرتي.", "Two quick questions from last night's review are waiting in Study."), schedule: { at } }] });
+    } catch (e) {}
+  }
+
+  /* ================= دفتر القلق =================
+     الطالب يكتب اللي مخوّفه (بيفضل على الموبايل بس)، ورحّال يرد بنقط قوته الحقيقية من درجاته ومذاكرته. من غير ذكاء اصطناعي. */
+  function strengths() {
+    const p = core.prog(), res = (p.results || []).filter((x) => x.kind !== "night"), out = [];
+    const by = {}; res.forEach((x) => { if (!x.subjName) return; (by[x.subjName] = by[x.subjName] || []).push(x); });
+    Object.keys(by).map((k) => { const l = by[k].slice(-3); return { k, n: l.length, avg: Math.round(l.reduce((a, b) => a + b.pct, 0) / l.length) }; })
+      .filter((x) => x.avg >= 60).sort((a, b) => b.avg - a.avg).slice(0, 3)
+      .forEach((x) => out.push(L(`إنت جايب متوسط ${num(x.avg)}% في آخر ${num(x.n)} ${x.n === 1 ? "امتحان" : "امتحانات"} ${x.k}.`, `You average ${x.avg}% in your last ${x.n} ${x.k} quiz${x.n === 1 ? "" : "zes"}.`)));
+    const ln = Object.keys(p.lessons || {}).length; if (ln) out.push(L(`ذاكرت ${num(ln)} درس لحد دلوقتي. ده مجهود حقيقي.`, `You've studied ${ln} lessons so far. That's real effort.`));
+    if (st().best >= 2) out.push(L(`أطول سلسلة مذاكرة ليك ${num(st().best)} يوم ورا بعض.`, `Your longest study streak is ${st().best} days in a row.`));
+    const up = res.filter((x, i) => res.slice(0, i).some((y) => y.set === x.set && y.pct < x.pct)).length; if (up) out.push(L(`اتحسّنت في ${num(up)} امتحان لما حلّيته تاني.`, `You improved on ${up} quiz retakes.`));
+    return out;
+  }
+  function vWorry() {
+    const w = st().worry || [], sg = strengths();
+    return `<h2 class="page-title">💭 ${L("دفتر القلق", "Worry notebook")}</h2>
+      <p class="lead">${L("اكتب اللي مخوّفك قبل الامتحان. الكتابة لوحدها بتهدّي، واللي بتكتبه بيفضل على موبايلك بس.", "Write what worries you before the exam. Writing it down helps, and it stays on your phone only.")}</p>
+      <textarea class="input" id="rfWorryIn" rows="3" maxlength="300" placeholder="${esc(L("مثلًا: خايف أنسى قوانين الرياضيات", "e.g. I'm afraid I'll forget the maths rules"))}"></textarea>
+      <button class="btn block" data-st="rf" data-a="worry" style="margin-top:8px">💭 ${L("اكتبها وخلّيها هنا", "Write it down")}</button>
+      ${w.length ? `<div class="rf-worry-reply"><b>${esc(myName())}:</b> ${L("أنا فاهمك، والقلق ده طبيعي قبل أي امتحان. بس بص على الحقيقة:", "I get it, it's normal to worry before exams. But look at the facts:")}
+        <ul>${(sg.length ? sg : [L("لسه بتبدأ، وكل درس بتذاكره بيقرّبك. ابدأ بدرس واحد صغير النهارده.", "You're just starting, and every lesson brings you closer. Start with one small lesson today.")]).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <p class="small">${L("جرّب: نَفَس عميق 4 ثواني، واكتم 4، وطلّعه في 6. وكلّم حد بتحبه لو القلق كبير.", "Try: breathe in 4s, hold 4s, out 6s. Talk to someone you love if it feels big.")}</p></div>` : ""}
+      ${w.length ? `<h2 class="sec">${L("اللي كتبته", "What you wrote")}</h2><div class="panel">${w.slice().reverse().map((x) => `<div class="row"><span class="grow">${esc(x.t)}<small class="s" style="display:block">${esc(new Date(x.at).toLocaleDateString(core.ar() ? "ar-EG" : "en-GB"))}</small></span><button class="rf-mydel" data-st="rf" data-a="worryDel" data-id="${x.at}">✕</button></div>`).join("")}</div>` : ""}`;
+  }
+
+  function view(r) { settleFocus(); return ({ rfPlan: vPlan, rfFocus: vFocus, rfTips: vTips, rfChal: vChal, rfMine: vMine, rfYday: vYday, rfNight: vNight, rfWorry: vWorry }[r.v] || vPlan)(); }
   function mount(root, r) {
     clearInterval(tick); tick = null;
     if (!foc) return;
@@ -424,6 +546,11 @@ window.DalilRafiq = function (core) {
   }
   function click(el) {
     const a = el.dataset.a, s = st();
+    if (a === "myAdd" || a === "myTick" || a === "myDel") return myClick(a, el);
+    if (a === "night") return startNight();
+    if (a === "worry") { const i = document.getElementById("rfWorryIn"), t = (i && i.value || "").trim().slice(0, 300); if (!t) { if (i) i.focus(); return; } s.worry = (s.worry || []).concat([{ t, at: Date.now() }]).slice(-20); save(); core.refresh(false); return; }
+    if (a === "worryDel") { s.worry = (s.worry || []).filter((x) => String(x.at) !== el.dataset.id); save(); core.refresh(false); return; }
+    if (a === "morning") return startMorning();
     if (a === "edit") editSheet();
     else if (a === "setup") setupSheet();
     else if (a === "tick") {

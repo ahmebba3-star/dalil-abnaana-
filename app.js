@@ -76,7 +76,10 @@
   const darkMQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   const themeMode = () => { const m = store.get("theme", "auto"); return m === "light" || m === "dark" ? m : "auto"; };
   const themeNow = () => (themeMode() === "auto" ? (darkMQ && darkMQ.matches ? "dark" : "light") : themeMode());
-  const applyTheme = () => document.documentElement.setAttribute("data-theme", themeNow());
+  // ألوان الخلفية (اقتراح الطلبة): وردي، أحمر، بنفسجي، أزرق، أخضر، مع الصباحي والليلي
+  const COLORS = [["nile", "#0B3C49", "النيل", "Nile"], ["pink", "#C2185B", "وردي", "Pink"], ["red", "#C62828", "أحمر", "Red"], ["purple", "#6A3FB5", "بنفسجي", "Purple"], ["blue", "#1565C0", "أزرق", "Blue"], ["green", "#2E7D32", "أخضر", "Green"]];
+  const colorNow = () => { const c = store.get("color", "nile"); return COLORS.some((x) => x[0] === c) ? c : "nile"; };
+  const applyTheme = () => { document.documentElement.setAttribute("data-theme", themeNow()); document.documentElement.setAttribute("data-color", colorNow()); };
   function setTheme(m) { store.set("theme", m); applyTheme(); const y = view.scrollTop; render(); view.classList.remove("view-enter"); view.scrollTop = y; }
   applyTheme();
   if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener("change", () => { applyTheme(); paintThemeBtn(); });
@@ -988,6 +991,11 @@
       <div class="seg"><button data-lang="ar" aria-pressed="${state.lang === "ar"}">العربية</button><button data-lang="en" aria-pressed="${state.lang === "en"}">English</button></div>
       <h2 class="sec">${t("theme")}</h2>
       <div class="seg three">${[["light", "sun"], ["dark", "moon"], ["auto", "phone"]].map(([m, i]) => `<button data-theme-set="${m}" aria-pressed="${themeMode() === m}">${icon(i)}${t("theme_" + m)}</button>`).join("")}</div>
+      <h2 class="sec">${state.lang === "ar" ? "في مذاكرتي" : "In Study"}</h2>
+      <div class="seg three">${[["m", "👦", "ولد", "Boy"], ["f", "👧", "بنت", "Girl"]].map(([k, e, ar, en]) => `<button data-gender-set="${k}" aria-pressed="${store.get("study:gender", "") === k}">${e} ${state.lang === "ar" ? ar : en}</button>`).join("")}
+        <button data-voice-toggle="1" aria-pressed="${store.get("study:voice", "on") !== "off"}">🔊 ${state.lang === "ar" ? "رحّال يتكلم" : "Rahhal speaks"}</button></div>
+      <h2 class="sec">${state.lang === "ar" ? "لون التطبيق" : "App colour"}</h2>
+      <div class="color-pick" role="group">${COLORS.map(([k, hex, a, e]) => `<button data-color-set="${k}" aria-pressed="${colorNow() === k}" style="--sw:${hex}"><span></span>${state.lang === "ar" ? a : e}</button>`).join("")}</div>
       <h2 class="sec">${t("country")}</h2>
       <select class="input" id="setCountry">${opts}</select>
       <h2 class="sec">${t("notifications")}</h2>
@@ -1173,13 +1181,19 @@
     if (Study && Study.onClick(e)) return;
     if (Assistant && Assistant.onClick(e)) return;
     if (Calls && Calls.onClick(e)) return;
-    const el = e.target.closest("[data-go],[data-act],[data-vs],[data-vsstep],[data-vsnews],[data-lang],[data-theme-set],[data-pick],[data-cat],[data-duacat],[data-duacopy],[data-duashare],[data-rc],[data-rckid],#onbStart");
+    const el = e.target.closest("[data-gender-set],[data-voice-toggle],[data-color-set],[data-go],[data-act],[data-vs],[data-vsstep],[data-vsnews],[data-lang],[data-theme-set],[data-pick],[data-cat],[data-duacat],[data-duacopy],[data-duashare],[data-rc],[data-rckid],#onbStart");
     if (!el) return;
     if (el.dataset.go) return go(el.dataset.go);
     if (el.dataset.lang) { state.lang = el.dataset.lang; store.set("lang", state.lang); pushSync(); render(); return; }
     if (el.dataset.themeSet) return setTheme(el.dataset.themeSet);
     if (el.dataset.pick) { state.pick = el.dataset.pick; render(); return; }
     if (el.id === "onbStart" && state.pick) { state.country = state.pick; store.set("country", state.country); go("home"); setTimeout(pushAsk, 2500); return; }
+    if (el.dataset.genderSet || el.dataset.voiceToggle) {
+      if (el.dataset.genderSet) store.set("study:gender", el.dataset.genderSet);
+      else store.set("study:voice", store.get("study:voice", "on") === "off" ? "on" : "off");
+      const yy = view.scrollTop; render(); view.classList.remove("view-enter"); view.scrollTop = yy; return;
+    }
+    if (el.dataset.colorSet) { store.set("color", el.dataset.colorSet); applyTheme(); const y = view.scrollTop; render(); view.classList.remove("view-enter"); view.scrollTop = y; if (window.Pulse) Pulse.seen("color_" + el.dataset.colorSet); return; }
     if (el.dataset.cat) { state.newsCat = el.dataset.cat; render(); return; }
     if (el.dataset.vsnews) { state.newsCat = "family"; return go("news"); }
     if ((el.dataset.vs || el.dataset.vsstep) && window.Visits && Visits.click(el)) { const y = view.scrollTop; render(); view.classList.remove("view-enter"); view.scrollTop = y; return; }
