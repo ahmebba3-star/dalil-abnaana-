@@ -17,6 +17,8 @@ service cloud.firestore {
     function canAccess(sid) { return isParentOf(sid) || isDeviceOf(sid); }
     function validGrade(g) { return g in ['KG1', 'KG2', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'M1', 'M2', 'M3', 'S1', 'S2G', 'S2B']; }
     function soloGrade(g) { return g in ['M1', 'M2', 'M3', 'S1', 'S2G', 'S2B']; }
+    // ولي الأمر بيضيف أبناء لحد سادسة ابتدائي بس (من أولى إعدادي الطالب بيذاكر لوحده)
+    function parentGrade(g) { return validGrade(g) && !soloGrade(g); }
     function isSolo(d) { return d.get('solo', false) == true; }
     // اللي يقدر يفعّل القسم ويوافق على الأصدقاء: ولي الأمر بحساب جوجل، أو الطالب اللي داخل لوحده
     function decides(sid) { return isParentOf(sid) && (isGoogle() || isSolo(kid(sid))); }
@@ -86,7 +88,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['parentUid', 'name', 'grade', 'devices', 'createdAt'])
         && request.resource.data.parentUid == request.auth.uid
         && validName(request.resource.data.name)
-        && validGrade(request.resource.data.grade)
+        && parentGrade(request.resource.data.grade)
         && request.resource.data.devices == []
         && request.resource.data.createdAt is number;
 
@@ -96,7 +98,7 @@ service cloud.firestore {
           && request.resource.data.parentUid == resource.data.parentUid
           && changed().hasOnly(['name', 'grade', 'code', 'codeExp', 'devices'])
           && validName(request.resource.data.name)
-          && validGrade(request.resource.data.grade)
+          && (request.resource.data.grade == resource.data.grade || parentGrade(request.resource.data.grade))
           && (!('devices' in changed()) || request.resource.data.devices.size() == 0)
         ) || (
           // جهاز الطالب يربط نفسه بكود صالح لسه مخلصش

@@ -1199,3 +1199,32 @@ button.rf-tgo { cursor: pointer; }
 .fb-msg { min-height: 120px; resize: vertical; font: inherit; line-height: 1.6; }
 .fb-err { margin: 0; color: var(--danger); font-size: 13px; }
 .fb-mail { text-align: center; color: var(--faience); font-size: 13px; }
+
+/* ===== أقسام فرعية داخل «العائلة» و«المزيد» ===== */
+.grp-seg { display: flex; gap: 6px; padding: 4px; margin: 2px 0 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; overflow-x: auto; scrollbar-width: none; }
+.grp-seg::-webkit-scrollbar { display: none; }
+.grp-seg button { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.grp-seg button svg { width: 17px; height: 17px; }
+.grp-seg button[aria-selected="true"] { background: var(--nile); color: #fff; }
+
+/* ===== الزيارات العائلية والاستقدام (visits.js) ===== */
+.vs-compare .vs-row, .vs-table .vs-row { display: flex; gap: 12px; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+.vs-compare .vs-row:last-child, .vs-table .vs-row:last-child { border-bottom: 0; }
+.vs-compare .vs-row b { flex: 0 0 34%; color: var(--faience); }
+.vs-table .vs-row span { flex: 1; color: var(--muted); }
+.vs-table .vs-row b { flex: 0 0 auto; max-width: 55%; text-align: end; }
+.vs-tabs { margin-top: 14px; flex-wrap: wrap; overflow: visible; }
+.vs-list li, .vs-steps li { line-height: 1.75; }
+.vs-steps { margin: 0; padding-inline-start: 22px; display: grid; gap: 8px; font-size: 14.5px; }
+.vs-steps li::marker { color: var(--faience); font-weight: 800; }
+.vs-note { margin-top: 6px; }
+.vs-calc { display: grid; gap: 12px; }
+.vs-calc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.vs-step { display: inline-flex; align-items: center; gap: 12px; }
+.vs-step button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.vs-step b { min-width: 28px; text-align: center; font-size: 17px; }
+.vs-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.vs-total b { font-size: 22px; color: var(--faience); }
+.vs-total small { width: 100%; color: var(--muted); }
+.tag.family { background: #EDE6F7; color: #5B3E96; }
+:root[data-theme="dark"] .tag.family { background: #2A2140; color: #C9B6F0; }
