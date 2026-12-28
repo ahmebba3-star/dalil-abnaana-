@@ -279,7 +279,7 @@ window.DalilRafiq = function (core) {
       <div class="rf-chips"><span>⭐ ${num(st().stars)}</span><span>🔥 ${L(`${num(st().streak)} ${st().streak === 1 ? "يوم" : st().streak === 2 ? "يومين" : st().streak <= 10 && st().streak > 2 ? "أيام" : "يوم"}`, `${num(st().streak)} day${st().streak === 1 ? "" : "s"}`)}</span></div></div></section>`;
   }
   const TILES = () => [["rfMine", "✅", L("مهامي النهارده", "My tasks"), myDot()], ["rfPlan", "🗓️", L("خطة الامتحانات", "Exam plan")], ["rfFocus", "⏱️", L("تركيز", "Focus")], ["rfChal", "🎯", L("تحديات", "Challenges")],
-    ["rfYday", "🔁", L("اتحدّى نفسك امبارح", "Beat yesterday")], ["rfNight", "🌙", L("مراجعة قبل النوم", "Bedtime review"), morningDue()], ["rfTips", "💡", L("طرق المذاكرة", "How to study")]]
+    ["rfYday", "🔁", L("اتحدّى نفسك امبارح", "Beat yesterday")], ["rfNight", "🌙", L("مراجعة قبل النوم", "Bedtime review"), morningDue()], ["rfWorry", "💭", L("دفتر القلق", "Worry notebook")], ["rfTips", "💡", L("طرق المذاكرة", "How to study")]]
     .concat(core.socialTiles ? core.socialTiles() : []);
   function card() {
     st();
@@ -509,7 +509,32 @@ window.DalilRafiq = function (core) {
     } catch (e) {}
   }
 
-  function view(r) { settleFocus(); return ({ rfPlan: vPlan, rfFocus: vFocus, rfTips: vTips, rfChal: vChal, rfMine: vMine, rfYday: vYday, rfNight: vNight }[r.v] || vPlan)(); }
+  /* ================= دفتر القلق =================
+     الطالب يكتب اللي مخوّفه (بيفضل على الموبايل بس)، ورحّال يرد بنقط قوته الحقيقية من درجاته ومذاكرته. من غير ذكاء اصطناعي. */
+  function strengths() {
+    const p = core.prog(), res = (p.results || []).filter((x) => x.kind !== "night"), out = [];
+    const by = {}; res.forEach((x) => { if (!x.subjName) return; (by[x.subjName] = by[x.subjName] || []).push(x); });
+    Object.keys(by).map((k) => { const l = by[k].slice(-3); return { k, n: l.length, avg: Math.round(l.reduce((a, b) => a + b.pct, 0) / l.length) }; })
+      .filter((x) => x.avg >= 60).sort((a, b) => b.avg - a.avg).slice(0, 3)
+      .forEach((x) => out.push(L(`إنت جايب متوسط ${num(x.avg)}% في آخر ${num(x.n)} ${x.n === 1 ? "امتحان" : "امتحانات"} ${x.k}.`, `You average ${x.avg}% in your last ${x.n} ${x.k} quiz${x.n === 1 ? "" : "zes"}.`)));
+    const ln = Object.keys(p.lessons || {}).length; if (ln) out.push(L(`ذاكرت ${num(ln)} درس لحد دلوقتي. ده مجهود حقيقي.`, `You've studied ${ln} lessons so far. That's real effort.`));
+    if (st().best >= 2) out.push(L(`أطول سلسلة مذاكرة ليك ${num(st().best)} يوم ورا بعض.`, `Your longest study streak is ${st().best} days in a row.`));
+    const up = res.filter((x, i) => res.slice(0, i).some((y) => y.set === x.set && y.pct < x.pct)).length; if (up) out.push(L(`اتحسّنت في ${num(up)} امتحان لما حلّيته تاني.`, `You improved on ${up} quiz retakes.`));
+    return out;
+  }
+  function vWorry() {
+    const w = st().worry || [], sg = strengths();
+    return `<h2 class="page-title">💭 ${L("دفتر القلق", "Worry notebook")}</h2>
+      <p class="lead">${L("اكتب اللي مخوّفك قبل الامتحان. الكتابة لوحدها بتهدّي، واللي بتكتبه بيفضل على موبايلك بس.", "Write what worries you before the exam. Writing it down helps, and it stays on your phone only.")}</p>
+      <textarea class="input" id="rfWorryIn" rows="3" maxlength="300" placeholder="${esc(L("مثلًا: خايف أنسى قوانين الرياضيات", "e.g. I'm afraid I'll forget the maths rules"))}"></textarea>
+      <button class="btn block" data-st="rf" data-a="worry" style="margin-top:8px">💭 ${L("اكتبها وخلّيها هنا", "Write it down")}</button>
+      ${w.length ? `<div class="rf-worry-reply"><b>${esc(myName())}:</b> ${L("أنا فاهمك، والقلق ده طبيعي قبل أي امتحان. بس بص على الحقيقة:", "I get it, it's normal to worry before exams. But look at the facts:")}
+        <ul>${(sg.length ? sg : [L("لسه بتبدأ، وكل درس بتذاكره بيقرّبك. ابدأ بدرس واحد صغير النهارده.", "You're just starting, and every lesson brings you closer. Start with one small lesson today.")]).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <p class="small">${L("جرّب: نَفَس عميق 4 ثواني، واكتم 4، وطلّعه في 6. وكلّم حد بتحبه لو القلق كبير.", "Try: breathe in 4s, hold 4s, out 6s. Talk to someone you love if it feels big.")}</p></div>` : ""}
+      ${w.length ? `<h2 class="sec">${L("اللي كتبته", "What you wrote")}</h2><div class="panel">${w.slice().reverse().map((x) => `<div class="row"><span class="grow">${esc(x.t)}<small class="s" style="display:block">${esc(new Date(x.at).toLocaleDateString(core.ar() ? "ar-EG" : "en-GB"))}</small></span><button class="rf-mydel" data-st="rf" data-a="worryDel" data-id="${x.at}">✕</button></div>`).join("")}</div>` : ""}`;
+  }
+
+  function view(r) { settleFocus(); return ({ rfPlan: vPlan, rfFocus: vFocus, rfTips: vTips, rfChal: vChal, rfMine: vMine, rfYday: vYday, rfNight: vNight, rfWorry: vWorry }[r.v] || vPlan)(); }
   function mount(root, r) {
     clearInterval(tick); tick = null;
     if (!foc) return;
@@ -523,6 +548,8 @@ window.DalilRafiq = function (core) {
     const a = el.dataset.a, s = st();
     if (a === "myAdd" || a === "myTick" || a === "myDel") return myClick(a, el);
     if (a === "night") return startNight();
+    if (a === "worry") { const i = document.getElementById("rfWorryIn"), t = (i && i.value || "").trim().slice(0, 300); if (!t) { if (i) i.focus(); return; } s.worry = (s.worry || []).concat([{ t, at: Date.now() }]).slice(-20); save(); core.refresh(false); return; }
+    if (a === "worryDel") { s.worry = (s.worry || []).filter((x) => String(x.at) !== el.dataset.id); save(); core.refresh(false); return; }
     if (a === "morning") return startMorning();
     if (a === "edit") editSheet();
     else if (a === "setup") setupSheet();

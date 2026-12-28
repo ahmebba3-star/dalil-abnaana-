@@ -11,6 +11,7 @@
  *   GEMINI_MODEL          text     model name (default: gemini-flash-lite-latest)
  *
  * Routes:  POST /ask     { message, history[], country, lang }   → { answer, section, link, remaining }
+ *          POST /study   { mode, message, lesson{title,text}, grade, subject, names[], image, history[], lang } → { answer, remaining }
  *          POST /report  { question, answer, reason }             → { ok }
  *          GET  /        health check
  * Every POST needs "Authorization: Bearer <Firebase ID token>" from Google sign-in in the app.
@@ -20,6 +21,8 @@ const DEFAULT_CONTENT = "https://raw.githubusercontent.com/ahmebba3-star/dalil-a
 const ASK_DAILY_PER_USER = 20;
 const ASK_DAILY_TOTAL = 900; // KV free plan allows 1,000 writes a day
 const SECTIONS = ["none", "exams", "consular", "family", "news", "tools"];
+const STUDY_DAILY_PER_USER = 15; // صورة الصفحة بتتحسب سؤالين
+const STUDY_MODES = ["ask", "simple", "story", "explain", "photo"];
 const COUNTRY_NAMES = { SA: "السعودية", AE: "الإمارات", KW: "الكويت", QA: "قطر", BH: "البحرين", OM: "عُمان", JO: "الأردن", LB: "لبنان", LY: "ليبيا", IT: "إيطاليا", FR: "فرنسا", DE: "ألمانيا", NL: "هولندا", GR: "اليونان", GB: "المملكة المتحدة", US: "الولايات المتحدة", CA: "كندا", AU: "أستراليا" };
 const JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 
@@ -195,6 +198,66 @@ async function handleAsk(env, user, d) {
   return json({ answer: String(out.answer).slice(0, 2500), section: out.section, link: out.link, remaining: Math.max(0, ASK_DAILY_PER_USER - uc - 1) });
 }
 
+/* ---------------- مساعد المذاكرة (من أولى إعدادي) ---------------- */
+const STUDY_PROMPT = (o) => `إنت «رحّال»، مساعد مذاكرة جوه تطبيق «دليل أبنائنا بالخارج» لطلاب مصريين في الخارج بيذاكروا المنهج المصري.
+الطالب في ${o.grade || "مرحلة إعدادي أو ثانوي"}، والمادة ${o.subject || "غير محددة"}${o.title ? `، والدرس «${o.title}»` : ""}.
+قواعد لازم تلتزم بيها:
+1. ${o.lang === "en" ? "رد بالإنجليزي البسيط." : "رد بالعامية المصرية البسيطة واللطيفة، وبالمصطلحات العلمية زي ما هي في الكتاب المصري."}
+2. اعتمد على «نص الدرس» اللي تحت أولًا. لو حاجة مش فيه، قول إنها من معلوماتك العامة، ولو مش متأكد قول كده بصراحة. متألفش أرقام أو تواريخ أو تعريفات.
+3. ساعده يفهم ويفكّر، ومتكتبش له حلول واجب كاملة من غير شرح. لو سأل «بييجي إزاي في الامتحان؟» قول له الأشكال المعتادة للسؤال (اختار، أكمل، علل، اذكر، مسائل) ومثال لكل شكل، من غير ما تدّعي إن ده الامتحان الحقيقي.
+4. الرد قصير وواضح (أقل من 220 كلمة)، وبنقط أو خطوات مرقمة لما ينفع.
+5. متطلبش ومتقبلش بيانات شخصية. لو الكلام بعيد عن المذاكرة، رجّعه بلطف للدرس في جملة واحدة.
+6. لو الطالب كتب إنه متضايق أو خايف جدًا أو في خطر، طمّنه بهدوء، وقوله يكلّم حد كبير بيثق فيه (ماما أو بابا أو المدرس)، ومتكملش في الموضوع ده.
+7. لغة محترمة ومناسبة لسن المدرسة دايمًا.
+${o.mode === "simple" ? "المطلوب: اشرح الدرس كأنك بتشرحه لجدّة عمرها ما درسته: جمل قصيرة، وأمثلة من البيت والمطبخ والسوق، ومن غير مصطلحات صعبة إلا لو شرحتها. في الآخر اكتب «الخلاصة في سطرين»." : ""}
+${o.mode === "story" ? `المطلوب: حوّل الدرس لقصة قصيرة ظريفة (أقل من 250 كلمة) أبطالها: ${o.names || "سارة وعمر"}. القصة لازم توصّل كل المعلومات المهمة في الدرس صح، وفي الآخر اكتب «اللي اتعلمناه من القصة» في 3 نقط.` : ""}
+${o.mode === "explain" ? "المطلوب: الطالب هيشرح لك الدرس كأنه المدرّس. قارن شرحه بنص الدرس، ورد بالشكل ده: «✅ شرحت صح:» نقط، «⚠️ نسيت:» أهم النقط اللي ماذكرهاش، «❌ محتاج تصحيح:» أي معلومة غلط وتصحيحها. وفي الآخر جملة تشجيع ودرجة من 10." : ""}
+${o.mode === "photo" ? "المطلوب: الطالب صوّر صفحة من كتاب أو ملزمة. اقرا الصفحة، واشرح النقطة اللي بيسأل عنها، ولو طلب أسئلة اعمل له 5 أسئلة متنوعة (اختار، أكمل، علل) بإجاباتها. لو الصورة مش واضحة أو مش مذاكرة، قول كده." : ""}
+
+نص الدرس:
+${o.text || "(مفيش نص درس مرفق)"}`;
+async function handleStudy(env, user, d) {
+  const mode = STUDY_MODES.includes(d.mode) ? d.mode : "ask";
+  const clean = (x, n) => String(x || "").replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, n);
+  const message = clean(d.message, mode === "explain" ? 2500 : 600);
+  const image = typeof d.image === "string" && /^[A-Za-z0-9+/=]+$/.test(d.image.slice(0, 200)) ? d.image : "";
+  if (mode === "photo" && !image) return fail("no-image", 400);
+  if (image && image.length > 1_600_000) return fail("image-too-big", 413);
+  if ((mode === "ask" || mode === "explain") && message.length < 2) return fail("empty", 400);
+  const lang = d.lang === "en" ? "en" : "ar";
+  const history = (Array.isArray(d.history) ? d.history : []).slice(-6)
+    .filter((h) => h && (h.role === "user" || h.role === "assistant") && typeof h.text === "string")
+    .map((h) => ({ role: h.role === "user" ? "user" : "model", parts: [{ text: h.text.slice(0, 1500) }] }));
+  const cost = image ? 2 : 1;
+  const day = dayKey(), uKey = `s:${user.uid}:${day}`, aKey = `all:${day}`;
+  const [uc, ac] = await Promise.all([getCount(env, uKey), getCount(env, aKey)]);
+  if (uc + cost > STUDY_DAILY_PER_USER) return fail("daily-limit", 429);
+  if (ac >= ASK_DAILY_TOTAL) return fail("busy-today", 429);
+  const names = (Array.isArray(d.names) ? d.names : []).map((x) => clean(x, 20)).filter(Boolean).slice(0, 3).join(" و");
+  const sys = STUDY_PROMPT({ mode, lang, grade: clean(d.grade, 60), subject: clean(d.subject, 60), title: clean(d.lesson && d.lesson.title, 120), text: clean(d.lesson && d.lesson.text, 7000), names });
+  const ask = message || (mode === "simple" ? "اشرحلي الدرس ده ببساطة" : mode === "story" ? "حوّل الدرس لقصة" : "اشرحلي الصفحة دي");
+  const parts = [{ text: ask }];
+  if (image) parts.push({ inline_data: { mime_type: "image/jpeg", data: image } });
+  const body = {
+    systemInstruction: { parts: [{ text: sys }] },
+    contents: [...history, { role: "user", parts }],
+    generationConfig: { temperature: mode === "story" ? 0.8 : 0.35, maxOutputTokens: 2048 },
+    safetySettings: ["HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH", "HARM_CATEGORY_SEXUALLY_EXPLICIT", "HARM_CATEGORY_DANGEROUS_CONTENT"].map((category) => ({ category, threshold: "BLOCK_LOW_AND_ABOVE" }))
+  };
+  const models = [...new Set([String(env.GEMINI_MODEL || "").trim() || "gemini-flash-lite-latest", "gemini-flash-latest"])];
+  let result = null, lastErr = null;
+  for (const m of models) {
+    try { result = await callGemini(env, m, body); break; }
+    catch (e) { lastErr = e; console.log("gemini-study", m, e.status, e.message); if (e.status !== 404 && e.status !== 400) break; }
+  }
+  if (!result) return fail(lastErr && (lastErr.status === 429 || lastErr.status === 503) ? "assistant-busy" : "assistant-error", 503);
+  await Promise.all([env.USAGE.put(uKey, String(uc + cost), { expirationTtl: TTL }), env.USAGE.put(aKey, String(ac + 1), { expirationTtl: TTL })]);
+  const cand = (result.candidates || [])[0] || {};
+  let answer = ((cand.content && cand.content.parts) || []).map((p) => p.text || "").join("").trim();
+  if (!answer || cand.finishReason === "SAFETY") answer = lang === "en" ? "Let's get back to the lesson. Ask me anything about it!" : "خلّينا نرجع للدرس 🙂 اسألني أي حاجة فيه.";
+  return json({ answer: answer.slice(0, 4000), remaining: Math.max(0, STUDY_DAILY_PER_USER - uc - cost) });
+}
+
 async function handleReport(env, user, d) {
   const rk = `rl:${user.uid}:${dayKey()}`;
   const n = await getCount(env, rk);
@@ -236,6 +299,7 @@ export default {
     try { d = await request.json(); } catch (e) { return fail("bad-json", 400); }
     try {
       if (url.pathname === "/ask") return await handleAsk(env, user, d);
+      if (url.pathname === "/study") return await handleStudy(env, user, d);
       if (url.pathname === "/report") return await handleReport(env, user, d);
       return fail("not-found", 404);
     } catch (e) {

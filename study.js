@@ -787,6 +787,12 @@ window.DalilStudy = function (ctx) {
     grades: () => (catalog.grades || DEFAULT_CATALOG.grades).filter((g) => soloGradeOk(g.id))
   };
   rfCore.cheer = (k, p) => cheer(k, p);
+  const ixApi = Object.assign({}, nhApi, { esc });
+  const ixCard = (kind) => window.Interactive ? (kind === "story"
+    ? `<button class="st-cont" data-st="ixOpen" data-v="ixStories"><span class="ic">🏛️</span><span class="grow"><b>${ar() ? "عيش الحدث التاريخي" : "Live the history"}</b><small>${ar() ? "ادخل القصة وخد القرارات بنفسك" : "Step into the story and make the decisions"}</small></span><span class="end">${icon("chev", "flip")}</span></button>`
+    : `<button class="st-cont" data-st="ixOpen" data-v="ixLabs"><span class="ic">🧪</span><span class="grow"><b>${ar() ? "المعمل الافتراضي" : "Virtual lab"}</b><small>${ar() ? "جرّب التجربة بإيدك وشوف النتيجة" : "Try the experiment yourself"}</small></span><span class="end">${icon("chev", "flip")}</span></button>`) : "";
+  const SAI = window.DalilStudyAI ? window.DalilStudyAI({ esc, toast, openSheet, closeSheet, ar }) : null;
+  const aiOk = (g) => !!(SAI && SAI.enabled() && g && soloGradeOk(g));
   const Raf = window.DalilRafiq ? window.DalilRafiq(rfCore) : null;
   rfCore.raf = Raf;
   // على الويب مفيش حسابات حقيقية، فالقسم بيعرض لينك التطبيق (__dalilSocialDb للاختبار المحلي بس)
@@ -818,6 +824,7 @@ window.DalilStudy = function (ctx) {
       case "sets": body = vSets(r); break;
       case "mocks": body = vMocks(r); break;
       case "bank": body = vBank(r); break;
+      case "ixStories": case "ixStory": case "ixLabs": case "ixLab": body = window.Interactive ? window.Interactive.view(r, ixApi) : vHome(); break;
       case "book": body = vBook(r); break;
       case "quiz": body = vQuiz(); break;
       case "result": body = vResult(); break;
@@ -828,7 +835,7 @@ window.DalilStudy = function (ctx) {
       case "nahwi": case "nahwiL": case "nahwiG": body = window.Nahwi ? window.Nahwi.view(r, nhApi) : vHome(); break;
       case "abtal": case "abtalLv": case "abtalL": case "abtalW": body = window.Abtal ? window.Abtal.view(r, mdApi) : vHome(); break;
       case "maryam": case "maryamU": case "maryamL": case "maryamG": body = window.Maryam ? window.Maryam.view(r, mdApi) : vHome(); break;
-      case "rfPlan": case "rfFocus": case "rfTips": case "rfChal": case "rfMine": case "rfYday": case "rfNight": body = Raf ? Raf.view(r) : vHome(); break;
+      case "rfPlan": case "rfFocus": case "rfTips": case "rfChal": case "rfMine": case "rfYday": case "rfNight": case "rfWorry": body = Raf ? Raf.view(r) : vHome(); break;
       case "soHome": case "soBoard": case "soRoom": body = Soc ? Soc.view(r) : vHome(); break;
       default: body = vHome();
     }
@@ -893,6 +900,8 @@ window.DalilStudy = function (ctx) {
       ${profileBar()}
       ${Raf ? Raf.card() : ""}
       ${countdownCard()}
+      ${aiOk(myGrade) ? `<button class="st-cont" data-st="ai" data-m="photo" data-g="${esc(myGrade)}"><span class="ic">📷</span><span class="grow"><b>${ar() ? "صوّر أي صفحة واسأل عليها" : "Snap any page and ask"}</b><small>${ar() ? "من كتاب خارجي أو ملزمة: يشرحلك ويطلّع منها أسئلة" : "From any book or handout: explanations and practice questions"}</small></span><span class="end">${icon("chev", "flip")}</span></button>` : ""}
+      <div class="st-ixrow">${ixCard("story")}${ixCard("lab")}</div>
       <button class="st-cont st-mockcard" data-st="mocks"${myGrade ? ` data-g="${esc(myGrade)}"` : ""}><span class="ic">🎯</span><span class="grow"><b>${ar() ? "امتحانات السفارة التجريبية" : "Embassy practice exams"}</b><small>${ar() ? "امتحان بنفس شكل امتحان السفارة وبالوقت، وفي الآخر شهادة تشاركها" : "Timed, in the embassy exam format, with a certificate to share"}</small></span><span class="end">${icon("chev", "flip")}</span></button>
       ${cont}
       ${abtalCard("")}
@@ -1019,6 +1028,8 @@ window.DalilStudy = function (ctx) {
       </div>
       ${sub.id === "arabic" ? abtalCard(r.g) + nahwiCard(r.g) : ""}
       ${sub.id === "english" ? maryamCard(r.g) : ""}
+      ${!isYoung(r.g) && /social|history/.test(sub.id) ? ixCard("story") : ""}
+      ${!isYoung(r.g) && /science|physics|chem/.test(sub.id) ? ixCard("lab") : ""}
       ${recent.length ? `<h2 class="sec">${s("recent")}</h2><div class="panel">${recent.map(resultRow).join("")}</div>` : ""}
     `;
   }
@@ -1149,7 +1160,9 @@ window.DalilStudy = function (ctx) {
         <button class="st-mark" data-st="mark" data-l="${esc(f.l.id)}" aria-pressed="${marked}" aria-label="${marked ? s("unsaveLesson") : s("saveLesson")}">${ic("star")}</button>
       </div>
       ${isYoung(r.g) ? `<button class="st-say" data-st="say" data-say="${esc(sayText(lessonText(f.l), []))}">${ic("sound")}${s("listen")}</button>` : ""}
-      <article class="st-body">${(f.l.body || []).map(block).join("")}</article>
+      ${window.Ink ? Ink.html(`<article class="st-body">${(f.l.body || []).map(block).join("")}</article>`, ar(), f.l.id) : `<article class="st-body">${(f.l.body || []).map(block).join("")}</article>`}
+      ${aiOk(r.g) ? SAI.bar({ g: r.g, s: sub.id, l: f.l.id }) : ""}
+      ${!isYoung(r.g) && window.DalilVoice ? `<button class="st-cont st-pod" data-st="podcast" data-l="${esc(f.l.id)}" data-t="${esc(N(f.l))}"><span class="ic">🎙️</span><span class="grow"><b>${ar() ? "ملخصك بصوتك (بودكاست)" : "Your voice summary (podcast)"}</b><small>${ar() ? "سجّل شرحك للدرس واسمعه بعدين" : "Record your explanation and replay it later"}</small></span><span class="end">${icon("chev", "flip")}</span></button>` : ""}
       ${check ? `<h2 class="sec">${s("checkYourself")}</h2><div class="st-chks">${check}</div>` : ""}
       <button class="btn block ${done ? "ghost" : ""}" style="margin-top:16px" data-st="done" data-l="${esc(f.l.id)}">${ic("check")}${done ? s("done") : s("markDone")}</button>
       <div class="st-pn">
@@ -1973,6 +1986,15 @@ window.DalilStudy = function (ctx) {
       case "shareCert": shareCert(); break;
       case "bank": { const nr = { v: "bank", g, s: sid, f: el.dataset.f || "all", u: el.dataset.u != null ? +el.dataset.u : -1 }; if (top().v === "bank") replace(nr); else push(nr); break; }
       case "bankGo": bankStart(el, false); break;
+      case "ixOpen": push({ v: el.dataset.v }); break;
+      case "ix": if (window.Interactive) window.Interactive.click(el, ixApi); break;
+      case "podcast": if (window.DalilVoice) DalilVoice.podcast({ id: el.dataset.l, title: el.dataset.t }, { openSheet, closeSheet, esc }); break;
+      case "ai": {
+        if (!SAI) break;
+        const sub = subjectOf(g, sid), f = sub && el.dataset.l ? findLesson(sub, el.dataset.l) : null;
+        SAI.open({ mode: el.dataset.m, gradeName: gradeName(g || (profile && profile.grade) || ""), subject: sub ? N(sub) : "", title: f ? N(f.l) : "", text: f ? lessonText(f.l) : "" });
+        break;
+      }
       case "bankMix": bankStart(el, true); break;
       case "pastPdf": {
         const sub = subjectOf(g, sid); const set = sub && (sub.sets || []).find((x) => x.id === el.dataset.set);
@@ -2137,6 +2159,8 @@ window.DalilStudy = function (ctx) {
     if (Soc) Soc.mount(root, r);
     if (!root) { if (pdf) closePdf(); return; }
     if (r.v === "quiz") mountQuiz(root); else stopTimer();
+    if (r.v === "lesson" && window.Ink) Ink.mount(root, r.l, ar());
+    if (r.v === "ixLab" && window.Interactive) Interactive.mount(root);
     if (r.v === "book") {
       root.querySelectorAll("[data-bookpick]").forEach((el) => el.addEventListener("change", () => saveMyBook(el.dataset.bookpick, el.files && el.files[0])));
       mountBook(root);

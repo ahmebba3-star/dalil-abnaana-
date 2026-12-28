@@ -1286,3 +1286,49 @@ button.rf-tgo { cursor: pointer; }
 .st-bopts { margin: 0; padding-inline-start: 20px; }
 .st-bopts li.right { color: var(--faience); font-weight: 800; }
 .st-bankgo { display: grid; gap: 8px; margin: 12px 0 6px; }
+/* ===== قلم الكتابة على الدروس (ink.js) ===== */
+.ink-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 8px; }
+.ink-toggle { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+.ink-bar.on .ink-toggle { background: var(--faience); border-color: var(--faience); color: #fff; }
+.ink-tools { display: none; align-items: center; gap: 6px; }
+.ink-bar.on .ink-tools { display: inline-flex; }
+.ink-tools button { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); cursor: pointer; font-size: 15px; padding: 0; }
+.ink-sw { background: var(--c) !important; }
+.ink-sw.hl { border-radius: 8px; }
+.ink-tools button[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--faience); }
+.ink-wrap { position: relative; }
+.ink-cv { position: absolute; inset: 0 0 auto 0; pointer-events: none; touch-action: auto; z-index: 2; }
+.ink-wrap.inking .ink-cv { pointer-events: auto; touch-action: none; cursor: crosshair; }
+.ink-wrap.inking { outline: 2px dashed color-mix(in srgb, var(--faience) 50%, transparent); outline-offset: 4px; border-radius: 8px; }
+/* ===== مساعد المذاكرة (studyai.js) ===== */
+.sai-bar { margin: 14px 0 6px; padding: 12px 14px; border-radius: var(--radius); background: var(--faience-soft); border: 1px solid color-mix(in srgb, var(--faience) 25%, transparent); }
+.sai-bar > b { display: block; margin-bottom: 8px; }
+.sai-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sai h3 { margin: 0 0 4px; }
+.sai-log { display: flex; flex-direction: column; gap: 8px; max-height: 46vh; overflow-y: auto; margin: 10px 0; }
+.sai-b { padding: 10px 12px; border-radius: 14px; line-height: 1.75; font-size: 14.5px; max-width: 92%; }
+.sai-b.user { align-self: flex-end; background: var(--faience); color: #fff; }
+.sai-b.assistant { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); }
+[dir="rtl"] .sai-b.user { align-self: flex-start; } [dir="rtl"] .sai-b.assistant { align-self: flex-end; }
+.sai-wait { color: var(--muted); font-style: italic; }
+.sai-in { display: flex; gap: 6px; align-items: flex-end; margin-bottom: 8px; }
+.sai-in textarea { flex: 1; resize: vertical; font: inherit; }
+.sai-mic { flex: none; width: 46px; padding: 0; font-size: 20px; }
+.sai-pick { margin-bottom: 8px; cursor: pointer; }
+.sai-prev { max-width: 100%; max-height: 180px; border-radius: 10px; margin: 0 auto 8px; display: block; }
+.sai-left { text-align: center; margin: 6px 0; }
+.rf-worry-reply { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius); background: var(--gold-soft); line-height: 1.8; }
+.rf-worry-reply ul { margin: 6px 0; padding-inline-start: 20px; }
+.mr-mic { margin: 8px auto 0; display: flex; justify-content: center; }
+/* ===== عيش الحدث والمعمل (interactive.js) ===== */
+.st-ixrow { display: grid; grid-template-columns: 1fr; gap: 0; }
+.ix-intro { padding: 12px 14px; border-radius: var(--radius); background: var(--gold-soft); line-height: 1.8; margin-bottom: 10px; }
+.ix-q { margin: 14px 0 10px; font-size: 17px; line-height: 1.6; }
+.ix-out { margin-top: 10px; padding: 12px 14px; border-radius: var(--radius); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); line-height: 1.8; }
+.ix-out.good { background: color-mix(in srgb, #2E7D32 12%, var(--surface)); }
+.ix-score { font-size: 18px; font-weight: 800; padding: 14px; text-align: center; border-radius: var(--radius); background: var(--faience-soft); }
+.ix-svg { width: 100%; max-height: 220px; display: block; margin: 0 auto 8px; }
+.ix-sl { display: block; margin: 10px 0; }
+.ix-sl input { width: 100%; accent-color: var(--faience); }
+.ix-res { margin-top: 10px; padding: 12px 14px; border-radius: var(--radius); background: var(--faience-soft); line-height: 1.8; }
+.ix-lab .seg { margin: 6px 0; }

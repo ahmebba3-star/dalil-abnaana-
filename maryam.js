@@ -24,6 +24,7 @@ const kid = () => S.mode === "kid";
 const speak = (t) => { try { A.say(t); } catch (e) {} };
 const num = (n) => A.num(n);
 const en = (t) => `<span class="mr-en" dir="ltr">${t}</span>`;
+const mic = () => !!(window.DalilVoice && DalilVoice.available());
 const btn = (a, label, cls, extra) => `<button class="${cls || "btn"}" data-st="mr" data-a="${a}"${extra || ""}>${label}</button>`;
 const unitDone = (u) => { let n = 0; for (let i = 0; i < u.lessons; i++) if (S.done[lk(u.id, i)]) n++; return n; };
 const doneAll = () => U.reduce((a, u) => a + unitDone(u), 0);
@@ -69,6 +70,7 @@ function vLesson(r) {
   if (x.t === "learn") {
     body = `<div class="mr-phase">تعلّم</div><div class="mr-learn"><span class="e">${x.it.e || "🔤"}</span>
       <button class="mr-word" data-st="mr" data-a="say" dir="ltr">${R.letters ? x.it.en + " " + x.it.en.toLowerCase() : x.it.en} 🔊</button>
+      ${mic() && !R.letters ? `<button class="btn ghost mr-mic" data-st="mr" data-a="speakWord">🎤 ${kid() ? "قولها بصوتك" : "انطقها بصوتك"}</button>${R.fbSay ? `<div class="nh-fb ${R.fbSay.pct >= 70 ? "good" : "bad"}">${R.fbSay.pct >= 70 ? pick(PRAISE) : "جرّب تاني 💪"} · ${en(R.fbSay.heard || "—")} (${num(R.fbSay.pct)}%)</div>` : ""}` : ""}
       <div class="mr-ar">${x.it.ar}${x.it.ex ? ` · ${en(x.it.ex)}` : ""}</div>${x.it.tag ? `<div class="mr-tag">💡 ${x.it.tag}</div>` : ""}</div>${nextB()}`;
   } else if (x.t === "listen") {
     body = `<div class="mr-phase">تدريب</div><div class="ab-ask"><button class="ab-say" data-st="mr" data-a="say">🔊</button><b>${kid() ? "اسمع واختار الصح" : "استمع واختر الكلمة الصحيحة"}</b></div>
@@ -133,6 +135,7 @@ function vGame(r) {
   return `<div class="nh mr"><section class="nh-panel"><h3 class="nh-h">${c.emoji} كلّم مريم: ${c.title}</h3>
     <div class="mr-chat">${R.log.map((l) => `<div class="mr-b ${l.me ? "me" : ""}"><span dir="ltr">${fill(l.en)}</span><small>${fill(l.ar)}</small></div>`).join("")}
     ${stp ? `<div class="mr-b"><button class="mr-say" data-st="mr" data-a="sayChat">🔊</button><span dir="ltr">${stp.m.en}</span><small>${stp.m.ar}</small></div>` : ""}</div>
+    ${stp && mic() ? `<button class="btn block mr-mic" data-st="mr" data-a="speakReply">🎤 ${kid() ? "قول ردّك بالإنجليزي" : "قل ردّك بصوتك بالإنجليزي"}</button>${R.fbSay ? `<div class="nh-fb ${R.fbSay.pct >= 60 ? "good" : "bad"}">${R.fbSay.pct >= 60 ? "" : "مافهمتش كويس، جرّب تاني أو اختار الرد. "}قلت: ${en(R.fbSay.heard || "—")}</div>` : ""}` : ""}
     ${stp ? `<div class="nh-q">${kid() ? "اختار ردّك 👇" : "اختر ردّك:"}</div><div class="nh-opts">${stp.c.map((o, j) => `<button class="nh-opt" data-st="mr" data-a="reply" data-i="${j}"><span dir="ltr">${fill(o.en)}</span> <small class="mr-ar">${fill(o.ar)}</small></button>`).join("")}</div>`
       : `<div class="nh-fb good">👏 Great talk! محادثة حلوة<div>${btn("again", "🔄 من الأول")}</div></div>`}</section></div>`;
 }
@@ -199,7 +202,7 @@ function click(el, api) {
     case "check": if (x) { x.chk = x.ans.map((w) => w.t).join(" ") === x.s.en; if (x.chk) gain(2); else R.miss++; speak(x.s.en); api.refresh(false); } break;
     case "next": {
       if (!R || R.kind !== "L") break;
-      R.k++;
+      R.k++; R.fbSay = null;
       if (R.k >= R.ex.length) {
         const key = lk(R.u, R.i), s = R.miss === 0 ? 3 : R.miss <= 2 ? 2 : 1, first = !S.done[key];
         if (!S.done[key] || S.done[key] < s) S.done[key] = s;
@@ -213,8 +216,26 @@ function click(el, api) {
     case "advPick": if (R && R.kind === "adv" && R.p === null) { R.p = +el.dataset.i; if (R.qs[R.k].options[R.p].ar === R.qs[R.k].answer) { R.score++; gain(1); } api.refresh(false); } break;
     case "advNext": if (R && R.kind === "adv") { R.k++; R.p = null; if (R.k < R.qs.length) { const w = R.qs[R.k].word; setTimeout(() => { if (run === R) speak(w); }, 250); } api.refresh(false); } break;
     case "sayChat": if (R && R.kind === "chat") { const c = D.chats.find((y) => y.id === R.id); speak(c.steps[R.k].m.en); } break;
+    case "speakWord": {
+      if (!x || !window.DalilVoice) break;
+      DalilVoice.listen("en-US", "Say: " + x.it.en).then((m) => { if (!m.length) return; R.fbSay = DalilVoice.score(x.it.en, m); if (R.fbSay.pct >= 70) gain(1); api.refresh(false); });
+      break;
+    }
+    case "speakReply": {
+      if (!R || R.kind !== "chat" || !window.DalilVoice) break;
+      const c = D.chats.find((y) => y.id === R.id), stp = c.steps[R.k], nm = api.name() || "Sara";
+      DalilVoice.listen("en-US").then((m) => {
+        if (!m.length) return;
+        const sc = stp.c.map((o, j) => ({ j, r: DalilVoice.score(o.en.replace("{name}", nm).replace("{age}", "8"), m) })).sort((a, b) => b.r.pct - a.r.pct)[0];
+        R.fbSay = sc.r;
+        if (sc.r.pct >= 60) { const b = document.createElement("button"); b.dataset.a = "reply"; b.dataset.i = sc.j; b.dataset.voice = "1"; click(b, api); gain(1); return; }
+        api.refresh(false);
+      });
+      break;
+    }
     case "reply": {
       if (!R || R.kind !== "chat") break;
+      if (!el.dataset.voice) R.fbSay = null;
       const c = D.chats.find((y) => y.id === R.id), stp = c.steps[R.k], o = stp.c[+el.dataset.i];
       const nm = api.name() || "Sara";
       R.log.push({ en: stp.m.en, ar: stp.m.ar }, { en: o.en, ar: o.ar, me: 1 });
