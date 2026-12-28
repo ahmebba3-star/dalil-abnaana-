@@ -815,6 +815,7 @@ window.DalilStudy = function (ctx) {
       case "lessons": body = vLessons(r); break;
       case "lesson": body = vLesson(r); break;
       case "sets": body = vSets(r); break;
+      case "mocks": body = vMocks(r); break;
       case "book": body = vBook(r); break;
       case "quiz": body = vQuiz(); break;
       case "result": body = vResult(); break;
@@ -890,6 +891,7 @@ window.DalilStudy = function (ctx) {
       ${profileBar()}
       ${Raf ? Raf.card() : ""}
       ${countdownCard()}
+      <button class="st-cont st-mockcard" data-st="mocks"${myGrade ? ` data-g="${esc(myGrade)}"` : ""}><span class="ic">🎯</span><span class="grow"><b>${ar() ? "امتحانات السفارة التجريبية" : "Embassy practice exams"}</b><small>${ar() ? "امتحان بنفس شكل امتحان السفارة وبالوقت، وفي الآخر شهادة تشاركها" : "Timed, in the embassy exam format, with a certificate to share"}</small></span><span class="end">${icon("chev", "flip")}</span></button>
       ${cont}
       ${abtalCard("")}
       ${maryamCard("")}
@@ -1198,6 +1200,26 @@ window.DalilStudy = function (ctx) {
       <p class="disclaimer">${s("contentNote")}</p>`;
   }
 
+  // امتحانات السفارة التجريبية: كل الامتحانات المتوقعة للصف في الترم الحالي في صفحة واحدة
+  function vMocks(r) {
+    const grades = catalog.grades || DEFAULT_CATALOG.grades;
+    const head = `<h2 class="page-title">🎯 ${ar() ? "امتحانات السفارة التجريبية" : "Embassy practice exams"}</h2>
+      <p class="lead">${ar() ? "اختار المادة وحل الامتحان في «وضع الامتحان» بالوقت زي يوم الامتحان. لما تخلص هتاخد شهادة بدرجتك تقدر تشاركها." : "Pick a subject and take it in timed exam mode, like the real day. When you finish you get a certificate with your score to share."}</p>`;
+    if (!r.g) return head + `<h2 class="sec">${ar() ? "اختار الصف" : "Choose the grade"}</h2><div class="st-grades">${grades.filter((g) => g.file).map((g) => `<button class="st-grade" data-st="mocks" data-g="${esc(g.id)}"><span class="st-gnum">${esc(gradeShort(g))}</span><b>${esc(N(g))}</b></button>`).join("")}</div>`;
+    const c = ensureContent(r.g);
+    if (!c || c.status !== "ok") return head + loadingBlock(c);
+    const d = gradeData(r.g), t = term(), p = P_();
+    const rows = (d ? d.subjects : []).map((sub) => ({ sub, sets: (sub.sets || []).filter((x) => x.kind === "expected" && (x.term || 1) === t && (x.q || []).length) })).filter((x) => x.sets.length);
+    return head + `<div class="st-mockg"><b>${esc(gradeName(r.g))}</b><button class="link-btn" data-st="mocks">${ar() ? "غيّر الصف" : "Change grade"}</button></div>${termChips(d)}
+      ${rows.length ? rows.map(({ sub, sets }) => `<h2 class="sec st-mich"><span class="st-mic">${subjIcon(sub)}</span>${esc(N(sub))}</h2><div class="st-sets">${sets.map((x) => {
+        const mine = p.results.filter((y) => y.set === x.id), best = mine.length ? Math.max(...mine.map((y) => y.pct)) : null;
+        return `<button class="st-set" data-st="startSet" data-g="${esc(r.g)}" data-s="${esc(sub.id)}" data-set="${esc(x.id)}"><span class="st-setic">${ic("target")}</span>
+          <span class="grow"><b>${esc(N(x))}</b><small>${esc(s("questionsN", num(x.q.length)))}${x.minutes ? " · " + esc(s("minutesN", num(x.minutes))) : ""}</small></span>
+          ${best != null ? `<span class="st-score ${pctTone(best)}">${num(best)}%</span>` : `<span class="end">${ic("play")}</span>`}</button>`; }).join("")}</div>`).join("")
+        : `<div class="st-soon">${ic("target")}<p>${s("noSets")}</p></div>`}
+      <p class="disclaimer">${s("contentNote")}</p>`;
+  }
+
   function vHistory() {
     const list = P_().results.slice().reverse();
     return `<h2 class="page-title">${s("historyT")}</h2>
@@ -1415,10 +1437,29 @@ window.DalilStudy = function (ctx) {
         <button class="btn ghost" data-st="retry">${ic("redo")}${s("retry")}</button>
         <button class="btn ghost" data-st="toSubject">${s("backSubject")}</button>
       </div>
+      ${window.ShareCard && !quiz.duel ? `<button class="btn block share-btn" data-st="shareCert">🏅 ${ar() ? "شارك شهادتك" : "Share your certificate"}</button>` : ""}
       <h2 class="sec">${s("reviewAnswers")}</h2>
       <div class="st-rvs">${review}</div>
       ${profile && profile.sid ? `<p class="small" style="text-align:center;margin-top:12px">${s("profileSynced")}</p>` : ""}
     `;
+  }
+
+  // شهادة امتحان تجريبي (من غير اسم الطالب): صورة بالدرجة تتشارك في الجروبات
+  function shareCert() {
+    if (!quiz || !quiz.result || !window.ShareCard) return;
+    const r = quiz.result, sub = subjectOf(quiz.g, quiz.s), good = r.pct >= 85 ? "🌟" : r.pct >= 65 ? "👏" : "💪";
+    const title = ar() ? `${good} خلّصت ${quiz.title}` : `${good} Finished ${quiz.title}`;
+    const subLine = [sub ? N(sub) : "", gradeName(quiz.g), quiz.mode === "exam" ? (ar() ? "وضع الامتحان بالوقت" : "Timed exam mode") : ""].filter(Boolean).join(" · ");
+    const fallback = {
+      shareText: async (x) => { try { if (window.Capacitor && Capacitor.Plugins.Share) return await Capacitor.Plugins.Share.share({ text: x }); if (navigator.share) return await navigator.share({ text: x }); } catch (e) { return; } try { await navigator.clipboard.writeText(x); toast(ar() ? "اتنسخ ✅" : "Copied ✅"); } catch (e) {} },
+      copyText: async (x) => { try { await navigator.clipboard.writeText(x); toast(ar() ? "اتنسخ النص ✅" : "Text copied ✅"); } catch (e) {} }
+    };
+    toast(ar() ? "بنجهّز الشهادة…" : "Preparing the certificate…");
+    window.ShareCard.share({ kind: "cert", lang: state.lang, icon: "icon.png", badge: ar() ? "🏅 شهادة امتحان تجريبي" : "🏅 Practice exam certificate", title,
+      big: [{ n: num(r.pct) + "%", u: ar() ? "الدرجة" : "Score" }, { n: num(r.score) + "/" + num(r.total), u: ar() ? "إجابات صح" : "Correct" }],
+      sub: subLine + (ar() ? ". جرّب امتحانات السفارة التجريبية لابنك على التطبيق." : ". Try the embassy practice exams for your child in the app."),
+      text: ar() ? `🏅 ${quiz.title}: ${num(r.pct)}% (${num(r.score)} من ${num(r.total)}) على تطبيق «دليل أبنائنا بالخارج»` : `🏅 ${quiz.title}: ${num(r.pct)}% (${num(r.score)}/${num(r.total)}) on «Our Children Abroad»` }, fallback);
+    if (window.Pulse) Pulse.seen("shared_cert");
   }
 
   /* ================= Book viewer (pdf.js) ================= */
@@ -1839,6 +1880,8 @@ window.DalilStudy = function (ctx) {
       case "zoom": zoomBook(+el.dataset.d); break;
       case "goPage": goPageSheet(); break;
       case "sets": push({ v: "sets", g, s: sid, k: el.dataset.k }); break;
+      case "mocks": if (top().v === "mocks") replace({ v: "mocks", g: g || null }); else push({ v: "mocks", g: g || null }); break;
+      case "shareCert": shareCert(); break;
       case "pastPdf": {
         const sub = subjectOf(g, sid); const set = sub && (sub.sets || []).find((x) => x.id === el.dataset.set);
         if (set && set.pdf) push({ v: "book", g, s: sid, pdf: set.pdf, title: N(set) });

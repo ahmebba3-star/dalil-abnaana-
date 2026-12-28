@@ -101,11 +101,12 @@ jobs:
         run: |
           mkdir -p www/js www/css www/fonts www/vendor scripts assets store
           mvif() { if [ -f "$1" ]; then mv -f "$1" "$2"; fi; }
-          for f in app.js config.js data.js i18n.js calls.js assistant.js pdftool.js phototool.js nahwi.js abtal.js maryam.js rafiq.js social.js pulse.js visits.js study.js; do mvif "$f" www/js/; done
+          for f in app.js config.js data.js i18n.js calls.js assistant.js pdftool.js phototool.js nahwi.js abtal.js maryam.js rafiq.js social.js pulse.js visits.js sharecard.js study.js; do mvif "$f" www/js/; done
           mvif app.css www/css/
           for f in alexandria-*.woff2; do mvif "$f" www/fonts/; done
           for f in configure.js patch-android.js; do mvif "$f" scripts/; done
           for f in icon-only.png icon-foreground.png icon-background.png splash.png splash-dark.png ringtone.wav ic_stat_notify.png; do mvif "$f" assets/; done
+          if [ -f play-icon-512.png ]; then cp play-icon-512.png www/icon.png; fi
           for f in play-icon-512.png feature-graphic-1024x500.png; do mvif "$f" store/; done
           mvif index.html www/
           if [ ! -f www/index.html ]; then
