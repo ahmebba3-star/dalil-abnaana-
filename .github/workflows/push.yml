@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       id:
-        description: "رقم الخبر اللي عايز تبعت عنه إشعار (زي n63)"
+        description: "رقم الخبر اللي عايز تبعت عنه إشعار (زي n63)، أو dryrun لاختبار المفتاح بس"
         required: true
 
 permissions:
