@@ -1,0 +1,45 @@
+name: Send news alerts (push)
+
+# لما خبر جديد في news.json عليه "push": true (لكل الدول) أو "push": "SA" (لدولة واحدة)،
+# بيتبعت إشعار لكل اللي فعّلوا «تنبيهات الأخبار المهمة». محتاج سر FCM_SERVICE_ACCOUNT.
+on:
+  push:
+    branches: [main]
+    paths: ["news.json"]
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "رقم الخبر اللي عايز تبعت عنه إشعار (زي n63)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency: { group: push-alerts, cancel-in-progress: false }
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check secret
+        id: chk
+        env: { SA: "${{ secrets.FCM_SERVICE_ACCOUNT }}" }
+        run: |
+          if [ -n "$SA" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "ok=0" >> "$GITHUB_OUTPUT"; echo "::notice::No FCM_SERVICE_ACCOUNT secret, so no alerts were sent."; fi
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.ok == '1'
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        if: steps.chk.outputs.ok == '1'
+        with: { node-version: 22 }
+      - name: Send
+        if: steps.chk.outputs.ok == '1'
+        env:
+          SA: ${{ secrets.FCM_SERVICE_ACCOUNT }}
+          ONLY_ID: ${{ github.event.inputs.id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/p" && cd "$RUNNER_TEMP/p" && npm init -y >/dev/null && npm install --no-audit --no-fund firebase-admin@13 >/dev/null
+          cd "$GITHUB_WORKSPACE"
+          git show HEAD~1:news.json > "$RUNNER_TEMP/old.json" 2>/dev/null || echo '{"news":[]}' > "$RUNNER_TEMP/old.json"
+          NODE_PATH="$RUNNER_TEMP/p/node_modules" node .github/scripts/send-push.js "$RUNNER_TEMP/old.json" news.json

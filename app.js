@@ -157,7 +157,36 @@
     const f = sheet.querySelector("input, button:not([data-close])"); if (f) f.focus({ preventScroll: true });
   }
   function closeSheet() { sheet.hidden = true; document.getElementById("sheetBody").innerHTML = ""; if (sheetOpen) { sheetOpen = false; updateAds(); } }
-  sheet.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
+  sheet.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) return closeSheet();
+    const sn = e.target.closest("[data-share-news]"); if (sn) shareNews(sn.dataset.shareNews);
+  });
+
+  /* ---- صورة للمشاركة في الجروبات (sharecard.js) ---- */
+  const shareHelpers = { shareText: (x) => shareText(x), copyText: (x) => copyText(x) };
+  let sharing = false;
+  async function shareCard(o) {
+    if (!window.ShareCard || sharing) return;
+    sharing = true; toast(state.lang === "ar" ? "بنجهّز الصورة…" : "Preparing the image…");
+    try { await ShareCard.share(Object.assign({ lang: state.lang, icon: "icon.png" }, o), shareHelpers); }
+    finally { sharing = false; }
+    if (window.Pulse) Pulse.seen("shared_" + (o.kind || "x"));
+  }
+  function shareNews(id) {
+    const n = ((state.data && state.data.news) || []).find((x) => x.id === id); if (!n) return;
+    const body = L(n, "body") || "";
+    shareCard({ kind: "news", badge: catLabel(n.cat) + " · " + fmtDate(n.date), title: L(n, "title"), sub: body.length > 260 ? body.slice(0, 250).replace(/\s+\S*$/, "") + " …" : body,
+      text: L(n, "title") + (body ? "\n\n" + (body.length > 400 ? body.slice(0, 390).replace(/\s+\S*$/, "") + " …" : body) : "") });
+  }
+  function shareCountdown() {
+    const ex = nextExam(); if (!ex || !ex.ts) return;
+    const diff = Math.max(0, ex.ts - Date.now()), d = Math.floor(diff / 864e5), h = Math.floor((diff % 864e5) / 36e5), m = Math.floor((diff % 36e5) / 6e4);
+    const ar = state.lang === "ar", when = fmtDate(ex.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    shareCard({ kind: "countdown", badge: ar ? "⏳ العدّ التنازلي" : "⏳ Countdown", title: L(ex, "title"),
+      big: [{ n: fmtNum(d), u: t("days") }, { n: fmtNum(h), u: t("hours") }, { n: fmtNum(m), u: t("minutes") }],
+      sub: (ar ? "الموعد: " : "Date: ") + when + (ar ? ". تابع المواعيد والتسجيل ونماذج الامتحانات من التطبيق." : ". Follow dates, registration and practice exams in the app."),
+      text: (ar ? `⏳ فاضل ${fmtNum(d)} يوم على ${L(ex, "title")} (${when})` : `⏳ ${fmtNum(d)} days to ${L(ex, "title")} (${when})`) });
+  }
 
   /* ================= Data loading ================= */
   async function loadData() {
@@ -223,6 +252,7 @@
       <div class="ticket-main">${main}
         <div class="ticket-actions">
           <button class="btn light" data-act="remind">${icon("bell")}${t("remind")}</button>
+          ${window.ShareCard && ex && ex.confirmed && ex.date && ex.ts > Date.now() ? `<button class="btn light" data-act="shareCountdown">📤 ${state.lang === "ar" ? "ابعته للجروب" : "Share"}</button>` : ""}
           <a class="btn light" href="#" data-ext="${OFFICIAL_LINKS.sabroad}">${icon("ext")}${t("openPlatform")}</a>
         </div>
       </div>
@@ -407,6 +437,7 @@
     const kidsSynced = Study && Study.homeKids();
     return `
       ${ticketHTML()}
+      ${ramadanCard()}
       ${regHomeHTML()}
       ${duaHomeHTML()}
       ${Study ? Study.homeCard() : ""}
@@ -674,6 +705,7 @@
       <h3>${esc(L(n, "title"))}</h3>
       <p style="margin:8px 0 12px">${esc(L(n, "body"))}</p>
       ${n.source ? `<p class="small">${t("source")}: ${esc(n.source)}</p>` : ""}
+      ${window.ShareCard ? `<button class="btn block share-btn" data-share-news="${esc(n.id)}">📤 ${state.lang === "ar" ? "ابعت الخبر للجروب" : "Share this news"}</button>` : ""}
       <div class="sheet-actions"><button class="btn ghost" data-close>${t("close")}</button>${n.url ? `<a class="btn" href="#" data-ext="${esc(n.url)}">${icon("ext")}${t("readSource")}</a>` : ""}</div>`);
   }
 
@@ -685,6 +717,8 @@
 
       <button class="pt-entry" data-act="pdftool" style="margin-top:4px"><span class="ic">📄</span><span class="grow"><b>${state.lang === "ar" ? "تصغير ملف PDF للتقديم" : "Shrink a PDF for the application"}</b><small>${state.lang === "ar" ? "ملف واحد لكل طالب أقل من 2 ميجا — من غير رفع لأي سيرفر" : "One file per student under 2 MB — nothing is uploaded"}</small></span><span class="end">${icon("chev", "flip")}</span></button>
       <button class="pt-entry" data-act="phototool"><span class="ic">📷</span><span class="grow"><b>${state.lang === "ar" ? "صورة الطالب للتسجيل" : "Student photo for registration"}</b><small>${state.lang === "ar" ? "قصّها بالمقاس وصغّر حجمها" : "Crop to size and shrink it"}</small></span><span class="end">${icon("chev", "flip")}</span></button>
+
+      <button class="pt-entry" data-act="ramadan"><span class="ic">🌙</span><span class="grow"><b>${state.lang === "ar" ? "إمساكية رمضان" : "Ramadan timetable"}</b><small>${state.lang === "ar" ? "الإمساك والإفطار لمدينتك 30 يوم" : "Imsak and Iftar for your city, 30 days"}</small></span><span class="end">${icon("chev", "flip")}</span></button>
 
       <h2 class="sec">✈️ ${state.lang === "ar" ? "أرخص طيران" : "Cheapest flights"}</h2>
       <div class="card fl" id="flights"></div>
@@ -864,10 +898,68 @@
         <div class="prayers">${names.map((n) => `<div class="prayer ${next === n ? "next" : ""}"><span>${t(n)}</span><b>${esc(fmtTime(pt[n], tz))}</b></div>`).join("")}</div>`;
     } catch (e) { box.textContent = "—"; }
   }
+  /* ---- إمساكية رمضان ----
+     البداية فلكيًا الاثنين 8 فبراير 2027 (ممكن تفرق يوم حسب الرؤية في كل دولة).
+     لو اتأكدت تتغير من news.json: "ramadan": {"start": "YYYY-MM-DD", "confirmed": true} من غير تحديث للتطبيق. */
+  const RAMADAN = { start: "2027-02-08", days: 30, year: "1448" };
+  function ramadanInfo() {
+    const r = Object.assign({}, RAMADAN, (state.data && state.data.ramadan) || {});
+    const start = new Date(r.start + "T00:00:00"), now = new Date();
+    const dayIdx = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 864e5);
+    return Object.assign(r, { startDate: start, dayIdx, before: Math.ceil((start - now) / 864e5) });
+  }
+  const ramadanSeason = () => { const r = ramadanInfo(); return r.before <= 30 && r.dayIdx < r.days; };
+  function ramadanRows() {
+    const c = country(), lat = state.loc ? state.loc.lat : c.lat, lng = state.loc ? state.loc.lng : c.lng;
+    const m = adhan.CalculationMethod[c.method] ? adhan.CalculationMethod[c.method]() : adhan.CalculationMethod.MuslimWorldLeague();
+    const r = ramadanInfo(), rows = [];
+    for (let i = 0; i < r.days; i++) {
+      const d = new Date(r.startDate.getTime() + i * 864e5 + 12 * 36e5);
+      const pt = new adhan.PrayerTimes(new adhan.Coordinates(lat, lng), d, m);
+      rows.push({ i, d, imsak: new Date(pt.fajr.getTime() - 10 * 6e4), fajr: pt.fajr, maghrib: pt.maghrib, isha: pt.isha, hrs: (pt.maghrib - pt.fajr) / 36e5 });
+    }
+    return rows;
+  }
+  function viewRamadan() {
+    const ar = state.lang === "ar", c = country(), tz = countryTZ(), r = ramadanInfo();
+    const place = state.loc ? t("currentLoc") : (ar ? c.city_ar || c.ar : c.city_en || c.en);
+    if (!window.adhan) return `<h2 class="page-title">🌙 ${ar ? "إمساكية رمضان" : "Ramadan timetable"}</h2><div class="notice">${ar ? "المواقيت مش متاحة دلوقتي." : "Prayer times aren't available right now."}</div>`;
+    const rows = ramadanRows(), today = r.dayIdx;
+    const hm = (h) => { const H = Math.floor(h), M = Math.round((h - H) * 60); return `${H}:${String(M).padStart(2, "0")}`; };
+    return `<h2 class="page-title">🌙 ${ar ? "إمساكية رمضان " + r.year : "Ramadan " + r.year + " timetable"}</h2>
+      <p class="lead">${esc(place)} · ${t("basedOn")} ${esc(methodName(c.method))}</p>
+      ${r.confirmed ? "" : `<div class="notice">${ar ? `أول يوم رمضان فلكيًا ${esc(fmtDate(r.start, { weekday: "long", day: "numeric", month: "long" }))}، وممكن يفرق يوم حسب رؤية الهلال في ${esc(c.ar)}.` : `Ramadan starts astronomically on ${esc(fmtDate(r.start, { weekday: "long", day: "numeric", month: "long" }))}; it may differ by a day depending on the moon sighting.`}</div>`}
+      ${r.before > 0 ? `<div class="rm-count"><b>${fmtNum(r.before)}</b><span>${ar ? (r.before === 1 ? "يوم على رمضان" : "يوم على رمضان") : "days to Ramadan"}</span></div>` : ""}
+      <div class="rm-actions"><button class="btn" data-act="shareRamadan">📤 ${ar ? "ابعت الإمساكية للجروب" : "Share the timetable"}</button><button class="btn ghost" data-act="myLoc">${t("useMyLocation")}</button></div>
+      <div class="card rm-table"><table><thead><tr><th>${ar ? "اليوم" : "Day"}</th><th>${ar ? "الإمساك" : "Imsak"}</th><th>${t("fajr")}</th><th>${ar ? "الإفطار" : "Iftar"}</th><th>${ar ? "الصيام" : "Fast"}</th></tr></thead>
+      <tbody>${rows.map((x) => `<tr class="${x.i === today ? "today" : ""}"><td><b>${fmtNum(x.i + 1)}</b><small>${esc(fmtDate(x.d.toISOString().slice(0, 10), { weekday: "short", day: "numeric", month: "short" }))}</small></td><td>${esc(fmtTime(x.imsak, tz))}</td><td>${esc(fmtTime(x.fajr, tz))}</td><td><b>${esc(fmtTime(x.maghrib, tz))}</b></td><td>${hm(x.hrs)}</td></tr>`).join("")}</tbody></table></div>
+      <p class="small">${ar ? "الإمساك قبل الفجر بـ 10 دقايق. المواعيد محسوبة فلكيًا لمدينتك، وممكن تفرق دقيقة أو اتنين عن إمساكية المسجد." : "Imsak is 10 minutes before Fajr. Times are calculated for your city and may differ by a minute or two from your mosque's timetable."}</p>`;
+  }
+  function ramadanCard() {
+    if (!ramadanSeason() || !window.adhan) return "";
+    const ar = state.lang === "ar", r = ramadanInfo(), c = country();
+    let line = "";
+    try {
+      const rows = ramadanRows(), x = rows[Math.max(0, Math.min(rows.length - 1, r.dayIdx))], tz = countryTZ();
+      line = r.dayIdx >= 0 ? (ar ? `النهارده ${fmtNum(r.dayIdx + 1)} رمضان · الإفطار ${fmtTime(x.maghrib, tz)}` : `Ramadan day ${r.dayIdx + 1} · Iftar ${fmtTime(x.maghrib, tz)}`)
+        : (ar ? `فاضل ${fmtNum(r.before)} يوم · أول إمساك ${fmtTime(rows[0].imsak, tz)}` : `${r.before} days left · first Imsak ${fmtTime(rows[0].imsak, tz)}`);
+    } catch (e) {}
+    return `<button class="guide-card rm-card" data-act="ramadan"><span class="ic">🌙</span><span class="grow"><b>${ar ? "إمساكية رمضان لـ" + esc(c.city_ar || c.ar) : "Ramadan timetable for " + esc(c.city_en || c.en)}</b><small>${esc(line)}</small></span><span class="end">${icon("chev", ar ? "" : "flip")}</span></button>`;
+  }
+  function shareRamadan() {
+    if (!window.adhan) return;
+    const ar = state.lang === "ar", c = country(), tz = countryTZ(), rows = ramadanRows(), r = ramadanInfo();
+    const x = rows[Math.max(0, Math.min(rows.length - 1, r.dayIdx))], city = ar ? c.city_ar || c.ar : c.city_en || c.en;
+    shareCard({ kind: "ramadan", badge: ar ? "🌙 رمضان كريم" : "🌙 Ramadan Kareem", title: ar ? `إمساكية رمضان ${r.year} في ${city}` : `Ramadan ${r.year} timetable in ${city}`,
+      big: [{ n: fmtTime(x.imsak, tz), u: ar ? "الإمساك" : "Imsak" }, { n: fmtTime(x.maghrib, tz), u: ar ? "الإفطار" : "Iftar" }],
+      sub: (ar ? (r.dayIdx >= 0 ? `مواعيد يوم ${fmtNum(r.dayIdx + 1)} رمضان. ` : "مواعيد أول يوم. ") + "الإمساكية كاملة لـ30 يوم ولمدينتك في التطبيق." : "Times for " + (r.dayIdx >= 0 ? "day " + (r.dayIdx + 1) : "the first day") + ". The full 30-day timetable for your city is in the app."),
+      text: ar ? `🌙 إمساكية رمضان في ${city}: الإمساك ${fmtTime(x.imsak, tz)} والإفطار ${fmtTime(x.maghrib, tz)}` : `🌙 Ramadan in ${city}: Imsak ${fmtTime(x.imsak, tz)}, Iftar ${fmtTime(x.maghrib, tz)}` });
+  }
+
   function askLocation() {
     if (!navigator.geolocation) { toast(t("locFail")); return; }
     navigator.geolocation.getCurrentPosition(
-      (p) => { state.loc = { lat: p.coords.latitude, lng: p.coords.longitude }; mountPrayer(); mountClock(); },
+      (p) => { state.loc = { lat: p.coords.latitude, lng: p.coords.longitude }; mountPrayer(); mountClock(); if (state.sub === "ramadan") render(); },
       () => toast(t("locFail")), { timeout: 10000, maximumAge: 36e5 }
     );
   }
@@ -899,7 +991,8 @@
       <h2 class="sec">${t("country")}</h2>
       <select class="input" id="setCountry">${opts}</select>
       <h2 class="sec">${t("notifications")}</h2>
-      <div class="panel"><label class="row" style="cursor:pointer"><span class="ic">${icon("bell")}</span><span class="grow">${t("remind")}</span><span class="switch"><input type="checkbox" id="setRem" ${state.reminders ? "checked" : ""}><span></span></span></label></div>
+      <div class="panel"><label class="row" style="cursor:pointer"><span class="ic">${icon("bell")}</span><span class="grow">${t("remind")}</span><span class="switch"><input type="checkbox" id="setRem" ${state.reminders ? "checked" : ""}><span></span></span></label>
+        ${isNative && P("FirebaseMessaging") ? `<label class="row" style="cursor:pointer"><span class="ic">${icon("news")}</span><span class="grow"><span class="t">${state.lang === "ar" ? "تنبيهات الأخبار المهمة" : "Important news alerts"}</span><span class="s">${state.lang === "ar" ? "فتح التسجيل، مواعيد الامتحانات، النتايج" : "Registration, exam dates, results"}</span></span><span class="switch"><input type="checkbox" id="setPush" ${store.get("push", "") === "on" ? "checked" : ""}><span></span></span></label>` : ""}</div>
       <h2 class="sec">${t("about")}</h2>
       <div class="panel">
         ${window.Pulse ? `<button class="row" data-act="feedback"><span class="ic">💬</span><span class="grow"><span class="t">${state.lang === "ar" ? "ابعت مشكلة أو اقتراح" : "Report a problem or suggest an idea"}</span></span><span class="end">${icon("chev", state.lang === "ar" ? "" : "flip")}</span></button>` : ""}
@@ -983,6 +1076,7 @@
     else if (state.sub === "settings") body = viewSettings();
     else if (state.sub === "regguide") body = viewRegGuide();
     else if (state.sub === "duas") body = viewDuas();
+    else if (state.sub === "ramadan") body = viewRamadan();
     else if (state.sub === "pdftool") body = window.PdfTool ? PdfTool.view(ptCtx) : "";
     else if (state.sub === "phototool") body = window.PhotoTool ? PhotoTool.view(ptCtx) : "";
     else if (state.sub === "assistant") body = Assistant ? Assistant.view() : "";
@@ -1082,10 +1176,10 @@
     const el = e.target.closest("[data-go],[data-act],[data-vs],[data-vsstep],[data-vsnews],[data-lang],[data-theme-set],[data-pick],[data-cat],[data-duacat],[data-duacopy],[data-duashare],[data-rc],[data-rckid],#onbStart");
     if (!el) return;
     if (el.dataset.go) return go(el.dataset.go);
-    if (el.dataset.lang) { state.lang = el.dataset.lang; store.set("lang", state.lang); render(); return; }
+    if (el.dataset.lang) { state.lang = el.dataset.lang; store.set("lang", state.lang); pushSync(); render(); return; }
     if (el.dataset.themeSet) return setTheme(el.dataset.themeSet);
     if (el.dataset.pick) { state.pick = el.dataset.pick; render(); return; }
-    if (el.id === "onbStart" && state.pick) { state.country = state.pick; store.set("country", state.country); go("home"); return; }
+    if (el.id === "onbStart" && state.pick) { state.country = state.pick; store.set("country", state.country); go("home"); setTimeout(pushAsk, 2500); return; }
     if (el.dataset.cat) { state.newsCat = el.dataset.cat; render(); return; }
     if (el.dataset.vsnews) { state.newsCat = "family"; return go("news"); }
     if ((el.dataset.vs || el.dataset.vsstep) && window.Visits && Visits.click(el)) { const y = view.scrollTop; render(); view.classList.remove("view-enter"); view.scrollTop = y; return; }
@@ -1097,9 +1191,12 @@
     if (el.dataset.act && window.Pulse) Pulse.seen("a_" + el.dataset.act);
     switch (el.dataset.act) {
       case "feedback": return feedbackSheet();
+      case "shareCountdown": return shareCountdown();
       case "remind": return onRemind();
       case "regGuide": state.sub = "regguide"; render(); view.scrollTop = 0; return;
       case "duas": state.sub = "duas"; render(); view.scrollTop = 0; return;
+      case "ramadan": state.sub = "ramadan"; render(); view.scrollTop = 0; return;
+      case "shareRamadan": return shareRamadan();
       case "pdftool": state.sub = "pdftool"; render(); view.scrollTop = 0; return;
       case "phototool": state.sub = "phototool"; render(); view.scrollTop = 0; return;
       case "addChild": return addChildSheet();
@@ -1110,7 +1207,11 @@
     }
   });
   view.addEventListener("change", async (e) => {
-    if (e.target.id === "setCountry") { state.country = e.target.value; state.loc = null; store.set("country", state.country); render(); }
+    if (e.target.id === "setCountry") { state.country = e.target.value; state.loc = null; store.set("country", state.country); pushSync(); render(); }
+    if (e.target.id === "setPush") {
+      if (e.target.checked) { const ok = await pushOn(); if (!ok) e.target.checked = false; else toast(state.lang === "ar" ? "هنبلّغك بالأخبار المهمة 🔔" : "We'll alert you to important news 🔔"); }
+      else await pushOff();
+    }
     if (e.target.id === "setRem") {
       if (e.target.checked) { const ok = await enableReminders(); if (!ok) e.target.checked = false; else toast(t("reminderSet")); }
       else {
@@ -1185,6 +1286,62 @@
       if (state.country && state.tab !== "home") return go("home");
       App.exitApp();
     });
+  }
+
+  /* ================= تنبيهات الأخبار المهمة (FCM topics) =================
+     المواضيع: n_ar أو n_en (اللغة) + c_sa وهكذا (الدولة). الإرسال من GitHub (push.yml) لما خبر في news.json يتعلّم push. */
+  const Msg = isNative ? P("FirebaseMessaging") : null;
+  const pushTopics = () => ["n_" + (state.lang === "en" ? "en" : "ar"), state.country ? "c_" + state.country.toLowerCase() : ""].filter(Boolean);
+  async function pushOn() {
+    if (!Msg) return false;
+    try {
+      let p = await Msg.checkPermissions();
+      if (p.receive !== "granted") p = await Msg.requestPermissions();
+      if (p.receive !== "granted") return false;
+      try { await Msg.createChannel({ id: "news", name: state.lang === "ar" ? "الأخبار المهمة" : "Important news", importance: 4, vibration: true, visibility: 1 }); } catch (e) {}
+      store.set("push", "on"); store.set("pushTopics", []);
+      await pushSync();
+      if (window.Pulse) Pulse.seen("push_on");
+      return true;
+    } catch (e) { return false; }
+  }
+  async function pushOff() {
+    store.set("push", "off");
+    const old = store.get("pushTopics", []) || [];
+    for (const tp of old) { try { await Msg.unsubscribeFromTopic({ topic: tp }); } catch (e) {} }
+    store.set("pushTopics", []);
+  }
+  async function pushSync() {
+    if (!Msg || store.get("push", "") !== "on") return;
+    const want = pushTopics(), had = store.get("pushTopics", []) || [];
+    for (const tp of had) if (!want.includes(tp)) { try { await Msg.unsubscribeFromTopic({ topic: tp }); } catch (e) {} }
+    for (const tp of want) if (!had.includes(tp)) { try { await Msg.subscribeToTopic({ topic: tp }); } catch (e) {} }
+    store.set("pushTopics", want);
+  }
+  // بنسأل مرة واحدة بس، بعد ما المستخدم يختار دولته
+  function pushAsk() {
+    if (!Msg || store.get("push", "")) return;
+    if (sheetOpen || !state.country) { setTimeout(pushAsk, 4000); return; }
+    const ar = state.lang === "ar";
+    store.set("push", "asked");
+    openSheet(`<div class="push-ask"><div class="push-ic">🔔</div>
+      <h3>${ar ? "نبلّغك أول ما يحصل جديد؟" : "Want us to alert you?"}</h3>
+      <p class="lead">${ar ? "إشعار بس للحاجات المهمة: فتح التسجيل، مواعيد الامتحانات، ظهور النتيجة، وأي قرار جديد يخص المصريين في دولتك." : "Only for what matters: registration opening, exam dates, results and new rules for Egyptians in your country."}</p>
+      <button class="btn block" id="pushYes">${ar ? "أيوه، نبّهني" : "Yes, alert me"}</button>
+      <button class="btn ghost block" data-close style="margin-top:8px">${ar ? "مش دلوقتي" : "Not now"}</button></div>`,
+      (root) => root.querySelector("#pushYes").addEventListener("click", async () => { const ok = await pushOn(); closeSheet(); if (ok) toast(ar ? "هنبلّغك بالأخبار المهمة 🔔" : "We'll alert you 🔔"); }));
+  }
+  if (Msg) {
+    // الضغط على الإشعار يفتح الخبر
+    try {
+      Msg.addListener("notificationActionPerformed", (ev) => {
+        const d = (ev && ev.notification && ev.notification.data) || {};
+        if (d.news) { const open = () => { state.newsCat = "all"; go("news"); setTimeout(() => newsSheet(d.news), 300); }; state.data ? open() : setTimeout(open, 1500); }
+        if (window.Pulse) Pulse.seen("push_open");
+      });
+    } catch (e) {}
+    pushSync();
+    if (state.country && !store.get("push", "")) setTimeout(pushAsk, 6000);
   }
 
   if (window.Pulse) Pulse.start({ v: APP_CONFIG.VERSION, lang: state.lang, country: state.country || "" });
