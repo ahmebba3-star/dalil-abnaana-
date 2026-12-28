@@ -1186,3 +1186,16 @@ button.rf-tgo { cursor: pointer; }
 .so-verdict { margin-top: 12px; padding: 14px; border-radius: var(--radius); background: var(--gold-soft); text-align: center; font-size: 16px; }
 @media (max-width: 340px) { .rf-tiles { grid-template-columns: repeat(3, 1fr); } .so-fr { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { .rf-svg.happy { animation: none; } }
+
+/* ===== ابعت مشكلة أو اقتراح (pulse.js) ===== */
+.fb-card { display: flex; align-items: center; gap: 12px; width: 100%; margin: 18px 0 6px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
+.fb-card .ic { font-size: 22px; flex: none; }
+.fb-card .grow { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.fb-card small { color: var(--muted); font-size: 12.5px; }
+.fb-card .end { color: var(--muted); }
+.fb-sheet { display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px; }
+.fb-h { margin: 0; font-size: 18px; }
+.fb-lead, .fb-note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.fb-msg { min-height: 120px; resize: vertical; font: inherit; line-height: 1.6; }
+.fb-err { margin: 0; color: var(--danger); font-size: 13px; }
+.fb-mail { text-align: center; color: var(--faience); font-size: 13px; }

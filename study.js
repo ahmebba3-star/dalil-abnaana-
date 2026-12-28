@@ -804,6 +804,7 @@ window.DalilStudy = function (ctx) {
   function view() {
     loadCatalog();
     const r = top();
+    if (window.Pulse) Pulse.seen("st_" + r.v);
     let body = "";
     switch (r.v) {
       case "home": body = vHome(); break;

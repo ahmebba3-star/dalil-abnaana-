@@ -422,7 +422,18 @@
       <h2 class="sec">${t("latestNews")}<button data-go="news">${t("seeAll")}</button></h2>
       ${news.map(newsCard).join("")}
       ${govNotice("all")}
+      ${feedbackCard()}
     `;
+  }
+  // «ابعت مشكلة أو اقتراح» (pulse.js)
+  function feedbackCard() {
+    if (!window.Pulse) return "";
+    const ar = state.lang === "ar";
+    return `<button class="fb-card" data-act="feedback"><span class="ic">💬</span><span class="grow"><b>${ar ? "قابلتك مشكلة أو عندك اقتراح؟" : "Found a problem or have an idea?"}</b><small>${ar ? "ابعتلنا رسالة من هنا، وبتوصل لصاحب التطبيق مباشرة" : "Send us a message — it goes straight to the developer"}</small></span><span class="end">${icon("chev", ar ? "" : "flip")}</span></button>`;
+  }
+  function feedbackSheet() {
+    if (!window.Pulse) return;
+    openSheet(Pulse.sheetHTML(), (root) => Pulse.mount(root, { openExt: openExternal, done: (m) => { closeSheet(); toast(m); } }));
   }
 
   // التسجيل في امتحانات السفارة: أول حاجة في الرئيسية
@@ -889,6 +900,7 @@
       <div class="panel"><label class="row" style="cursor:pointer"><span class="ic">${icon("bell")}</span><span class="grow">${t("remind")}</span><span class="switch"><input type="checkbox" id="setRem" ${state.reminders ? "checked" : ""}><span></span></span></label></div>
       <h2 class="sec">${t("about")}</h2>
       <div class="panel">
+        ${window.Pulse ? `<button class="row" data-act="feedback"><span class="ic">💬</span><span class="grow"><span class="t">${state.lang === "ar" ? "ابعت مشكلة أو اقتراح" : "Report a problem or suggest an idea"}</span></span><span class="end">${icon("chev", state.lang === "ar" ? "" : "flip")}</span></button>` : ""}
         ${privacy ? `<a class="row" href="#" data-ext="${esc(privacy)}"><span class="ic">${icon("shield")}</span><span class="grow"><span class="t">${t("privacy")}</span></span><span class="end">${icon("ext")}</span></a>` : ""}
         <div class="row" style="cursor:default"><span class="ic">${icon("news")}</span><span class="grow"><span class="t">${t("version")} ${esc(APP_CONFIG.VERSION)}</span>${state.data && state.data.updated ? `<span class="s">${t("updated")}: ${esc(fmtDate(state.data.updated))}</span>` : ""}</span></div>
       </div>
@@ -962,6 +974,7 @@
     else body = ({ home: viewHome, study: viewStudy, exams: viewExams, family: viewFamily, consular: viewConsular, news: viewNews, tools: viewTools }[state.tab] || viewHome)();
     view.innerHTML = body;
     fixLinks(view);
+    if (window.Pulse) { Pulse.update({ lang: state.lang, country: state.country || "" }); if (!(inStudy())) Pulse.seen(onboarding ? "onboarding" : state.sub || state.tab); }
     if (state.sub === "assistant" && Assistant) Assistant.mount(view);
     if (Study) Study.mount(inStudy() ? view : null);
     view.classList.remove("view-enter"); void view.offsetWidth; view.classList.add("view-enter");
@@ -1058,7 +1071,9 @@
     if (el.dataset.duacat) { duaCat = el.dataset.duacat; render(); return; }
     if (el.dataset.duacopy) { copyText(el.dataset.duacopy); return; }
     if (el.dataset.duashare) { shareText(el.dataset.duashare); return; }
+    if (el.dataset.act && window.Pulse) Pulse.seen("a_" + el.dataset.act);
     switch (el.dataset.act) {
+      case "feedback": return feedbackSheet();
       case "remind": return onRemind();
       case "regGuide": state.sub = "regguide"; render(); view.scrollTop = 0; return;
       case "duas": state.sub = "duas"; render(); view.scrollTop = 0; return;
@@ -1149,6 +1164,7 @@
     });
   }
 
+  if (window.Pulse) Pulse.start({ v: APP_CONFIG.VERSION, lang: state.lang, country: state.country || "" });
   render();
   loadData();
   initAds();

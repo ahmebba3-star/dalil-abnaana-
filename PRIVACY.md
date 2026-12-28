@@ -1,7 +1,7 @@
 # سياسة الخصوصية — دليل أبنائنا بالخارج
 # Privacy Policy — Our Children Abroad Guide
 
-آخر تحديث: 22 ديسمبر 2026
+آخر تحديث: 28 ديسمبر 2026
 
 ## بالعربية
 
@@ -14,6 +14,8 @@
 - **الإشعارات:** تذكيرات الامتحانات بتتجدول على الموبايل نفسه.
 - **الأخبار وأسعار العملات:** التطبيق بيحمّل ملف الأخبار من GitHub، وأسعار الصرف من خدمة open.er-api.com. الخدمات دي ممكن تسجل عنوان الـ IP زي أي موقع إنترنت.
 - **الإعلانات:** التطبيق بيعرض إعلانات من Google AdMob في أقسام الأخبار والامتحانات والقنصلية ودليل التسجيل، وفي صفحات «مذاكرتي» (إعلان صغير تحت الصفحة، وإعلان بملء الشاشة بعد بعض الامتحانات بحد أقصى مرة كل 4 دقايق، وإعلان اختياري لو الطالب حب يشوف إجابة سؤال وهو بيتدرب). عشان الأطفال بيستخدموا التطبيق، **كل طلبات الإعلانات متعلّمة إنها موجّهة للأطفال**، ومن غير إعلانات مخصصة حسب الاهتمامات، وبتصنيف محتوى «مناسب للجميع». Google بتعالج بيانات الإعلانات حسب [سياسة خصوصية Google](https://policies.google.com/privacy) وسياساتها الخاصة بالأطفال.
+- **رسائل «ابعت مشكلة أو اقتراح» (لو بعتّ رسالة بس):** بنحفظ على خوادم Google Firebase نص رسالتك، ونوعها (مشكلة أو اقتراح أو سؤال)، ووسيلة التواصل لو كتبتها بنفسك، ومعاها نسخة التطبيق، والدولة اللي اخترتها، وإصدار أندرويد، وآخر صفحة كنت فيها. بنستخدمها بس عشان نصلّح المشاكل ونرد عليك، وتقدر تطلب مسحها من إيميل التواصل.
+- **إحصاءات استخدام مجهولة:** عشان نعرف الأقسام اللي بتفيد الناس والأماكن اللي بيقفوا عندها، التطبيق بيحفظ على Firebase ملف صغير لكل جهاز برقم عشوائي بيتعمل على الموبايل نفسه (مش معرّف الإعلانات ولا رقم الجهاز)، فيه: أول مرة اتفتحت فيها كل شاشة، وعدد أيام الاستخدام، ونسخة التطبيق، واللغة، والدولة اللي اخترتها، وإصدار أندرويد. **مفيهوش اسم ولا إيميل ولا موقع ولا أي حاجة كتبتها.** ولو مسحت التطبيق بيتعمل رقم جديد.
 - **مذاكرتي من غير حساب:** الدروس اللي خلّصتها ودرجات امتحاناتك والصفحة اللي وقفت عندها في الكتاب بتتحفظ على الموبايل بس. الكتب اللي بتفتحها بتتحفظ على الجهاز عشان تقراها من غير نت، وتقدر تمسحها من «إعدادات المذاكرة».
 - **حساب ولي الأمر في «مذاكرتي» (لو استخدمته بس):** ولي الأمر بيسجّل دخول بحساب جوجل، ويضيف أبناءه. بنحفظ على خوادم Google Firebase لكل ابن: الاسم اللي ولي الأمر كتبه، والصف، والدروس اللي خلّصها، ونتايج الامتحانات اللي حلّها في التطبيق (الدرجة، والمادة، والتاريخ، والوقت). وبنحفظ كمان أكواد الربط (صالحة يومين ولمرة واحدة) والمعرّفات المجهولة للأجهزة المربوطة. **مش بنجمع من الطالب إيميل ولا رقم تليفون ولا صور ولا موقع.**
 - **جهاز الطالب:** لما الطالب يكتب كود الربط، التطبيق بيعمل له دخول مجهول (من غير أي بيانات شخصية) عشان تقدمه يوصل لولي أمره. ولي الأمر والأجهزة المربوطة بس هما اللي يقدروا يشوفوا بيانات الطالب. على جهاز الطالب، المساعد الذكي مش بيظهر.
@@ -52,6 +54,8 @@ Our Children Abroad Guide is an independent app and is not affiliated with any E
 - Exam reminders are scheduled locally on your device.
 - News is downloaded from GitHub and exchange rates from open.er-api.com. These services may log your IP address like any website.
 - The app shows Google AdMob ads in the News, Exams, Consular and registration-guide pages and on Study pages (a small banner, a full-screen ad after some exams at most once every 4 minutes, and an optional ad when a student chooses to reveal an answer in practice). Because children use the app, **every ad request is tagged as child-directed**, non-personalized, and limited to content rated for general audiences. Google processes ad data under the [Google Privacy Policy](https://policies.google.com/privacy) and its policies for children.
+- **"Report a problem or suggest an idea" messages (only if you send one):** we store on Google Firebase the text of your message, its type (problem, idea or question), any contact detail you chose to type, plus the app version, your chosen country, the Android version and the last page you were on. We use it only to fix problems and reply to you; you can ask us to delete it via the contact email.
+- **Anonymous usage statistics:** to learn which sections help people and where they get stuck, the app keeps a small record per device on Firebase under a random ID created on the phone itself (not the advertising ID or any device identifier), containing: when each screen was first opened, the number of days the app was used, the app version, language, chosen country and Android version. **It contains no name, email, location or anything you typed.** Reinstalling the app creates a new random ID.
 - **Children:** the Study section is made for students from KG1 to Secondary 2 under a parent's supervision. It includes sections for young children: Arabic Heroes with Nada (learning to read, starting from the letters) and English with Maryam (with a kids' mode from age 5). Other sections are for parents; Family calls and the AI assistant are for adults only. We collect no data about children beyond what the parent adds (name and grade), study progress, and the friends section's data if the parent turns it on, and we never sell data or share it for advertising.
 
 Contact: support@ahmedabba.com
