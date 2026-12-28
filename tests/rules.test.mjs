@@ -110,3 +110,27 @@ test("المسح: ولي الأمر يقدر يمسح كل أثر، حتى ال�
   await ok(deleteDoc(doc(P, "students/s2/friends/s1"))); await ok(deleteDoc(doc(P, "students/s1/friends/s2")));
   await ok(getDoc(doc(P, "students/s1/codes/friend"))); await ok(deleteDoc(doc(P, `board/${+wk - 3}/M1/s1`))); await ok(deleteDoc(doc(P, "social/s1")));
 });
+
+/* ---------- رأي المستخدمين وإحصاءات الاستخدام ---------- */
+const U = () => env.unauthenticatedContext().firestore();
+test("رسالة رأي: أي حد يبعت، ومحدش يقرا أو يعدّل", async () => {
+  const fb = { kind: "problem", msg: "الصفحة مش بتفتح", at: now, contact: "", screen: "home", did: "abcdefghij12", v: "1.4.1", lang: "ar", country: "SA", os: "Android 14", plat: "android" };
+  await ok(setDoc(doc(U(), "feedback/f1"), fb));
+  await ok(setDoc(doc(G("p1"), "feedback/f2"), { kind: "idea", msg: "فكرة حلوة", at: now }));
+  await no(setDoc(doc(U(), "feedback/f3"), { ...fb, kind: "spam" }));
+  await no(setDoc(doc(U(), "feedback/f4"), { ...fb, msg: "x".repeat(2001) }));
+  await no(setDoc(doc(U(), "feedback/f5"), { ...fb, email: "a@b.c" }));
+  await no(setDoc(doc(U(), "feedback/f6"), { ...fb, v: 5 }));
+  await no(getDoc(doc(U(), "feedback/f1"))); await no(getDoc(doc(G("p1"), "feedback/f1")));
+  await no(updateDoc(doc(U(), "feedback/f1"), { msg: "تعديل" })); await no(deleteDoc(doc(U(), "feedback/f1")));
+});
+test("إحصاءات الاستخدام: ملف لكل جهاز، حقول محددة بس، ومحدش يقرا", async () => {
+  const u = { first: now, last: now, days: 1, v: "1.4.1", lang: "ar", country: "SA", os: "Android 14", plat: "android", s: { home: now } };
+  await ok(setDoc(doc(U(), "usage/abcdefghij12"), u));
+  await ok(setDoc(doc(U(), "usage/abcdefghij12"), { last: now + 1, days: 2, s: { study: now } }, { merge: true }));
+  await no(setDoc(doc(U(), "usage/short"), u));
+  await no(setDoc(doc(U(), "usage/abcdefghij13"), { ...u, name: "Ahmed" }));
+  await no(setDoc(doc(U(), "usage/abcdefghij14"), { ...u, s: "home" }));
+  await no(getDoc(doc(U(), "usage/abcdefghij12"))); await no(getDocs(collection(U(), "usage")));
+  await no(deleteDoc(doc(U(), "usage/abcdefghij12")));
+});

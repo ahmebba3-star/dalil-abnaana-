@@ -268,6 +268,35 @@ service cloud.firestore {
           || request.auth.uid in kid(resource.data.sid).devices);
     }
 
+    /* ---------- رأي المستخدمين وإحصاءات الاستخدام (من غير أي بيانات شخصية) ----------
+       - feedback: رسالة مشكلة أو اقتراح، كتابة بس (محدش يقراها من التطبيق، بتتقري من لوحة Firebase).
+       - usage: ملف واحد لكل جهاز برقم عشوائي، فيه الشاشات اللي اتفتحت وأول مرة اتفتحت، من غير اسم ولا إيميل ولا موقع. */
+    function shortStr(x, n) { return x is string && x.size() <= n; }
+    function validInfo(d) {
+      return shortStr(d.get('v', ''), 20) && shortStr(d.get('lang', ''), 5) && shortStr(d.get('country', ''), 5) && shortStr(d.get('os', ''), 30) && shortStr(d.get('plat', ''), 10);
+    }
+    match /feedback/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['kind', 'msg', 'contact', 'screen', 'at', 'did', 'v', 'lang', 'country', 'os', 'plat'])
+        && request.resource.data.keys().hasAll(['kind', 'msg', 'at'])
+        && request.resource.data.kind in ['problem', 'idea', 'question']
+        && request.resource.data.msg is string && request.resource.data.msg.size() >= 3 && request.resource.data.msg.size() <= 2000
+        && shortStr(request.resource.data.get('contact', ''), 120)
+        && shortStr(request.resource.data.get('screen', ''), 60)
+        && shortStr(request.resource.data.get('did', ''), 40)
+        && request.resource.data.at is number
+        && validInfo(request.resource.data);
+      allow read, update, delete: if false;
+    }
+    match /usage/{did} {
+      allow create, update: if did.size() >= 10 && did.size() <= 40
+        && request.resource.data.keys().hasOnly(['first', 'last', 'days', 'v', 'lang', 'country', 'os', 'plat', 's'])
+        && request.resource.data.first is number && request.resource.data.last is number
+        && request.resource.data.days is number && request.resource.data.days >= 0 && request.resource.data.days <= 100000
+        && request.resource.data.s is map && request.resource.data.s.size() <= 120
+        && validInfo(request.resource.data);
+      allow read, delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
