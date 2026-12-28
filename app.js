@@ -3,6 +3,8 @@
 
   /* ================= Icons ================= */
   const I = {
+    people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.3.3 3.9 1.9 4.5 4.8"/>',
+    grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
     home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     study: '<path d="M2.5 5.5c3-1.3 6.2-1.3 9.5.8 3.3-2.1 6.5-2.1 9.5-.8V19c-3-1.3-6.2-1.3-9.5.8-3.3-2.1-6.5-2.1-9.5-.8z"/><path d="M12 6.3v13.5"/>',
     exams: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M8 7h7M8 11h5"/>',
@@ -648,7 +650,7 @@
       <div class="sheet-actions"><button class="btn ghost" data-close>${t("close")}</button><a class="btn" href="#" data-ext="${OFFICIAL_LINKS.mfa}">${icon("ext")}${t("mfaShort")}</a></div>`);
   }
 
-  const catLabel = (c) => ({ exams: t("catExams"), consular: t("catConsular"), community: t("catCommunity") }[c] || c);
+  const catLabel = (c) => ({ exams: t("catExams"), consular: t("catConsular"), community: t("catCommunity"), family: state.lang === "ar" ? "الزيارات والإقامة" : "Visits & residence" }[c] || c);
   function newsCard(n) {
     return `<button class="news-card" data-act="news" data-id="${esc(n.id)}">
       <div class="news-meta"><span class="tag ${esc(n.cat)}">${esc(catLabel(n.cat))}</span><span>${esc(fmtDate(n.date))}</span></div>
@@ -660,7 +662,7 @@
     return `
       <h2 class="page-title">${t("newsTitle")}</h2>
       ${state.offline ? `<div class="notice">${t("offline")}</div>` : ""}
-      <div class="chips" role="group">${["all", "exams", "consular", "community"].map((c) => `<button class="chip" data-cat="${c}" aria-pressed="${state.newsCat === c}">${c === "all" ? t("catAll") : catLabel(c)}</button>`).join("")}</div>
+      <div class="chips" role="group">${["all", "exams", "consular", "family", "community"].map((c) => `<button class="chip" data-cat="${c}" aria-pressed="${state.newsCat === c}">${c === "all" ? t("catAll") : catLabel(c)}</button>`).join("")}</div>
       ${list.map(newsCard).join("")}
       <p class="disclaimer">${t("newsDisclaimer")}</p>
       ${state.data && state.data.updated ? `<p class="small">${t("updated")}: ${esc(fmtDate(state.data.updated))}</p>` : ""}
@@ -924,7 +926,20 @@
   }
 
   /* ================= Render & routing ================= */
-  const TABS = [["home", "home", "tabHome"], ["study", "study", "tabStudy"], ["exams", "exams", "tabExams"], ["family", "phone", "tabFamily"], ["consular", "consular", "tabConsular"], ["news", "news", "tabNews"], ["tools", "tools", "tabTools"]];
+  // شريط الأقسام: 5 أقسام. «العائلة والإقامة» فيه القنصلية والزيارات وأهلي، و«المزيد» فيه الأخبار والأدوات.
+  const TABS = [["home", "home", "tabHome"], ["study", "study", "tabStudy"], ["exams", "exams", "tabExams"], ["life", "people", "tabLife"], ["more", "grid", "tabMore"]];
+  const GROUPS = { life: ["consular", "visits", "family"], more: ["news", "tools"] };
+  const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].includes(tab)) || tab;
+  const segLabel = (tab) => ({ consular: t("tabConsular"), visits: state.lang === "ar" ? "الزيارات والاستقدام" : "Visits & residence", family: state.lang === "ar" ? t("tabFamily") : "Calls", news: t("tabNews"), tools: t("tabTools") }[tab]);
+  const segIcon = { consular: "consular", visits: "people", family: "phone", news: "news", tools: "tools" };
+  function groupSeg(g) {
+    return `<div class="grp-seg" role="tablist">${GROUPS[g].map((x) => `<button role="tab" data-go="${x}" aria-selected="${state.tab === x}">${icon(segIcon[x])}<span>${esc(segLabel(x))}</span></button>`).join("")}</div>`;
+  }
+  const lastIn = (g) => { const v = store.get("tab:" + g, null); return GROUPS[g].includes(v) ? v : g === "life" ? (state.country === "SA" ? "visits" : "consular") : "news"; };
+  function viewVisits() {
+    if (!window.Visits) return "";
+    return Visits.view({ lang: state.lang, country: state.country, esc, icon, num: (n) => fmtNum(n, 0), fmtDate, newsCard, news: (state.data && state.data.news) || [] });
+  }
   const inStudy = () => !!(Study && state.country && !state.sub && state.tab === "study");
   const view = document.getElementById("view");
   let cdTimer;
@@ -961,7 +976,7 @@
     tabbar.hidden = onboarding || state.sub === "assistant" || studyFull;
     view.classList.toggle("chat-view", state.sub === "assistant");
     view.classList.toggle("st-full", studyFull);
-    tabbar.innerHTML = TABS.map(([id, ic, lbl]) => `<button data-tab="${id}" ${state.tab === id && !state.sub ? 'aria-current="page"' : ""}><span class="pill">${icon(ic)}</span>${t(lbl)}</button>`).join("");
+    tabbar.innerHTML = TABS.map(([id, ic, lbl]) => `<button data-tab="${id}" ${groupOf(state.tab) === id && !state.sub ? 'aria-current="page"' : ""}><span class="pill">${icon(ic)}</span>${t(lbl)}</button>`).join("");
 
     let body;
     if (onboarding) body = viewOnboarding();
@@ -971,7 +986,10 @@
     else if (state.sub === "pdftool") body = window.PdfTool ? PdfTool.view(ptCtx) : "";
     else if (state.sub === "phototool") body = window.PhotoTool ? PhotoTool.view(ptCtx) : "";
     else if (state.sub === "assistant") body = Assistant ? Assistant.view() : "";
-    else body = ({ home: viewHome, study: viewStudy, exams: viewExams, family: viewFamily, consular: viewConsular, news: viewNews, tools: viewTools }[state.tab] || viewHome)();
+    else {
+      body = ({ home: viewHome, study: viewStudy, exams: viewExams, family: viewFamily, consular: viewConsular, visits: viewVisits, news: viewNews, tools: viewTools }[state.tab] || viewHome)();
+      const g = groupOf(state.tab); if (GROUPS[g]) body = groupSeg(g) + body;
+    }
     view.innerHTML = body;
     fixLinks(view);
     if (window.Pulse) { Pulse.update({ lang: state.lang, country: state.country || "" }); if (!(inStudy())) Pulse.seen(onboarding ? "onboarding" : state.sub || state.tab); }
@@ -987,7 +1005,10 @@
     updateAds();
   }
 
-  function go(tab) { state.tab = tab; state.sub = null; closeSheet(); render(); view.scrollTop = 0; }
+  function go(tab) {
+    if (GROUPS[tab]) tab = lastIn(tab);
+    const g = groupOf(tab); if (GROUPS[g]) store.set("tab:" + g, tab);
+    state.tab = tab; state.sub = null; closeSheet(); render(); view.scrollTop = 0; }
 
   /* ================= Family calls ================= */
   let Calls = null;
@@ -1058,7 +1079,7 @@
     if (Study && Study.onClick(e)) return;
     if (Assistant && Assistant.onClick(e)) return;
     if (Calls && Calls.onClick(e)) return;
-    const el = e.target.closest("[data-go],[data-act],[data-lang],[data-theme-set],[data-pick],[data-cat],[data-duacat],[data-duacopy],[data-duashare],[data-rc],[data-rckid],#onbStart");
+    const el = e.target.closest("[data-go],[data-act],[data-vs],[data-vsstep],[data-vsnews],[data-lang],[data-theme-set],[data-pick],[data-cat],[data-duacat],[data-duacopy],[data-duashare],[data-rc],[data-rckid],#onbStart");
     if (!el) return;
     if (el.dataset.go) return go(el.dataset.go);
     if (el.dataset.lang) { state.lang = el.dataset.lang; store.set("lang", state.lang); render(); return; }
@@ -1066,6 +1087,8 @@
     if (el.dataset.pick) { state.pick = el.dataset.pick; render(); return; }
     if (el.id === "onbStart" && state.pick) { state.country = state.pick; store.set("country", state.country); go("home"); return; }
     if (el.dataset.cat) { state.newsCat = el.dataset.cat; render(); return; }
+    if (el.dataset.vsnews) { state.newsCat = "family"; return go("news"); }
+    if ((el.dataset.vs || el.dataset.vsstep) && window.Visits && Visits.click(el)) { const y = view.scrollTop; render(); view.classList.remove("view-enter"); view.scrollTop = y; return; }
     if (el.dataset.rc) { regToggle(el.dataset.rc); return; }
     if (el.dataset.rckid) { regKid = el.dataset.rckid; const y = view.scrollTop; render(); view.scrollTop = y; return; }
     if (el.dataset.duacat) { duaCat = el.dataset.duacat; render(); return; }
@@ -1112,7 +1135,7 @@
     } catch (e) { /* ignore */ }
   }
   // reading pages for parents; never on pages with typing or tools (home, tools, family, assistant, duas, settings)
-  const AD_TABS = ["news", "exams", "consular"];
+  const AD_TABS = ["news", "exams", "consular", "visits"];
   const wantsBanner = () => !!state.country && !sheetOpen && (state.sub ? state.sub === "regguide" : AD_TABS.includes(state.tab) || (inStudy() && Study.wantsBanner()));
   const BANNER_MARGIN = 64 + 12; // --tab-h + a gap, so a tap on the tab bar doesn't hit the ad
   async function updateAds() {

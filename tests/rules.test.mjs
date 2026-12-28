@@ -134,3 +134,14 @@ test("إحصاءات الاستخدام: ملف لكل جهاز، حقول مح�
   await no(getDoc(doc(U(), "usage/abcdefghij12"))); await no(getDocs(collection(U(), "usage")));
   await no(deleteDoc(doc(U(), "usage/abcdefghij12")));
 });
+
+test("ولي الأمر يضيف أبناء لحد سادسة ابتدائي بس، والقدامى من إعدادي يفضلوا شغالين", async () => {
+  const k = (g) => ({ parentUid: "p9", name: "سارة", grade: g, devices: [], createdAt: now });
+  await ok(setDoc(doc(G("p9"), "students/k1"), k("P3")));
+  await ok(setDoc(doc(G("p9"), "students/k2"), k("P6")));
+  await no(setDoc(doc(G("p9"), "students/k3"), k("M1")));
+  await no(setDoc(doc(G("p9"), "students/k4"), k("S2G")));
+  await no(updateDoc(doc(G("p9"), "students/k2"), { grade: "M1" }));
+  await ok(updateDoc(doc(G("p9"), "students/k2"), { grade: "P5" }));
+  await ok(updateDoc(doc(G("p1"), "students/s1"), { name: "اسم جديد" })); // ابن قديم في إعدادي
+});

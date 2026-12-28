@@ -89,10 +89,11 @@ window.DalilStudy = function (ctx) {
       myGrade: "صفي",
       // accounts
       accounts: "الحسابات",
-      parentTitle: "حساب ولي الأمر", parentSub: "اختياري: لو ولي الأمر حابب يتابع المذاكرة والدرجات",
+      parentTitle: "حساب ولي الأمر", parentSub: "لحد سادسة ابتدائي: لو ولي الأمر حابب يتابع المذاكرة والدرجات",
+      parentGrades: "حساب ولي الأمر للأبناء من KG لسادسة ابتدائي. من أولى إعدادي الطالب بيذاكر لوحده من غير حساب ولا كود.",
       studentTitle: "عندي كود ربط", studentSub: "اختياري: كود من ولي أمري",
       soloSwapQ: "تدخل بحساب جوجل؟", soloSwapBody: "ملفك في الأصدقاء والمتصدرين هيتمسح، وتقدر تبدأه من جديد بعد الدخول. دروسك ودرجاتك هتفضل على الموبايل.",
-      parentIntro: "سجّل الدخول بحساب جوجل، وضيف أبناءك وصفوفهم. كل ابن بياخد كود يربط بيه موبايله أو التابلت بتاعه، وإنت تتابع دروسه ودرجاته من حسابك.",
+      parentIntro: "للأبناء من KG لسادسة ابتدائي: سجّل الدخول بحساب جوجل، وضيف أبناءك وصفوفهم. كل ابن بياخد كود يربط بيه موبايله أو التابلت بتاعه، وإنت تتابع دروسه ودرجاته من حسابك. لحد تالتة ابتدائي ولي الأمر هو اللي بيتابع، ومن رابعة لسادسة اختياري. ومن أولى إعدادي الطالب بيذاكر لوحده.",
       p1: "تابع الدروس اللي خلّصها كل ابن",
       p2: "شوف درجاته في كل امتحان ومتوسطه في كل مادة",
       p3: "اعرف المواد اللي محتاج يذاكرها أكتر",
@@ -227,10 +228,11 @@ window.DalilStudy = function (ctx) {
       changeGrade: "Change grade",
       myGrade: "My grade",
       accounts: "Accounts",
-      parentTitle: "Parent account", parentSub: "Optional: for parents who want to follow study and scores",
+      parentTitle: "Parent account", parentSub: "Up to grade 6: for parents who want to follow study and scores",
+      parentGrades: "Parent accounts are for children from KG to primary 6. From prep 1 the student studies alone, with no account or code.",
       studentTitle: "I have a link code", studentSub: "Optional: a code from my parent",
       soloSwapQ: "Sign in with Google?", soloSwapBody: "Your friends and leaderboard profile will be deleted; you can start it again after signing in. Your lessons and scores stay on this phone.",
-      parentIntro: "Sign in with Google and add your children and their grades. Each child gets a code to link their phone or tablet, and you follow their lessons and scores from your account.",
+      parentIntro: "For children from KG to primary 6: sign in with Google and add your children and their grades. Each child gets a code to link their phone or tablet, and you follow their lessons and scores from your account. Up to primary 3 the parent follows along; from primary 4 to 6 it's optional. From prep 1 the student studies alone.",
       p1: "See which lessons each child has finished",
       p2: "See every exam score and the average per subject",
       p3: "Find the subjects that need more study",
@@ -921,7 +923,7 @@ window.DalilStudy = function (ctx) {
     const isStudent = profile && profile.mode === "student" && !profile.unlinked;
     const rows = [];
     rows.push(`<button class="row" data-st="parent"><span class="ic">${ic("family")}</span><span class="grow"><span class="t">${s("parentTitle")}</span><span class="s">${u ? esc(s("signedInAs") + " " + (u.name || "")) : s("parentSub")}</span></span><span class="end">${icon("chev", "flip")}</span></button>`);
-    if (!isStudent && !u) rows.push(`<button class="row" data-st="studentLink"><span class="ic">${ic("link")}</span><span class="grow"><span class="t">${s("studentTitle")}</span><span class="s">${s("studentSub")}</span></span><span class="end">${icon("chev", "flip")}</span></button>`);
+    if (!isStudent && !u && !soloGradeOk(profile && profile.grade)) rows.push(`<button class="row" data-st="studentLink"><span class="ic">${ic("link")}</span><span class="grow"><span class="t">${s("studentTitle")}</span><span class="s">${s("studentSub")}</span></span><span class="end">${icon("chev", "flip")}</span></button>`);
     return rows.join("");
   }
 
@@ -1723,13 +1725,16 @@ window.DalilStudy = function (ctx) {
     catch (e) { return new Date(ts).toLocaleString(); }
   }
 
+  // ولي الأمر بيضيف أبناء لحد سادسة ابتدائي بس؛ من أولى إعدادي الطالب بيذاكر لوحده
+  const parentGradeOk = (g) => !soloGradeOk(g);
   function gradeOptions(sel) {
-    return (catalog.grades || DEFAULT_CATALOG.grades).map((g) => `<option value="${esc(g.id)}" ${g.id === sel ? "selected" : ""}>${esc(N(g))}</option>`).join("");
+    const all = (catalog.grades || DEFAULT_CATALOG.grades).filter((g) => parentGradeOk(g.id) || g.id === sel);
+    return all.map((g) => `<option value="${esc(g.id)}" ${g.id === sel ? "selected" : ""}>${esc(N(g))}</option>`).join("");
   }
   function kidSheet(k) {
     openSheet(`<h3>${k ? s("editKid") : s("addKid")}</h3>
       <div class="field"><label for="kName">${s("kidName")}</label><input id="kName" class="input" maxlength="40" autocomplete="off" value="${esc(k ? k.name : "")}"></div>
-      <div class="field"><label for="kGrade">${s("kidGrade")}</label><select id="kGrade" class="input">${gradeOptions(k ? k.grade : "M1")}</select></div>
+      <div class="field"><label for="kGrade">${s("kidGrade")}</label><select id="kGrade" class="input">${gradeOptions(k ? k.grade : "P4")}</select><p class="small" style="margin:6px 0 0">${s("parentGrades")}</p></div>
       <div class="sheet-actions"><button class="btn ghost" data-close>${s("cancel")}</button><button class="btn" id="kSave">${s("save")}</button></div>`,
       (root) => {
         const btn = root.querySelector("#kSave");
