@@ -1001,7 +1001,7 @@ window.DalilStudy = function (ctx) {
     const pastN = (sub.sets || []).filter((x) => x.kind === "past" && (x.term || 1) === t && ((x.q || []).length || x.pdf)).length;
     const books = termBooks(sub, t);
     const bookN = books.filter((b) => b.url).length, bookMine = books.some((b, i) => myBook(r.g, sub.id, t, i));
-    const revN = (sub.sets || []).filter((x) => x.kind !== "past" && (x.term || 1) === t && (x.q || []).length).length;
+    const revN = (sub.sets || []).filter((x) => x.kind !== "past" && x.kind !== "bank" && (x.term || 1) === t && (x.q || []).length).length;
     const tile = (act, icn, title, sub2, extra) => `<button class="st-big" data-st="${act}" data-g="${esc(r.g)}" data-s="${esc(sub.id)}"${extra || ""}>
       <span class="ic">${ic(icn)}</span><b>${title}</b><small>${sub2}</small></button>`;
     const recent = P_().results.filter((x) => x.g === r.g && x.s === sub.id).slice(-3).reverse();
@@ -1056,8 +1056,8 @@ window.DalilStudy = function (ctx) {
     const units = (sub.units || []).map((x, i) => ({ x, i })).filter(({ x }) => (x.term || 1) === t);
     return `<h2 class="page-title">📚 ${ar() ? "بنك الأسئلة" : "Question bank"}: ${esc(N(sub))}</h2>
       <p class="lead">${ar() ? `${num(all.length)} سؤال محلول في الترم ده. اختار النوع والوحدة، وحل 20 سؤال عشوائي، أو امتحان كامل فيه كل الأنواع.` : `${all.length} solved questions this term. Pick a type and unit, then practise 20 random questions or a full mixed exam.`}</p>
-      <div class="chips" role="group">${QTYPES.map(([k, a, e]) => cnt(k) ? `<button class="chip" data-st="bank" data-g="${esc(r.g)}" data-s="${esc(r.s)}" data-f="${k}" data-u="${u}" aria-pressed="${f === k}">${ar() ? a : e} <small>${num(cnt(k))}</small></button>` : "").join("")}</div>
-      ${units.length > 1 ? `<div class="chips" role="group" style="margin-top:6px"><button class="chip" data-st="bank" data-g="${esc(r.g)}" data-s="${esc(r.s)}" data-f="${f}" data-u="-1" aria-pressed="${u < 0}">${ar() ? "كل الوحدات" : "All units"}</button>${units.map(({ x, i }) => `<button class="chip" data-st="bank" data-g="${esc(r.g)}" data-s="${esc(r.s)}" data-f="${f}" data-u="${i}" aria-pressed="${u === i}">${esc((N(x) || "").replace(/:.*$/, ""))}</button>`).join("")}</div>` : ""}
+      <div class="chips st-wrapchips" role="group">${QTYPES.map(([k, a, e]) => cnt(k) ? `<button class="chip" data-st="bank" data-g="${esc(r.g)}" data-s="${esc(r.s)}" data-f="${k}" data-u="${u}" aria-pressed="${f === k}">${ar() ? a : e} <small>${num(cnt(k))}</small></button>` : "").join("")}</div>
+      ${units.length > 1 ? `<div class="chips st-wrapchips" role="group" style="margin-top:6px"><button class="chip" data-st="bank" data-g="${esc(r.g)}" data-s="${esc(r.s)}" data-f="${f}" data-u="-1" aria-pressed="${u < 0}">${ar() ? "كل الوحدات" : "All units"}</button>${units.map(({ x, i }) => `<button class="chip" data-st="bank" data-g="${esc(r.g)}" data-s="${esc(r.s)}" data-f="${f}" data-u="${i}" aria-pressed="${u === i}">${esc((N(x) || "").replace(/:.*$/, ""))}</button>`).join("")}</div>` : ""}
       <div class="st-bankgo">
         <button class="btn block" data-st="bankGo" data-g="${esc(r.g)}" data-s="${esc(r.s)}" data-f="${f}" data-u="${u}" ${list.length ? "" : "disabled"}>${ic("play")}${ar() ? `حل ${num(Math.min(20, list.length))} سؤال` : `Practise ${Math.min(20, list.length)}`}</button>
         <button class="btn ghost block" data-st="bankMix" data-g="${esc(r.g)}" data-s="${esc(r.s)}" ${all.length >= 8 ? "" : "disabled"}>${ic("timer")}${ar() ? "امتحان شامل (كل الأنواع)" : "Mixed exam (all types)"}</button>

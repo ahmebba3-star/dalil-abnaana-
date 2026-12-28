@@ -1332,3 +1332,4 @@ button.rf-tgo { cursor: pointer; }
 .ix-sl input { width: 100%; accent-color: var(--faience); }
 .ix-res { margin-top: 10px; padding: 12px 14px; border-radius: var(--radius); background: var(--faience-soft); line-height: 1.8; }
 .ix-lab .seg { margin: 6px 0; }
+.st-wrapchips { flex-wrap: wrap; overflow: visible; }
