@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "exams": [
     {
       "id": "t1-2027",
@@ -31,13 +31,25 @@
   ],
   "news": [
     {
+      "id": "n66",
+      "date": "2026-12-29",
+      "cat": "exams",
+      "title_ar": "⏰ بكرة الأربع 30 ديسمبر آخر يوم تسجيل في امتحانات «أبناؤنا في الخارج» 2026/2027.. الوزارة أكدت الميعاد",
+      "title_en": "⏰ Tomorrow, Wednesday 30 December, is the last day to register for the 2026/2027 «Our Children Abroad» exams.. the ministry confirmed the date",
+      "body_ar": "وزارة التربية والتعليم حددت الأربع 30 ديسمبر 2026 آخر ميعاد للتقديم لامتحانات «أبناؤنا في الخارج» للعام الدراسي 2026/2027، ولحد دلوقتي مفيش أي إعلان عن مد التسجيل. لو لسه ما سجّلتش ولادك، ادخل النهارده على المنصة الرسمية sabroad.emis.gov.eg، ادفع الرسوم (150 دولار للطالب) وكمّل الاستمارة وارفع المستندات، وما تستناش آخر لحظة عشان زحمة المنصة.\nالمواعيد: الترم الأول يبدأ السبت 9 يناير 2027، والترم التاني السبت 22 مايو 2027، والدور التاني السبت 17 يوليو 2027، والجداول التفصيلية لكل صف هتنزل على المنصة.\nوافتكر: الامتحان لازم يتعمل من برا مصر، ولو اتثبت إن الطالب امتحن من جوه مصر النتيجة بتتلغي.",
+      "body_en": "The Ministry of Education has set Wednesday 30 December 2026 as the last day to apply for the «Our Children Abroad» exams for the 2026/2027 school year, and so far no extension has been announced. If you haven't registered your children yet, go today to the official platform sabroad.emis.gov.eg, pay the fee ($150 per student), complete the form and upload the documents, and don't wait until the last moment because the platform gets busy.\nDates: the first term starts Saturday 9 January 2027, the second term Saturday 22 May 2027, and the second round Saturday 17 July 2027; detailed timetables for each grade will be posted on the platform.\nRemember: the exam must be taken from outside Egypt; if it is proven the student sat it from inside Egypt, the result is cancelled.",
+      "source": "اليوم السابع نقلًا عن وزارة التربية والتعليم",
+      "url": "https://www.youm7.com/story/2026/12/29/%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%AA%D8%AD%D8%AF%D8%AF-30-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%A2%D8%AE%D8%B1-%D9%85%D9%88%D8%B9%D8%AF-%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%85-%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A3%D8%A8%D9%86%D8%A7%D8%A4%D9%86%D8%A7/7671652",
+      "push": true
+    },
+    {
       "id": "n63",
       "date": "2026-12-28",
       "cat": "exams",
-      "title_ar": "⚠️ تنبيه هام: لو ابنك امتحن «أبناؤنا في الخارج» من جوه مصر، النتيجة بتتلغي.. وآخر يوم تسجيل غالبًا الأربع 30 ديسمبر",
-      "title_en": "⚠️ Important: if your child takes the «Our Children Abroad» exam from inside Egypt, the result is cancelled.. and registration likely closes Wednesday 30 December",
-      "body_ar": "كتيب «إجراءات وشروط التقدم لامتحانات أبناؤنا في الخارج 2026/2027» الرسمي (صفحة 18، تنبيهات وأحكام عامة، بند 10) بيقول: «تعقد امتحانات أبناؤنا في الخارج للطلاب المقيمين خارج البلاد، وفي حال ثبوت أداء الطالب هذه الامتحانات من داخل جمهورية مصر العربية يتم صرف النظر عن نتيجة هذا الامتحان ولا يعتد به».\nيعني:\n• امتحان الطالب بيتلغي لو اتثبت إنه امتحن من مصر.\n• الإدارات التعليمية في مصر بتراجع تأشيرات خروج ودخول الطالب من وإلى مصر قبل ما تقبل إلحاقه كطالب عائد.\n• البند ده بيتكتب في إخطار الطالب والمستخرج الرسمي.\nكمان صفحات إدارة الامتحانات بتنبّه إن آخر ميعاد للتسجيل على المنصة هو الأربع 30 ديسمبر 2026. الميعاد ده لسه ما نزلش في خبر رسمي على المنصة، فلو لسه ما سجّلتش، سجّل بدري وما تستناش آخر يوم.",
-      "body_en": "The official booklet «Procedures and Conditions for the Our Children Abroad Exams 2026/2027» (page 18, General Notes and Provisions, clause 10) says: «The Our Children Abroad exams are held for students residing outside the country; if it is proven that the student took these exams from inside the Arab Republic of Egypt, the result of this exam is disregarded and not recognised».\nThis means:\n• The student's exam is cancelled if it is proven they sat it from Egypt.\n• Education directorates in Egypt review the student's exit and entry visas to and from Egypt before accepting them as a returning student.\n• This clause is written on the student's notice and the official certificate.\nExam administration pages also warn that the last day to register on the platform is Wednesday 30 December 2026. That date has not yet appeared in an official news post on the platform, so if you haven't registered, do it early and don't wait for the last day.",
+      "title_ar": "⚠️ تنبيه هام: لو ابنك امتحن «أبناؤنا في الخارج» من جوه مصر، النتيجة بتتلغي.. وآخر يوم تسجيل الأربع 30 ديسمبر",
+      "title_en": "⚠️ Important: if your child takes the «Our Children Abroad» exam from inside Egypt, the result is cancelled.. and registration closes Wednesday 30 December",
+      "body_ar": "كتيب «إجراءات وشروط التقدم لامتحانات أبناؤنا في الخارج 2026/2027» الرسمي (صفحة 18، تنبيهات وأحكام عامة، بند 10) بيقول: «تعقد امتحانات أبناؤنا في الخارج للطلاب المقيمين خارج البلاد، وفي حال ثبوت أداء الطالب هذه الامتحانات من داخل جمهورية مصر العربية يتم صرف النظر عن نتيجة هذا الامتحان ولا يعتد به».\nيعني:\n• امتحان الطالب بيتلغي لو اتثبت إنه امتحن من مصر.\n• الإدارات التعليمية في مصر بتراجع تأشيرات خروج ودخول الطالب من وإلى مصر قبل ما تقبل إلحاقه كطالب عائد.\n• البند ده بيتكتب في إخطار الطالب والمستخرج الرسمي.\nكمان صفحات إدارة الامتحانات بتنبّه إن آخر ميعاد للتسجيل على المنصة هو الأربع 30 ديسمبر 2026. وزارة التربية والتعليم أكدت الميعاد ده يوم 29 ديسمبر (شوف الخبر الأحدث)، فلو لسه ما سجّلتش، سجّل النهارده.",
+      "body_en": "The official booklet «Procedures and Conditions for the Our Children Abroad Exams 2026/2027» (page 18, General Notes and Provisions, clause 10) says: «The Our Children Abroad exams are held for students residing outside the country; if it is proven that the student took these exams from inside the Arab Republic of Egypt, the result of this exam is disregarded and not recognised».\nThis means:\n• The student's exam is cancelled if it is proven they sat it from Egypt.\n• Education directorates in Egypt review the student's exit and entry visas to and from Egypt before accepting them as a returning student.\n• This clause is written on the student's notice and the official certificate.\nExam administration pages also warn that the last day to register on the platform is Wednesday 30 December 2026. The Ministry of Education confirmed this date on 29 December (see the newer item), so if you haven't registered, do it today.",
       "source": "المنصة الرسمية لأبنائنا في الخارج (كتيب التعليمات)",
       "url": "https://sabroad.emis.gov.eg/News/Post/129"
     },
@@ -51,6 +63,17 @@
       "body_en": "Kuwait's Public Authority for Manpower announced that from 1 January 2027, anyone leaving for good and cancelling their work permit files a 'final travel cancellation' request electronically on the Authority's automated systems, instead of through the labour-complaint route, under Circular No. 22 of 2026. The employer is notified electronically as soon as the request is filed, and the worker is told in advance how long approval will take (Al-Masry in the Gulf reports 30 days from the employer's notification). The period drops to 7 days in cases such as the employer's file being suspended over unpaid wages, the worker's residence having expired, or an absconding report filed against the worker. After approval, departure procedures are completed with the Interior Ministry. Important: filing or approval does not mean you waive your rights or confirm receipt of your dues and end-of-service benefits.",
       "source": "كويت نيوز / المصري في الخليج",
       "url": "https://kuwaitnews.com/141638/"
+    },
+    {
+      "id": "n65",
+      "date": "2026-12-26",
+      "cat": "community",
+      "title_ar": "✈️ نازل مصر؟ كارت الجوازات الورقي (كارت الوصول والمغادرة) اتلغى للمصريين في 13 مطار دولي",
+      "title_en": "✈️ Heading to Egypt? The paper passport (arrival/departure) card has been scrapped for Egyptians at 13 international airports",
+      "body_ar": "وزارة الطيران المدني أعلنت إلغاء كارت الجوازات الورقي للمسافرين المصريين في إجراءات السفر والوصول، من 26 ديسمبر 2026، في 13 مطار دولي: شرم الشيخ، الغردقة، سفنكس، برج العرب (الإسكندرية)، مرسى مطروح، العلمين الجديدة، بورسعيد، طابا، أسيوط، سوهاج، الأقصر، أسوان، ومرسى علم. ده بعد ما الإلغاء بدأ قبل كده في مطار القاهرة الدولي. يعني لو نازل إجازة أو راجع لشغلك برا من المطارات دي، مش محتاج تملا الكارت الورقي، وبتعدّي الجوازات بالباسبور بس. أما المسافرين الأجانب فالإلغاء هيتطبق عليهم بالتدريج في مرحلة جاية.",
+      "body_en": "The Ministry of Civil Aviation announced that, from 26 December 2026, the paper passport card is scrapped for Egyptian travellers on departure and arrival at 13 international airports: Sharm El-Sheikh, Hurghada, Sphinx, Borg El Arab (Alexandria), Marsa Matrouh, New Alamein, Port Said, Taba, Assiut, Sohag, Luxor, Aswan and Marsa Alam. This follows the earlier removal of the card at Cairo International Airport. So if you are flying home on holiday or back to your job abroad through these airports, you don't need to fill in the paper card and pass immigration with your passport only. For foreign travellers the change will be applied gradually in a later phase.",
+      "source": "صدى البلد نقلًا عن وزارة الطيران المدني",
+      "url": "https://www.elbalad.news/7235275"
     },
     {
       "id": "n62",
