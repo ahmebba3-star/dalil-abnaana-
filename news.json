@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "exams": [
     {
       "id": "t1-2027",
@@ -294,6 +294,17 @@
       "body_en": "About two weeks remain in the grace period for correcting work permits, which the Saudi Ministry of Human Resources extended in mid-year until 31 December 2026. It covers two groups of expatriate workers: (1) those whose work permit expired more than 12 months ago, and (2) those who were not issued a work permit within 6 months of joining their establishment. The ministry urged employers and workers to renew or issue permits before the period ends, and said those who do not correct their status will face the legal procedures. Check the status of your work permit, and if it has expired or was never issued, contact your employer now rather than waiting for the last day. As of 15 December 2026 we found no official announcement of a further extension.",
       "source": "وزارة الموارد البشرية السعودية / Saudi Gazette",
       "url": "https://www.hrsd.gov.sa/en/media-center/news/%D8%AA%D9%85%D8%AF%D8%AF-%D9%85%D9%87%D9%84%D8%A9-%D8%AA%D8%B5%D8%AD%D9%8A%D8%AD-%D8%A3%D9%88%D8%B6%D8%A7%D8%B9-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84"
+    },
+    {
+      "id": "n67",
+      "date": "2026-12-11",
+      "cat": "community",
+      "title_ar": "🛂 مراتك أو ولادك معاهم جواز أجنبي ونازلين مصر؟ من 1 يناير 2027 رسم جديد 15 دولار على كل تأشيرة دخول أو ترانزيت",
+      "title_en": "🛂 Foreign-passport spouse or children visiting Egypt? From 1 January 2027 a new $15 fee applies to every entry or transit visa",
+      "body_ar": "بقرار رئيس الوزراء رقم 2553 لسنة 2026 (المنشور في الجريدة الرسمية)، هيتضاف رسم إداري موحد 15 دولار على كل تأشيرة دخول أو ترانزيت لمصر، سواء اتطلعت في المطار أو من السفارات والقنصليات برا، وده بيبدأ من 1 يناير 2027. حسب منشورات غرفة شركات السياحة، التأشيرة السفرة الواحدة هتوصل 33 دولار، وفيه رسم خدمة 6 دولار للفرد على تأشيرة الوصول. ده بيخص أفراد العيلة اللي داخلين بجواز سفر أجنبي بس (زوجة أجنبية أو أولاد بيسافروا بجواز البلد اللي اتولدوا فيه)، أما اللي داخل بجواز مصري أو بطاقة رقم قومي فمش محتاج تأشيرة. نصيحة: لو ولادك مصريين ومعاهم جواز تاني، طلّعلهم جواز سفر مصري من القنصلية عشان يدخلوا بيه من غير تأشيرة.",
+      "body_en": "Under Prime Minister's Decree No. 2553 of 2026 (published in the Official Gazette), a unified $15 administrative fee will be added to every entry or transit visa for Egypt, whether issued on arrival or by Egyptian embassies and consulates abroad, starting 1 January 2027. According to circulars of the Chamber of Tourism Companies, a single-entry visa will total $33, with an extra $6 per-person service fee on visas on arrival. This only concerns family members entering on a foreign passport (a foreign spouse, or children travelling on the passport of their country of birth); anyone entering with an Egyptian passport or national ID does not need a visa. Tip: if your children are Egyptian and hold another passport, get them an Egyptian passport from the consulate so they can enter on it without a visa.",
+      "source": "الخليج / Egypt Independent",
+      "url": "https://www.alkhaleej.ae/2026-12-11/منوعات/محطات/تعديلات-على-تأشيرة-دخول-مصر-بدءا-من-يناير-2027-قيمة-الرسوم-الجديدة"
     },
     {
       "id": "n36",
