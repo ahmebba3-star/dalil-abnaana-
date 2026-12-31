@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "exams": [
     {
       "id": "t1-2027",
@@ -41,6 +41,17 @@
       "source": "وزارة التربية والتعليم – الإدارة المركزية للامتحانات",
       "url": "https://sabroad.emis.gov.eg",
       "push": true
+    },
+    {
+      "id": "n75",
+      "date": "2026-12-31",
+      "cat": "community",
+      "title_ar": "📱 تنظيم الاتصالات: تطبيقات البنوك المصرية من برا بقت ببلاش على الخط المصري أو الـeSIM.. من غير رسوم تجوال ومن غير ما تاكل من باقتك",
+      "title_en": "📱 NTRA: Egyptian bank apps from abroad are now free on an Egyptian SIM or eSIM, with no roaming charges and no use of your data bundle",
+      "body_ar": "المتحدث الرسمي لجهاز تنظيم الاتصالات م. محمد إبراهيم قال مساء الخميس 31 ديسمبر 2026 إن المصريين المقيمين برا يقدروا يستخدموا تطبيقات البنوك المصرية مجانًا من أي دولة، من غير رسوم تجوال ومن غير ما يتخصم من باقة الإنترنت، طالما شغالين بخط مصري أو شريحة eSIM مصرية. ده بعد ما بعض البنوك بقت تشترط خط مصري عشان التطبيق يشتغل من برا، لحماية الحسابات من الهجمات الإلكترونية، وأكد إن مفيش أي عميل أو بنك اتخترق.\n\nإزاي تطلع eSIM وانت برا: من تطبيق أي شركة من شركات المحمول الأربعة، تدخل بيانات الرقم القومي وتاخد صورة بالكاميرا للتحقق من هويتك على منظومة «الهوية الرقمية»، والشريحة بتتفعّل على موبايلك على طول.\n\nكمان نفى الشائعات: موبايلات المصريين اللي برا مش عليها ضرايب ولا جمارك ومش هتتقفل سواء شغالة بخط مصري أو أجنبي. أما الموبايل اللي جاي من برا ومحتاج يتسدد رسومه في مصر، تقدر تعرف المطلوب من تطبيق «تليفوني» وليك مهلة 4 شهور للسداد، كاش أو بالتقسيط على سنة أو سنتين من شركات التمويل الاستهلاكي اللي على التطبيق.\n\nملحوظة: التصريح مقالش ميعاد انتهاء للإعفاء، ولسه تفاصيل كل شركة وبنك ممكن تختلف، فاتأكد من تطبيق شركة المحمول بتاعتك.",
+      "body_en": "NTRA spokesperson Eng. Mohamed Ibrahim said on the evening of Thursday 31 December 2026 that Egyptians living abroad can use Egyptian bank apps for free from any country, with no roaming charges and without using their internet bundle, as long as they use an Egyptian SIM or Egyptian eSIM. This follows some banks requiring an Egyptian SIM for their apps to work abroad, to protect accounts from cyberattacks; he stressed that no customer or bank has been breached.\n\nHow to get an eSIM from abroad: through the app of any of the four mobile operators, enter your national ID details and take a camera photo to verify your identity on the «Digital Identity» system; the SIM is activated on your phone immediately.\n\nHe also denied rumours: phones of Egyptians abroad are not subject to taxes or customs and will not be blocked, whether used with an Egyptian or a foreign SIM. For phones brought in from abroad whose fees must be paid in Egypt, you can check the amount in the «Telephony» app and you have a 4-month grace period to pay, in full or in instalments over one or two years through consumer-finance companies on the app.\n\nNote: the statement gave no end date for the exemption, and details may differ by operator and bank, so check your mobile operator's app.",
+      "source": "مصراوي / الشروق – تصريحات المتحدث الرسمي لجهاز تنظيم الاتصالات",
+      "url": "https://www.masrawy.com/news/news_egypt/details/2026/12/31/3102184/%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D9%85%D9%87%D9%84%D8%A9-4-%D8%A3%D8%B4%D9%87%D8%B1-%D9%88%D8%AA%D9%82%D8%B3%D9%8A%D8%B7-%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D8%A9-%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%87%D9%88%D8%A7%D8%AA%D9%81-%D8%A7%D9%84%D9%88%D8%A7%D8%B1%D8%AF%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC"
     },
     {
       "id": "n73",
