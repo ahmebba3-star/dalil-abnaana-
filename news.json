@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "exams": [
     {
       "id": "t1-2027",
@@ -31,6 +31,17 @@
   ],
   "news": [
     {
+      "id": "n68",
+      "date": "2026-12-30",
+      "cat": "community",
+      "title_ar": "🏦 تطبيق البنك مش شغال معاك برا مصر؟ البنوك الكبيرة بقت بتشترط خط مصري عليه تجوال.. والأهلي وبنك مصر وCIB اتفقوا مع شركات المحمول إن التطبيق يشتغل على التجوال من غير مصاريف في فترة الأعياد",
+      "title_en": "🏦 Bank app not working abroad? Major Egyptian banks now require an Egyptian SIM on roaming.. NBE, Banque Misr and CIB agreed with mobile operators to waive roaming charges for their apps over the holidays",
+      "body_ar": "من مساء 28 ديسمبر 2026 بنك مصر، وبعده البنك الأهلي وبنوك تانية، بقوا بيسمحوا باستخدام تطبيقات البنك من برا مصر بس من خلال خط موبايل مصري شغال عليه تجوال دولي، يعني الواي فاي أو الخط الأجنبي مش هيشغّلوا التطبيق. البنوك بتقول إن ده لحماية الحسابات من الاحتيال والهجمات الإلكترونية، والحسابات مش متجمدة والتحويلات اللي جاية من برا شغالة عادي. رئيس البنك الأهلي متوقع إن الإجراء يفضل من أسبوعين لـ3 أسابيع. وعشان يخففوا التكلفة: من 31 ديسمبر ولفترة الأعياد، «الأهلي موبايل» بيشتغل على تجوال أورنج وفودافون من غير مصاريف تجوال إضافية، وأورنج كمان بتتيح تطبيقات بنك مصر وCIB، واتصالات مصر بتتيح تطبيق «BM Online» لبنك مصر. الإعفاء ده على استخدام تطبيقات البنوك بس، مش على باقي الإنترنت. جهاز تنظيم الاتصالات كمان بيدرس إن المصريين برا يقدروا يطلعوا شريحة eSIM مصرية من غير ما ينزلوا مصر، بس لسه مفيش موعد.",
+      "body_en": "From the evening of 28 December 2026, Banque Misr, followed by the National Bank of Egypt and other banks, only allow their banking apps to be used from abroad through an Egyptian mobile line with international roaming active, so Wi-Fi or a foreign SIM will not work. The banks say this protects accounts from fraud and cyberattacks; accounts are not frozen and incoming transfers from abroad continue normally. NBE's CEO expects the measure to last two to three weeks. To ease the cost, from 31 December and over the holiday period, the «Al Ahly Mobile» app works on Orange and Vodafone roaming with no extra roaming charges; Orange also covers the Banque Misr and CIB apps, and Etisalat Misr covers Banque Misr's «BM Online» app. The waiver covers the banking apps only, not other internet use. The telecom regulator (NTRA) is also studying letting Egyptians abroad get an Egyptian eSIM without travelling to Egypt, but no date has been set.",
+      "source": "العربية / القاهرة 24 / العين الإخبارية",
+      "url": "https://www.alarabiya.net/aswaq/egypt-economy/2026/12/30/%D8%AE%D9%84%D8%A7%D9%84-%D8%B9%D8%B7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B9%D9%8A%D8%A7%D8%AF-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AA%D8%AA%D9%8A%D8%AD-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-3-%D8%A8%D9%86%D9%88%D9%83-%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D9%85%D8%AC%D8%A7%D9%86%D8%A7-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC"
+    },
+    {
       "id": "n66",
       "date": "2026-12-29",
       "cat": "exams",
@@ -41,6 +52,17 @@
       "source": "اليوم السابع نقلًا عن وزارة التربية والتعليم",
       "url": "https://www.youm7.com/story/2026/12/29/%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%AA%D8%AD%D8%AF%D8%AF-30-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%A2%D8%AE%D8%B1-%D9%85%D9%88%D8%B9%D8%AF-%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%85-%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A3%D8%A8%D9%86%D8%A7%D8%A4%D9%86%D8%A7/7671652",
       "push": true
+    },
+    {
+      "id": "n69",
+      "date": "2026-12-29",
+      "cat": "exams",
+      "title_ar": "📅 جدول امتحانات الشهادة الإعدادية (الترم الأول) في مدارس المسار المصري بجدة والرياض والدوحة نزل: من 16 لـ21 يناير 2027",
+      "title_en": "📅 First-term Preparatory Certificate exam timetable for Egyptian-track schools in Jeddah, Riyadh and Doha released: 16–21 January 2027",
+      "body_ar": "وزارة التربية والتعليم أعلنت على صفحتها الرسمية جدول امتحانات الفصل الدراسي الأول للشهادة الإعدادية (تالتة إعدادي) في مدارس المسار المصري المرخّص لها بتدريس المنهج المصري في جدة والرياض والدوحة. الامتحانات من السبت 16 يناير لحد الخميس 21 يناير 2027، ومفيش امتحانات يوم 19 يناير عشان إجازة عيد الغطاس. الجدول ده لطلاب المدارس دي بس. أما طلاب «أبناؤنا في الخارج» (من رابعة ابتدائي لتانية ثانوي) فامتحاناتهم الإلكترونية بتبدأ 9 يناير 2027، وتفاصيل كل مادة بتنزل على المنصة الرسمية sabroad.emis.gov.eg.",
+      "body_en": "The Ministry of Education announced on its official page the first-term Preparatory Certificate (Grade 9) exam timetable for Egyptian-track schools licensed to teach the Egyptian curriculum in Jeddah, Riyadh and Doha. Exams run from Saturday 16 to Thursday 21 January 2027, with no exam on 19 January for the Epiphany holiday. This timetable is only for students of those schools. «Our Children Abroad» students (Grade 4 to Grade 11) start their online exams on 9 January 2027, and per-subject details are published on the official platform sabroad.emis.gov.eg.",
+      "source": "القاهرة 24 / كشكول (عن وزارة التربية والتعليم)",
+      "url": "https://www.cairo24.com/2556114"
     },
     {
       "id": "n63",
