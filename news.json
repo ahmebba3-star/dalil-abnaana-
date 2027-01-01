@@ -31,6 +31,17 @@
   ],
   "news": [
     {
+      "id": "n81",
+      "date": "2027-01-01",
+      "cat": "consular",
+      "title_ar": "🇲🇹 للمصريين في مالطا: طلب بدل فاقد أو تالف لجواز السفر بقى أونلاين بس على تطبيق «مصري بالخارج».. والسفارة وقفت استلام الطلبات الأولية يدوي",
+      "title_en": "🇲🇹 For Egyptians in Malta: applications to replace a lost or damaged passport are now online only via the «Masry Bel Kharig» app — the embassy has stopped accepting initial applications in person",
+      "body_ar": "السفارة المصرية في مالطا أعلنت إطلاق منصة الخدمات القنصلية التفاعلية عن طريق تطبيق «مصري بالخارج» بشكل تجريبي. أول خدمة متاحة: طلب الموافقة على استخراج جواز سفر بدل فاقد أو تالف كليًا، بترفع المستندات وتكمل الطلب من التطبيق. بعد الموافقة هيوصلك إشعار على التطبيق، وساعتها تروح السفارة بنفسك عشان تكمل إجراءات إصدار الجواز. السفارة قالت إن تقديم الطلبات الأولية دي بالحضور الشخصي اتوقف تمامًا، وإن خدمات تانية هتتضاف بعدين ويتعلن عنها.",
+      "body_en": "The Egyptian Embassy in Malta announced the pilot launch of its interactive consular services platform through the «Masry Bel Kharig» (Egyptian Abroad) app. The first service available is applying for approval to issue a replacement for a lost or totally damaged passport: you upload the documents and complete the application in the app. After approval you receive a notification in the app, and then go to the embassy in person to complete the passport issuance. The embassy said in-person submission of these initial applications has stopped entirely, and that more services will be added later and announced.",
+      "source": "الوفد / السفارة المصرية في مالطا",
+      "url": "https://www.alwafd.news/6038076"
+    },
+    {
       "id": "n79",
       "date": "2027-01-01",
       "cat": "consular",
