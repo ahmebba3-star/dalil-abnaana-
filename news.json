@@ -31,6 +31,17 @@
   ],
   "news": [
     {
+      "id": "n78",
+      "date": "2027-01-01",
+      "cat": "community",
+      "title_ar": "🏛️ شرط الخط المصري لتطبيقات البنوك وصل البرلمان: نواب قدموا طلبات إحاطة بيطالبوا بمراجعته أو تأجيله.. لسه طلبات مش قرار",
+      "title_en": "🏛️ The Egyptian-SIM requirement for bank apps reaches parliament: MPs file briefing requests asking for it to be reviewed or postponed — requests, not a decision",
+      "body_ar": "بعد ما البنك الأهلي وبنك مصر وCIB بقوا بيشترطوا خط مصري عليه تجوال عشان التطبيق يشتغل من برا، أكتر من نائب قدّم طلب إحاطة: النائبة نجوى الألفي (29 ديسمبر 2026) لرئيس الوزراء ومحافظ البنك المركزي ووزير الاتصالات، وطالبت ببدائل تحقق مجانية وآمنة وبيان توضيحي عاجل. والنائبة د. راوية مختار (1 يناير 2027) طالبت بمراجعة الشروط وتعليقها لحد ما تتوفر بدائل آمنة ومناسبة التكلفة، مع فترة انتقالية، وسألت مين هيتحمل غرامات التأخير لو حد ماقدرش يدفع من التطبيق. النائبة د. عبير عطا الله (نائبة عن المصريين بالخارج) قالت إن الإجراء هدفه حماية الحسابات من الاختراق والاحتيال، وطالبت بتوضيح الخدمات اللي عليها القيد ومدته. البنوك نفسها قالت إن الإجراء «تحت المراجعة المستمرة». المهم: لحد دلوقتي مفيش أي تغيير رسمي، والحل المتاح هو خط أو eSIM مصري، واستخدام تطبيقات البنوك عليه ببلاش من غير رسوم تجوال حسب جهاز تنظيم الاتصالات (شوف الخبر اللي قبل كده).",
+      "body_en": "After the National Bank of Egypt, Banque Misr and CIB began requiring an Egyptian SIM with roaming for their apps to work abroad, several MPs filed briefing requests: MP Nagwa El-Alfy (29 December 2026), addressed to the Prime Minister, the Central Bank governor and the ICT minister, asking for free and secure alternative verification methods and an urgent clarifying statement; and MP Dr. Rawya Mokhtar (1 January 2027), asking for the conditions to be reviewed and suspended until safe, affordable alternatives exist, with a transition period, and asking who bears late-payment penalties for people unable to pay through the apps. MP Dr. Abeer Ataallah (an MP representing Egyptians abroad) said the measure aims to protect accounts from hacking and fraud and called for clarity on which services are restricted and for how long. The banks themselves say the measure is \"under continuous review\". Bottom line: there is no official change so far; the available solution is an Egyptian SIM or eSIM, on which bank apps work free of roaming charges according to the NTRA (see the earlier item).",
+      "source": "صدى البلد / برلماني",
+      "url": "https://www.elbalad.news/7236745"
+    },
+    {
       "id": "n77",
       "date": "2027-01-01",
       "cat": "community",
