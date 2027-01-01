@@ -31,6 +31,17 @@
   ],
   "news": [
     {
+      "id": "n76",
+      "date": "2027-01-01",
+      "cat": "community",
+      "title_ar": "🇸🇦 للمصريين في السعودية: تعرفة المياه والصرف الجديدة بدأت النهارده 1 يناير 2027.. من ريال لـ6 ريال للمتر ورسم ثابت شهري على العداد",
+      "title_en": "🇸🇦 For Egyptians in Saudi Arabia: the new water and wastewater tariff starts today, 1 January 2027 — SR1 to SR6 per cubic meter plus a fixed monthly meter fee",
+      "body_ar": "مع زيادة الكهرباء، «شركة المياه الوطنية» أعلنت تعرفة جديدة للمياه والصرف الصحي السكني بتبدأ من 1 يناير 2027. سعر متر المياه في الشهر: ريال واحد لحد 15 متر، 2 ريال من 15 لـ30 متر، 4 ريال من 30 لـ45 متر، و6 ريال للي فوق 45 متر. والصرف الصحي بشرائح من نص ريال لحد 3 ريال للمتر. وكمان فيه رسم ثابت شهري حسب قطر العداد: للمياه من 20 ريال (عداد لحد 20 ملم) لحد 100 ريال، وللصرف من 10 لـ50 ريال. يعني البيت العادي بعداد صغير هيدفع 30 ريال ثابت في الشهر (20 مياه + 10 صرف) فوق الاستهلاك. لو إيجارك شامل المياه، ممكن صاحب البيت يفتح موضوع الزيادة، فراجع عقدك، وتابع التفاصيل من قنوات شركة المياه الوطنية الرسمية.",
+      "body_en": "Alongside the electricity increase, the National Water Company announced a new residential water and wastewater tariff effective 1 January 2027. Water per cubic meter per month: SR1 up to 15 m³, SR2 from 15 to 30 m³, SR4 from 30 to 45 m³, and SR6 above 45 m³. Wastewater is charged in tiers from SR0.50 up to SR3 per m³. There is also a fixed monthly fee by meter diameter: SR20 (up to 20 mm) to SR100 for water, and SR10 to SR50 for wastewater. So a typical home with a small meter pays SR30 fixed per month (SR20 water + SR10 wastewater) on top of consumption. If your rent includes water, your landlord may raise the issue, so check your contract and follow the details on the National Water Company's official channels.",
+      "source": "Saudi Gazette",
+      "url": "https://saudigazette.com.sa/article/665754"
+    },
+    {
       "id": "n70",
       "date": "2026-12-31",
       "cat": "exams",
