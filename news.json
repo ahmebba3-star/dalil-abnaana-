@@ -31,6 +31,17 @@
   ],
   "news": [
     {
+      "id": "n79",
+      "date": "2027-01-01",
+      "cat": "consular",
+      "title_ar": "🎤 عايز تحضر مؤتمر المصريين بالخارج الثامن في القاهرة (1 و2 أغسطس 2027)؟ الخارجية فتحت التسجيل النهارده.. والأماكن محدودة بأسبقية التسجيل",
+      "title_en": "🎤 Want to attend the 8th Egyptians Abroad Conference in Cairo (1–2 August 2027)? The Foreign Ministry opened registration today — seats are limited, first come first served",
+      "body_ar": "وزارة الخارجية والهجرة وشؤون المصريين بالخارج فتحت من النهارده 1 يناير 2027 باب التسجيل لحضور النسخة الثامنة من مؤتمر المصريين بالخارج، اللي هيتعمل في القاهرة يومي الأحد والاتنين 1 و2 أغسطس 2027 تحت رعاية وحضور وزير الخارجية د. بدر عبد العاطي ووزراء وكبار المسؤولين. التسجيل أونلاين على بوابة الخدمات القنصلية cs.mfa.gov.eg (استمارة التسجيل في المؤتمر)، ولازم ترفع المستندات المطلوبة، وبعدها هتوصلك رسالة إن بياناتك اتسجلت. الأماكن محدودة وبأولوية التسجيل، والتسجيل بيقفل أول ما العدد يكمل، واللي يتقبل هتوصله دعوة على الإيميل.",
+      "body_en": "The Ministry of Foreign Affairs, Emigration and Egyptian Expatriates opened registration today, 1 January 2027, to attend the 8th Egyptians Abroad Conference, to be held in Cairo on Sunday and Monday 1–2 August 2027 under the auspices and in the presence of Foreign Minister Dr. Badr Abdelatty, ministers and senior officials. Registration is online on the consular services portal cs.mfa.gov.eg (conference registration form); you must upload the required documents, after which you receive a message confirming your data was received. Seats are limited and allocated by order of registration; registration closes once the number is reached, and accepted applicants receive an invitation by email.",
+      "source": "ماسبيرو / وزارة الخارجية",
+      "url": "https://www.maspero.eg/egypt/2027/01/01/1018941/"
+    },
+    {
       "id": "n78",
       "date": "2027-01-01",
       "cat": "community",
@@ -768,6 +779,17 @@
       "body_en": "On 21 October 2026 the Ministry of Foreign Affairs launched a trial of its electronic consular services platform through the “Masry Bel Kharg” (Egyptian Abroad) app on the App Store and Google Play, letting citizens submit consular transactions and track them to completion. The first phase covers 17 missions including Doha, Manama, Abu Dhabi, Rabat, Rome, Berlin, Prague, Brussels and Pretoria, plus the consulates in Houston, Hamburg, Los Angeles, Frankfurt, Chicago, Marseille, Sydney and Melbourne, with more missions to follow.",
       "source": "أموال الغد",
       "url": "https://amwalalghad.com/fe2h"
+    },
+    {
+      "id": "n80",
+      "date": "2026-10-06",
+      "cat": "family",
+      "title_ar": "🇸🇦 جاي السعودية بعقد شغل وانت من «ذوي الكفاءة»؟ الداخلية بقت بتسمح تستقدم أسرتك في نفس وقت إجراءات تأشيرة العمل بتاعتك",
+      "title_en": "🇸🇦 Coming to Saudi Arabia on a work contract as a skilled professional? The Interior Ministry now lets you bring your family at the same time as your own work visa is processed",
+      "body_ar": "وزارة الداخلية السعودية أعلنت (6 أكتوبر 2026، بالتنسيق مع الخارجية ووزارة الموارد البشرية) إن رب الأسرة الوافد من ذوي الكفاءة يقدر يستقدم أسرته بالتزامن مع إتمام إجراءات تأشيرة العمل بتاعته، بدل ما يستنى لحد ما ياخد الإقامة. المشمولين: الزوجة، والأبناء الذكور تحت 25 سنة، والبنات غير المتزوجات. تأشيرات دخولهم بتطلع مع تأشيرة عمل رب الأسرة حسب إجراءات الطلب، وبعد ما يوصلوا بتتكمل إجراءات إقامتهم حسب الأنظمة. القرار خاص بفئة «ذوي الكفاءة» حسب تصنيف وزارة الموارد البشرية، مش لكل الوافدين.",
+      "body_en": "Saudi Arabia's Ministry of Interior announced (6 October 2026, with the Foreign Ministry and the Ministry of Human Resources) that skilled expatriate heads of household can bring their families at the same time as their own work visa is being processed, instead of waiting until they get their iqama. Eligible: the wife, sons under 25 and unmarried daughters. Their entry visas are issued alongside the head of household's work visa, subject to the application procedures, and their residence procedures are completed after arrival under the applicable rules. The measure covers the 'skilled' category as classified by the Ministry of Human Resources, not all expatriates.",
+      "source": "سبق / واس",
+      "url": "https://sabq.org/article/2jd54mc"
     },
     {
       "id": "n7",
