@@ -31,6 +31,17 @@
   ],
   "news": [
     {
+      "id": "n77",
+      "date": "2027-01-01",
+      "cat": "community",
+      "title_ar": "🇦🇪 للمصريين في الإمارات: تعديلات قانون العمل بدأت النهارده 1 يناير 2027.. اللي يسيب شغله من غير سبب قانوني قبل ما عقده يخلص ممنوع من تصريح عمل جديد سنة",
+      "title_en": "🇦🇪 For Egyptians in the UAE: labour law amendments take effect today, 1 January 2027 — leaving a job without legal cause before the contract ends means a one-year ban on a new work permit",
+      "body_ar": "جريدة «الخليج» نشرت إن 10 مراسيم بقوانين اتحادية بتدخل حيز التنفيذ من 1 يناير 2027، أهمها للمقيمين تعديل قانون العمل (مرسوم بقانون 23 لسنة 2026). العامل الأجنبي اللي يسيب شغله من غير سبب قانوني قبل ما عقده يخلص مش هيقدر ياخد تصريح عمل جديد لمدة سنة من تاريخ ما ساب الشغل، إلا لو رجع لنفس صاحب العمل بموافقته أو اتنقل لصاحب عمل تاني بالطريقة النظامية. ولو الانقطاع كان بسبب عمل جبري أو استغلال، مايتحسبش مخالفة والعامل ياخد أجره ومستحقاته. وكمان غرامة من 200 ألف لمليون درهم على أي حد ينشئ أو يستخدم «منشأة وهمية» (شركة مرخصة مش شغالة فعلياً). ونفس اليوم بدأت اللائحة التنفيذية لقانون المرور الجديد: تصاريح للدراجات والسكوترات الكهربائية من سن 15 سنة، وأقصى سواقة 9 ساعات في أي 24 ساعة، وحزام الأمان إجباري لكل الركاب. نصيحة: قبل ما تسيب أي شغل، اتأكد إن النقل أو الاستقالة ماشيين بشكل رسمي على نظام وزارة الموارد البشرية والتوطين.",
+      "body_en": "Al Khaleej reported that 10 federal decree-laws take effect on 1 January 2027. The most relevant for residents is the labour law amendment (Decree-Law 23 of 2026): a foreign worker who leaves work without legal cause before the contract ends cannot obtain a new work permit for one year from the date they stopped working, unless they return to the same employer with its approval or transfer to another employer through the proper process. If the absence results from forced labour or exploitation, it is not treated as a violation and the worker keeps their wages and entitlements. There is also a fine of AED 200,000 to 1,000,000 for anyone who creates or uses a \"fictitious establishment\" (a licensed company that does not actually operate). The same day, the executive regulations of the new traffic law took effect: permits for e-bikes and e-scooters from age 15, a maximum of 9 hours of driving in any 24-hour period, and seatbelts mandatory for all passengers. Tip: before leaving any job, make sure the transfer or resignation is processed officially on the Ministry of Human Resources and Emiratisation system.",
+      "source": "الخليج (Al Khaleej)",
+      "url": "https://www.alkhaleej.ae/2026-12-28/الإمارات/أخبار-الدار/10-قوانين-اتحادية-تدخل-حيز-التنفيذ-2027"
+    },
+    {
       "id": "n76",
       "date": "2027-01-01",
       "cat": "community",
