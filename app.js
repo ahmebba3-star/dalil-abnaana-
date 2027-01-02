@@ -452,7 +452,7 @@
         <button class="tile" data-go="consular"><span class="ic">${icon("consular")}</span><b>${t("qEmbassy")}</b><small>${esc(state.lang === "ar" ? c.ar : c.en)}</small></button>
         <button class="tile" data-go="tools"><span class="ic">${icon("phone")}</span><b>${t("qEmergency")}</b><small>${c.emergency.length ? esc(c.emergency.map((x) => x[0]).slice(0, 3).join(" / ")) : esc(state.lang === "ar" ? c.ar : c.en)}</small></button>
       </div>
-      ${kidsSynced
+      ${!kidsSynced && !state.children.length && Study && Study.isSelfStudent() ? "" : kidsSynced
         ? `<h2 class="sec">${t("myChildren")}<button data-st="open" data-to="parent">${t("addChild")}</button></h2>${kidsSynced}`
         : `<h2 class="sec">${t("myChildren")}<button data-act="addChild">${t("addChild")}</button></h2>${childrenHTML()}`}
       <h2 class="sec">${t("latestNews")}<button data-go="news">${t("seeAll")}</button></h2>

@@ -1,8 +1,8 @@
 /* ================= الأصدقاء والمتصدرين والتحديات والغرف =================
  * أمان الأطفال الأول:
  * - مفيش شات ولا أي خانة كتابة بتوصل لحد تاني: الاسم المستعار من كلمات جاهزة، والتشجيع عبارات جاهزة.
- * - من 13 سنة (وأولى إعدادي وطالع): الطالب يدخل لوحده ويقبل أصحابه بنفسه، وولي الأمر اختياري.
- * - أصغر من كده (من رابعة ابتدائي): ولي الأمر هو اللي بيفعّل القسم وبيوافق على كل صديق.
+ * - من أولى إعدادي وطالع: الطالب يدخل لوحده ويقبل أصحابه بنفسه، من غير ولي أمر.
+ * - من رابعة لسادسة ابتدائي: ولي الأمر هو اللي بيفعّل القسم وبيوافق على كل صديق.
  * - مفيش بحث عن طلاب، والصداقة بكود بس.
  * القواعد اللي بتطبّق ده على الخادم في firestore.rules.
  * Friends, leaderboard, friend challenges and study rooms. No free text ever leaves the device.
@@ -68,31 +68,21 @@ window.DalilSocial = function (core, db) {
     await db.set(pCard(k.id), Object.assign(newAlias(), { f: look.f, c: look.c, g: k.grade }));
     await load(k.id, k.grade, true);
   }
-  /* ---------- دخول الطالب لوحده: 13 سنة وطالع ----------
-   * الشهر والسنة مش بيتحفظوا ولا بيتبعتوا؛ بنحفظ على الموبايل بس الوقت اللي يكمّل فيه 13. */
-  const AGE = 13;
-  const okFrom = (y, m) => new Date(y + AGE, m, 1).getTime(); // أول الشهر اللي بعد شهر الميلاد
-  const tooYoung = () => openSheet(`<h3>${L("محتاج ولي الأمر", "A parent is needed")}</h3><p class="lead" style="margin:0 0 12px">${L("القسم ده لوحدك من 13 سنة. ولي الأمر يقدر يفعّلهولك من حسابه، وباقي مذاكرتي كله مفتوح ليك دلوقتي.", "You can join on your own from age 13. A parent can turn it on from their account, and the rest of Study is open to you now.")}</p><div class="sheet-actions"><button class="btn" data-close>${L("تمام", "OK")}</button></div>`);
+  /* ---------- دخول الطالب لوحده: من أولى إعدادي وطالع ----------
+   * الصف بس هو الشرط: مش بنسأل عن سن ولا اسم ولا إيميل، ومفيش ولي أمر. */
   function startSheet() {
     if (!db) return;
-    if (store.get("study:soFrom", 0) > Date.now()) { tooYoung(); return; }
-    const g0 = core.grade(), Y = new Date().getFullYear(), opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`, none = `<option value=""></option>`;
-    const months = Array.from({ length: 12 }, (_, i) => opt(i + 1, new Date(2024, i, 15).toLocaleDateString(core.ar() ? "ar-EG" : "en", { month: "long" }))).join("");
+    const g0 = core.grade(), opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
+    const note = `<p class="small">${L("اللي هيظهر لغيرك: اسم مستعار وشكل رفيقك وصفك ونقطك بس. مش بنطلب اسمك ولا إيميلك، ومفيش شات.", "Others see only a nickname, your buddy, grade and points. We don't ask for your name or email, and there's no chat.")}</p>`;
+    const go = async (g, b) => { if (b) b.disabled = true; try { await start(g); closeSheet(); core.refresh(true); } catch (e) { if (b) b.disabled = false; toast(errText(e)); } };
+    if (core.soloGradeOk(g0)) { openSheet(`<h3>${L("ادخل مع أصحابك", "Join your friends")}</h3>${note}<div class="sheet-actions"><button class="btn ghost" data-close>${L("إلغاء", "Cancel")}</button><button class="btn" id="ssGo">${L("ابدأ", "Start")}</button></div>`, (root) => { const b = root.querySelector("#ssGo"); b.addEventListener("click", () => go(g0, b)); }); return; }
+    const list = core.grades().filter((g) => core.soloGradeOk(g.id));
     openSheet(`<h3>${L("ادخل مع أصحابك", "Join your friends")}</h3>
-      <div class="field"><label for="ssM">${L("شهر ميلادك", "Birth month")}</label><select id="ssM" class="input">${none}${months}</select></div>
-      <div class="field"><label for="ssY">${L("سنة ميلادك", "Birth year")}</label><select id="ssY" class="input">${none}${Array.from({ length: 40 }, (_, i) => opt(Y - 4 - i, String(Y - 4 - i))).join("")}</select></div>
-      ${core.soloGradeOk(g0) ? "" : `<div class="field"><label for="ssG">${L("صفك", "Your grade")}</label><select id="ssG" class="input">${none}${core.grades().map((g) => opt(g.id, core.gradeName(g.id))).join("")}</select></div>`}
-      <p class="small">${L("اللي هيظهر لغيرك: اسم مستعار وشكل رفيقك وصفك ونقطك بس. مش بنطلب اسمك ولا إيميلك، وتاريخ ميلادك مش بيتبعت.", "Others see only a nickname, your buddy, grade and points. We don't ask for your name or email, and your birth date is never sent.")}</p>
+      <div class="field"><label for="ssG">${L("صفك", "Your grade")}</label><select id="ssG" class="input"><option value=""></option>${list.map((g) => opt(g.id, core.gradeName(g.id))).join("")}</select></div>
+      ${note}
       <div class="sheet-actions"><button class="btn ghost" data-close>${L("إلغاء", "Cancel")}</button><button class="btn" id="ssGo">${L("ابدأ", "Start")}</button></div>`, (root) => {
       const b = root.querySelector("#ssGo");
-      b.addEventListener("click", async () => {
-        const val = (id) => { const e = root.querySelector(id); return e ? e.value : ""; }, m = +val("#ssM"), y = +val("#ssY"), g = core.soloGradeOk(g0) ? g0 : val("#ssG");
-        if (!m || !y || !g) { toast(L("كمّل البيانات الأول", "Fill in all the fields first")); return; }
-        const from = okFrom(y, m); store.set("study:soFrom", from);
-        if (from > Date.now()) { tooYoung(); return; }
-        b.disabled = true;
-        try { await start(g); closeSheet(); core.refresh(true); } catch (e) { b.disabled = false; toast(errText(e)); }
-      });
+      b.addEventListener("click", () => { const g = root.querySelector("#ssG").value; if (!g) { toast(L("اختار صفك الأول", "Pick your grade first")); return; } go(g, b); });
     });
   }
   async function start(g) {
@@ -175,16 +165,16 @@ window.DalilSocial = function (core, db) {
     if (!db) return `<div class="st-soon"><b>${L("القسم ده في تطبيق الأندرويد", "This section is in the Android app")}</b><p>${L("الأصدقاء والمتصدرين والغرف شغالين في التطبيق بس.", "Friends, leaderboard and rooms work only in the app.")}</p><a class="btn" href="${PLAY}" target="_blank" rel="noopener">${L("حمّل التطبيق", "Get the app")}</a></div>`;
     const sid = core.sid(), g = core.grade();
     if (g && !older(g)) return `<div class="st-soon"><p>${L("القسم ده من رابعة ابتدائي وطالع. تحديات رفيقك متاحة ليك دلوقتي!", "This section starts from Primary 4. Your buddy's challenges are open to you now!")}</p><button class="btn" data-st="rfgo" data-to="rfChal">${L("التحديات", "Challenges")}</button></div>`;
-    if (!sid && !core.linked() && g && !core.soloGradeOk(g) && older(g)) return `<div class="st-soon"><b>${L("محتاج موافقة ولي الأمر", "A parent's approval is needed")}</b><p>${L("في ابتدائي، ولي الأمر يضيفك في حسابه ويفعّل القسم، وتربط موبايلك بالكود. من أولى إعدادي و13 سنة تقدر تدخل لوحدك.", "In primary, a parent adds you, turns this on and gives you a link code. From Prep 1 and age 13 you can join on your own.")}</p><button class="btn" data-st="studentLink">${L("عندي كود ربط", "I have a link code")}</button> <button class="link-btn" data-st="parent">${L("حساب ولي الأمر", "Parent account")}</button></div>`;
+    if (!sid && !core.linked() && g && !core.soloGradeOk(g) && older(g)) return `<div class="st-soon"><b>${L("محتاج موافقة ولي الأمر", "A parent's approval is needed")}</b><p>${L("في ابتدائي، ولي الأمر يضيفك في حسابه ويفعّل القسم، وتربط موبايلك بالكود. من أولى إعدادي تقدر تدخل لوحدك.", "In primary, a parent adds you, turns this on and gives you a link code. From Prep 1 you can join on your own.")}</p><button class="btn" data-st="studentLink">${L("عندي كود ربط", "I have a link code")}</button> <button class="link-btn" data-st="parent">${L("حساب ولي الأمر", "Parent account")}</button></div>`;
     if (!sid && core.linked()) return `<div class="st-soon"><b>${L("الجهاز اتشال من حساب ولي أمرك", "This device was unlinked")}</b><p>${L("اربطه بكود جديد، أو الغي الربط من إعدادات المذاكرة وادخل لوحدك.", "Link it with a new code, or unlink in Study settings and join on your own.")}</p><button class="btn" data-st="studentLink">${L("اربط بكود", "Link with a code")}</button></div>`;
-    if (!sid) return `<div class="st-soon"><b>${L("ادخل مع أصحابك", "Join your friends")}</b><p>${L("لو عندك 13 سنة أو أكتر، ابدأ لوحدك في ثواني: من غير إيميل ولا كود ولا موافقة.", "If you're 13 or older, start on your own in seconds: no email, code or approval.")}</p><button class="btn" data-st="so" data-a="start">${L("ابدأ", "Start")}</button><p class="small" style="margin-top:14px">${L("أصغر من 13؟ ولي الأمر يفعّلهولك من حسابه.", "Under 13? A parent turns it on from their account.")}</p><button class="link-btn" data-st="studentLink">${L("عندي كود ربط", "I have a link code")}</button> <button class="link-btn" data-st="parent">${L("حساب ولي الأمر", "Parent account")}</button></div>`;
+    if (!sid) return `<div class="st-soon"><b>${L("ادخل مع أصحابك", "Join your friends")}</b><p>${L("ابدأ لوحدك في ثواني: من غير إيميل ولا كود ولا ولي أمر.", "Start on your own in seconds: no email, code or parent.")}</p><button class="btn" data-st="so" data-a="start">${L("ابدأ", "Start")}</button></div>`;
     if (core.solo() && !core.soloGradeOk(g)) return `<div class="st-soon"><p>${L("الدخول لوحدك من أولى إعدادي وطالع. راجع صفك في مذاكرتي.", "Joining on your own starts from Prep 1. Check your grade in Study.")}</p></div>`;
     load(sid, g);
     const m = of(sid);
     if (m.err && !m.card) return `<div class="card"><p style="margin:0 0 10px">${esc(errText(m.err))}</p><button class="btn ghost" data-st="so" data-a="reload">${ic("redo")}${L("جرّب تاني", "Try again")}</button></div>`;
     if (m.loading && !m.card) return core.loadingBlock();
     if (!m.card && core.solo()) return `<div class="st-soon"><b>${L("فاضل خطوة", "One step left")}</b><p>${L("ملفك لسه ما اكتملش. اضغط كمّل والنت شغال.", "Your profile isn't finished. Tap Continue while online.")}</p><button class="btn" data-st="so" data-a="finish">${L("كمّل", "Continue")}</button></div>`;
-    if (!m.card) return `<div class="st-soon"><b>${L("ولي أمرك لسه ما فعّلش القسم", "Your parent hasn't turned this on yet")}</b><p>${L("اطلب منه يفتح «حساب ولي الأمر»، يدخل على اسمك، ويفعّل «الأصدقاء والمتصدرين».", "Ask them to open “Parent account”, tap your name and turn on “Friends and leaderboard”.")}</p><button class="btn ghost" data-st="so" data-a="reload">${ic("redo")}${L("اتفعّل؟ حدّث", "Done? Refresh")}</button></div>`;
+    if (!m.card) return `<div class="st-soon"><b>${L("ولي أمرك لسه ما فعّلش القسم", "Your parent hasn't turned this on yet")}</b><p>${L("اطلب منه يفتح «حساب ولي الأمر»، يدخل على اسمك، ويفعّل «الأصدقاء والمتصدرين».", "Ask them to open “Parent account”, tap your name and turn on “Friends and leaderboard”.")}</p><button class="btn ghost" data-st="so" data-a="reload">${ic("redo")}${L("اتفعّل؟ حدّث", "Done? Refresh")}</button>${core.soloGradeOk(g) ? `<p class="small" style="margin-top:14px">${L("أو ادخل لوحدك: الغي ربط الموبايل من إعدادات مذاكرتي، وبعدين اضغط «ابدأ» هنا.", "Or join on your own: unlink this phone in Study settings, then tap Start here.")}</p>` : ""}</div>`;
     return "";
   }
   const pageErr = (m) => (m.err ? `<div class="notice">${esc(errText(m.err))} <button class="link-btn" data-st="so" data-a="reload">${L("جرّب تاني", "Try again")}</button></div>` : "");

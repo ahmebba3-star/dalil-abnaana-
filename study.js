@@ -491,7 +491,7 @@ window.DalilStudy = function (ctx) {
         const r = await Fs.addDocument({ reference: "students", data: { parentUid: uid, name: d.name, grade: d.grade, devices: [], createdAt: Date.now() } });
         return r.reference.id;
       },
-      // طالب من 13 سنة لوحده: من غير اسم ولا إيميل، والصف بس (students/{sid} بعلامة solo)
+      // طالب من أولى إعدادي لوحده: من غير اسم ولا إيميل، والصف بس (students/{sid} بعلامة solo)
       async addSolo(grade) {
         const u = await this.anon();
         const r = await Fs.addDocument({ reference: "students", data: { parentUid: u.uid, grade, devices: [], createdAt: Date.now(), solo: true } });
@@ -613,7 +613,7 @@ window.DalilStudy = function (ctx) {
   function syncResult(r, fixed) { if (Raf) Raf.event("quiz", Object.assign({ fixed }, r)); if (synced()) { delete parent.stats[profile.sid]; backend.addResult(profile.sid, r).catch(() => {}); } }
   function syncLesson(id) { if (Raf) Raf.event(/^(nh|ab|mr):/.test(id) ? "mini" : "les"); if (synced()) { delete parent.stats[profile.sid]; backend.lesson(profile.sid, id).catch(() => {}); } }
 
-  /* ---- طالب من 13 سنة لوحده (من غير ولي أمر): للأصدقاء والمتصدرين والغرف بس، وتقدمه بيفضل على موبايله ---- */
+  /* ---- طالب من أولى إعدادي لوحده (من غير ولي أمر): للأصدقاء والمتصدرين والغرف بس، وتقدمه بيفضل على موبايله ---- */
   let solo = store.get("study:solo", null); // { sid, uid, anon }
   const saveSolo = (v) => { solo = v; store.set("study:solo", v); };
   const soloGradeOk = (g) => /^[MS]\d/.test(g || "");
@@ -935,6 +935,7 @@ window.DalilStudy = function (ctx) {
     const u = me();
     const isStudent = profile && profile.mode === "student" && !profile.unlinked;
     const rows = [];
+    if (!u && !isStudent && soloGradeOk(profile && profile.grade)) return ""; // من أولى إعدادي: مفيش ولي أمر
     rows.push(`<button class="row" data-st="parent"><span class="ic">${ic("family")}</span><span class="grow"><span class="t">${s("parentTitle")}</span><span class="s">${u ? esc(s("signedInAs") + " " + (u.name || "")) : s("parentSub")}</span></span><span class="end">${icon("chev", "flip")}</span></button>`);
     if (!isStudent && !u && !soloGradeOk(profile && profile.grade)) rows.push(`<button class="row" data-st="studentLink"><span class="ic">${ic("link")}</span><span class="grow"><span class="t">${s("studentTitle")}</span><span class="s">${s("studentSub")}</span></span><span class="end">${icon("chev", "flip")}</span></button>`);
     return rows.join("");
@@ -2203,6 +2204,8 @@ window.DalilStudy = function (ctx) {
     fullScreen: () => top().v === "quiz" || top().v === "book",
     reset: () => { if (top().v === "quiz" && quiz && !quiz.done) { confirmExitQuiz(); return false; } reset(); return true; },
     isStudentDevice: () => !!(profile && profile.mode === "student"),
+    // طالب من أولى إعدادي بيذاكر لوحده (من غير حساب ولي أمر على الموبايل): مش محتاج يشوف «أبنائي»
+    isSelfStudent: () => !!(profile && (profile.mode === "student" || (soloGradeOk(profile.grade) && !(accountsOn() && me())))),
     // banner only on browsing pages, never during an exam, on results or inside the book, and never for a young child:
     // the student's chosen grade counts on every page, even while browsing an older grade
     wantsBanner: () => {
