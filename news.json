@@ -31,6 +31,39 @@
   ],
   "news": [
     {
+      "id": "n84",
+      "date": "2027-01-02",
+      "cat": "community",
+      "title_ar": "✈️ مسافر من القاهرة للرياض أو الدمام أو الكويت؟ مصر للطيران وقفت رحلاتها لـ7 وجهات لحد إشعار آخر بسبب التصعيد في المنطقة",
+      "title_en": "✈️ Flying from Cairo to Riyadh, Dammam or Kuwait? EgyptAir has suspended flights to 7 destinations until further notice due to the regional escalation",
+      "body_ar": "مصر للطيران أكدت النهارده السبت 2 يناير 2027 استمرار تعليق رحلاتها من القاهرة لـ7 وجهات: الكويت، الرياض، الدمام، بغداد، أربيل، دمشق وحلب، وده لحد إشعار آخر بسبب قفل المجالات الجوية والمطارات في دول الجوار والخليج. الشركة قالت إنها بتتابع باقي الوجهات في المنطقة وممكن يحصل تغييرات تانية. لو عندك حجز: ماتروحش المطار قبل ما تتواصل مع مصر للطيران أو شركة الطيران بتاعتك وتتأكد من حالة الرحلة، وتابع التحديثات الرسمية بس.",
+      "body_en": "On Saturday 2 January 2027 EgyptAir confirmed that its flights from Cairo to 7 destinations remain suspended: Kuwait, Riyadh, Dammam, Baghdad, Erbil, Damascus and Aleppo, until further notice, because of airspace and airport closures in neighbouring and Gulf countries. The airline said it is monitoring other destinations in the region and further changes are possible. If you have a booking, don't go to the airport before contacting EgyptAir or your airline to confirm your flight's status, and rely only on official updates.",
+      "source": "بوابة الأهرام / مصراوي",
+      "url": "https://gate.ahram.org.eg/News/6044165.aspx"
+    },
+    {
+      "id": "n85",
+      "date": "2027-01-02",
+      "cat": "consular",
+      "title_ar": "⚠️ الخارجية بتتابع المصريين في الخليج بعد التصعيد العسكري.. وسفاراتنا في السعودية والإمارات بتنبّه: التزموا بتعليمات الأمن وماتصوّروش",
+      "title_en": "⚠️ Egypt's Foreign Ministry is following Egyptians in the Gulf after the military escalation; embassies in Saudi Arabia and the UAE urge following security instructions and not filming",
+      "body_ar": "وزارة الخارجية أعلنت النهارده 2 يناير 2027 إنها بتتابع أوضاع الجاليات المصرية في دول المنطقة بعد العمليات العسكرية، وأعلنت وفاة 3 مصريين وإصابة آخرين في الكويت بسبب سقوط شظايا، والوزير بدر عبد العاطي كلّف السفير في الكويت يزور المصابين، واطمن على البعثة والمصريين في إيران. السفارة في السعودية طلبت من المصريين الالتزام الكامل بتعليمات السلطات السعودية، وعدم تصوير أو نشر أي صور أو فيديوهات للأحداث، واللي عنده رحلة يكلم شركة الطيران قبل ما يروح المطار. السفارة في أبوظبي قالت: وقت صفارات الإنذار ادخل أقرب مبنى آمن وابعد عن الشبابيك، ماتلمسش أي شظايا وبلّغ عنها، وماتصوّرش الاعتراضات أو أماكن السقوط لأن ده بيعرّضك للمساءلة. أرقام الطوارئ في الإمارات: السفارة بأبوظبي (حالات الطوارئ والوفيات) ‎+971 2 813 7000، واتساب السفارة (رسائل بس) ‎+971 50 586 7326، القنصلية في دبي والإمارات الشمالية (وفيات وحوادث) ‎+971 56 779 9141، وطوارئ تانية واتساب ‎+971 56 507 3129. الشرطة 999، الإسعاف 998، الدفاع المدني 997.",
+      "body_en": "On 2 January 2027 Egypt's Foreign Ministry said it is following the situation of Egyptian communities in the region after the military operations, and announced that 3 Egyptians were killed and others injured in Kuwait by falling shrapnel; Minister Badr Abdelatty tasked the ambassador in Kuwait with visiting the injured and checked on the mission and Egyptians in Iran. The embassy in Saudi Arabia asked Egyptians to fully follow the Saudi authorities' instructions, not to film or post any photos or videos of the events, and to contact their airline before going to the airport. The embassy in Abu Dhabi advised: during alerts, shelter in the nearest safe building away from windows; don't touch any shrapnel and report it; and don't film interceptions or impact sites, as this can lead to legal accountability. UAE emergency numbers: Embassy in Abu Dhabi (emergencies and deaths) +971 2 813 7000, embassy WhatsApp (messages only) +971 50 586 7326, Consulate in Dubai and the Northern Emirates (deaths and accidents) +971 56 779 9141, other emergencies WhatsApp +971 56 507 3129. Police 999, ambulance 998, civil defence 997.",
+      "source": "القاهرة 24 / الوفد / القاهرة مباشر – عن وزارة الخارجية والسفارات",
+      "url": "https://www.alwafd.news/6038525"
+    },
+    {
+      "id": "n86",
+      "date": "2027-01-02",
+      "cat": "community",
+      "title_ar": "🇦🇪 ولادك في مدرسة خاصة في دبي؟ الدراسة هتبقى أونلاين (عن بُعد) من الأحد 4 يناير 2027 في كل المدارس والحضانات والجامعات الخاصة",
+      "title_en": "🇦🇪 Kids in a private school in Dubai? Learning moves online (distance learning) from Sunday 4 January 2027 at all private schools, nurseries and universities",
+      "body_ar": "هيئة المعرفة والتنمية البشرية في دبي (KHDA) أكدت إن كل مؤسسات التعليم الخاصة في دبي — الحضانات والمدارس والجامعات — هتتحول للتعليم عن بُعد من الأحد 4 يناير 2027، بسبب الأوضاع في المنطقة. مفيش ميعاد نهاية محدد، والهيئة هتراجع الوضع كل أسبوع وتعلن أي تغيير من قنواتها الرسمية. تابع مع مدرسة ابنك جدول الحصص الأونلاين.",
+      "body_en": "Dubai's Knowledge and Human Development Authority (KHDA) confirmed that all private education institutions in Dubai — nurseries, schools and universities — will switch to distance learning from Sunday 4 January 2027 due to the regional situation. No end date was set; KHDA will review the situation weekly and announce any changes through its official channels. Check with your child's school for the online timetable.",
+      "source": "Gulf News / Khaleej Times (عن KHDA)",
+      "url": "https://gulfnews.com/uae/education/dubai-private-schools-move-to-distance-learning-from-january-4-khda-confirms-1.500803464"
+    },
+    {
       "id": "n83",
       "date": "2027-01-03",
       "cat": "community",
